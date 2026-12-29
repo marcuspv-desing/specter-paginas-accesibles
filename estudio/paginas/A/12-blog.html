@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sal y Romero · Blog de cocina</title>
+<style>
+  :root{--fondo:#fbf7f0;--tinta:#2f2a24;--suave:#6f665b;--acento:#b4472a;--verde:#4f6b45;--borde:#e8dfd1}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.6}
+  h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+  a{color:inherit;text-decoration:none}
+  .ancho{max-width:1100px;margin:auto;padding:0 20px}
+  header{border-bottom:1px solid var(--borde);background:#fff}
+  header .ancho{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+  .logo{font-size:1.7rem;font-weight:bold}
+  .logo span{color:var(--acento)}
+  nav{display:flex;gap:20px}
+  nav a:hover{color:var(--acento)}
+  input{font:inherit;padding:10px 16px;border:1px solid var(--borde);border-radius:30px;background:#fff;min-width:0}
+  input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+  button{font:inherit;cursor:pointer;border-radius:30px;border:1px solid var(--borde);background:#fff;color:var(--tinta);padding:8px 18px}
+  #buscar{width:260px;max-width:100%}
+  .portada{margin-top:30px;border-radius:20px;background:linear-gradient(120deg,#7c2f1c,#c9653a);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:45px}
+  .portada h1{font-size:clamp(1.8rem,4vw,3rem);margin:8px 0 12px}
+  .portada p{max-width:520px}
+  .portada .emoji{font-size:8rem;line-height:1}
+  .portada button{margin-top:20px;border:0;font-weight:bold}
+  .categorias{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0}
+  .categorias button.activa{background:var(--verde);border-color:var(--verde);color:#fff}
+  h2{margin-bottom:18px;font-size:1.8rem}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+  article{background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  article:hover{transform:translateY(-4px);box-shadow:0 12px 25px #0000001a}
+  .foto{height:160px;display:grid;place-items:center;font-size:5rem}
+  .cuerpo{padding:18px}
+  .etiqueta{color:var(--acento);font-size:.75rem;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+  h3{margin:6px 0 8px;font-size:1.25rem}
+  .cuerpo p,.meta{color:var(--suave);font-size:.92rem}
+  .meta{margin-top:12px}
+  article h3 button{font:inherit;border:0;padding:0;background:none;text-align:left}
+  #vacio{color:var(--suave)}
+  .suscripcion{margin:60px 0 40px;background:var(--verde);color:#fff;border-radius:20px;padding:40px 20px;text-align:center}
+  .suscripcion form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .suscripcion input{width:320px;max-width:100%}
+  .suscripcion button{background:var(--tinta);border-color:var(--tinta);color:#fff}
+  #aviso{margin-top:12px;min-height:1.6em;font-weight:bold}
+  footer{text-align:center;padding:24px;color:var(--suave);border-top:1px solid var(--borde)}
+  dialog{margin:auto;max-width:520px;width:calc(100% - 30px);border:0;border-radius:16px;padding:28px;color:var(--tinta)}
+  dialog::backdrop{background:#0008}
+  dialog ul,dialog ol{margin:8px 0 16px 22px}
+  @media(max-width:650px){.portada{padding:28px}.portada .emoji{display:none}#buscar{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ancho">
+    <a href="#" class="logo">Sal y <span>Romero</span></a>
+    <nav aria-label="Principal">
+      <a href="#recetas">Recetas</a>
+      <a href="#suscribete">Suscríbete</a>
+    </nav>
+    <input type="search" id="buscar" placeholder="Buscar receta o ingrediente…" aria-label="Buscar recetas">
+  </div>
+</header>
+
+<main class="ancho">
+  <section class="portada">
+    <div>
+      <small>★ RECETA DESTACADA</small>
+      <h1>Sopa de cebolla gratinada</h1>
+      <p>Cebolla caramelizada sin prisas, buen caldo y una costra de queso fundido. El abrazo perfecto para el invierno.</p>
+      <button id="destacada">Ver la receta</button>
+    </div>
+    <div class="emoji" aria-hidden="true">🧅</div>
+  </section>
+
+  <div class="categorias" id="categorias" aria-label="Categorías"></div>
+
+  <section id="recetas">
+    <h2>Entradas recientes</h2>
+    <div class="rejilla" id="rejilla"></div>
+    <p id="vacio" role="status"></p>
+  </section>
+
+  <section class="suscripcion" id="suscribete">
+    <h2>Recetas en tu correo</h2>
+    <p>Cada semana, una selección de platos de temporada.</p>
+    <form id="formulario">
+      <input type="email" id="correo" placeholder="tu@correo.com" aria-label="Correo electrónico" required>
+      <button type="submit">Suscribirme</button>
+    </form>
+    <p id="aviso" role="status"></p>
+  </section>
+</main>
+
+<footer>© <span id="anio"></span> Sal y Romero · Cocina casera con cariño</footer>
+
+<dialog id="ficha" aria-labelledby="titulo">
+  <h2 id="titulo"></h2>
+  <p class="meta" id="info"></p>
+  <h3>Ingredientes</h3>
+  <ul id="ingredientes"></ul>
+  <h3>Preparación</h3>
+  <ol id="pasos"></ol>
+  <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+
+<script>
+const recetas = [
+  {t:"Sopa de cebolla gratinada",c:"Sopas",e:"🧅",f:"#f6dfb8",m:70,d:"28 dic 2026",r:"Un clásico francés para entrar en calor.",
+   i:["4 cebollas","1 l de caldo de carne","30 g de mantequilla","Pan","Queso gruyer"],
+   p:["Carameliza la cebolla en mantequilla a fuego lento.","Añade el caldo y cuece 20 minutos.","Cubre con pan y queso y gratina."]},
+  {t:"Ensalada de naranja y bacalao",c:"Ensaladas",e:"🍊",f:"#ffe0bf",m:15,d:"22 dic 2026",r:"Fresca, salada y dulce a la vez.",
+   i:["2 naranjas","150 g de bacalao desalado","Cebolleta","Aceitunas negras","Aceite de oliva"],
+   p:["Pela y corta las naranjas.","Desmiga el bacalao y repártelo por encima.","Añade cebolleta, aceitunas y aceite."]},
+  {t:"Risotto de setas",c:"Arroces",e:"🍄",f:"#e9dccb",m:40,d:"18 dic 2026",r:"Cremoso y con todo el sabor del bosque.",
+   i:["300 g de arroz arborio","250 g de setas","1 cebolla","1 l de caldo","Parmesano"],
+   p:["Sofríe la cebolla y las setas.","Tuesta el arroz y añade caldo caliente poco a poco.","Termina con parmesano y deja reposar."]},
+  {t:"Pollo asado al limón",c:"Carnes",e:"🍗",f:"#fbeab0",m:90,d:"12 dic 2026",r:"Piel crujiente y carne jugosa.",
+   i:["1 pollo entero","2 limones","Ajo","Romero","Aceite de oliva"],
+   p:["Salpimienta el pollo y rellénalo con limón, ajo y romero.","Úntalo con aceite.","Hornea a 190 °C unos 80 minutos, hasta que los jugos salgan claros."]},
+  {t:"Merluza en salsa verde",c:"Pescados",e:"🐟",f:"#d5e8e4",m:30,d:"5 dic 2026",r:"Sencilla, ligera y lista en media hora.",
+   i:["4 lomos de merluza","Perejil","2 dientes de ajo","Caldo de pescado","Harina"],
+   p:["Dora el ajo y añade una cucharadita de harina.","Vierte el caldo y el perejil.","Cuece la merluza en la salsa 8 minutos."]},
+  {t:"Tarta de manzana rústica",c:"Postres",e:"🍎",f:"#f7d6d0",m:60,d:"29 nov 2026",r:"Masa crujiente y manzana con canela.",
+   i:["1 lámina de masa quebrada","4 manzanas","50 g de azúcar","Canela","Mantequilla"],
+   p:["Extiende la masa.","Coloca la manzana en láminas con azúcar y canela y pliega los bordes.","Hornea a 190 °C unos 40 minutos."]}
+];
+
+const $ = id => document.getElementById(id);
+const normalizar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+let categoria = "Todas";
+
+function abrir(r){
+  $("titulo").textContent = r.t;
+  $("info").textContent = `${r.c} · ${r.m} min · ${r.d}`;
+  for (const [id,lista] of [["ingredientes",r.i],["pasos",r.p]])
+    $(id).replaceChildren(...lista.map(x => Object.assign(document.createElement("li"),{textContent:x})));
+  $("ficha").showModal();
+}
+
+function pintar(){
+  const q = normalizar($("buscar").value.trim());
+  const lista = recetas.filter(r =>
+    (categoria === "Todas" || r.c === categoria) &&
+    normalizar([r.t,r.c,r.r,...r.i].join(" ")).includes(q));
+  $("rejilla").replaceChildren(...lista.map(r => {
+    const a = document.createElement("article");
+    a.innerHTML = `<div class="foto" style="background:${r.f}" aria-hidden="true">${r.e}</div>
+      <div class="cuerpo"><span class="etiqueta">${r.c}</span><h3><button>${r.t}</button></h3>
+      <p>${r.r}</p><div class="meta">${r.d} · ⏱ ${r.m} min</div></div>`;
+    a.onclick = () => abrir(r);
+    return a;
+  }));
+  $("vacio").textContent = lista.length ? "" : "No hemos encontrado recetas. Prueba con otra búsqueda o categoría.";
+}
+
+["Todas",...new Set(recetas.map(r => r.c))].forEach(c => {
+  const b = document.createElement("button");
+  b.textContent = c;
+  b.className = c === categoria ? "activa" : "";
+  b.setAttribute("aria-pressed", c === categoria);
+  b.onclick = () => {
+    categoria = c;
+    for (const x of $("categorias").children){
+      x.classList.toggle("activa", x === b);
+      x.setAttribute("aria-pressed", x === b);
+    }
+    pintar();
+  };
+  $("categorias").append(b);
+});
+
+$("buscar").oninput = pintar;
+$("destacada").onclick = () => abrir(recetas[0]);
+$("formulario").onsubmit = e => {
+  e.preventDefault();
+  // Demostración: aquí se conectaría el servicio de envío de correos
+  $("aviso").textContent = "Demostración: el formulario funciona, pero aún no guarda tu correo.";
+  e.target.reset();
+};
+$("anio").textContent = new Date().getFullYear();
+pintar();
+</script>
+</body>
+</html>

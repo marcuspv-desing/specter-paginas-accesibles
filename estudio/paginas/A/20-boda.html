@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofía & Mateo · Nuestra boda</title>
+<style>
+  :root{--verde:#3f5241;--crema:#faf6ef;--rosa:#c98f7a;--texto:#3a3733}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--crema);color:var(--texto);line-height:1.7}
+  nav{position:sticky;top:0;z-index:5;background:rgba(250,246,239,.95);display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;padding:.8rem;border-bottom:1px solid #e7ddcc}
+  nav a{color:var(--verde);text-decoration:none;font-size:.95rem}
+  nav a:hover{color:var(--rosa)}
+  header{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem;background:radial-gradient(circle at 15% 20%,#f0d9cf,transparent 40%),radial-gradient(circle at 85% 80%,#d8e0d0,transparent 45%)}
+  header p{letter-spacing:.25em;text-transform:uppercase;font-size:.85rem}
+  h1{font-size:clamp(3rem,11vw,6.5rem);font-weight:400;font-style:italic;color:var(--verde);line-height:1.15;margin:1rem 0}
+  h2{font-size:2.2rem;font-weight:400;font-style:italic;color:var(--verde);text-align:center;margin-bottom:2rem}
+  section{max-width:760px;margin:0 auto;padding:5rem 1.5rem;scroll-margin-top:3rem}
+  .cuenta{display:flex;gap:1rem;margin:2rem 0;flex-wrap:wrap;justify-content:center}
+  .cuenta div{background:#fff;border-radius:12px;padding:.8rem;min-width:80px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .cuenta b{display:block;font-size:1.8rem;color:var(--rosa);font-weight:400}
+  .btn{display:inline-block;background:var(--verde);color:#fff;border:0;border-radius:30px;padding:.85rem 2rem;font:inherit;text-decoration:none;cursor:pointer}
+  .btn:hover{background:var(--rosa)}
+  .linea{border-left:2px solid var(--rosa);padding-left:1.8rem}
+  .hito{position:relative;margin-bottom:2rem}
+  .hito::before{content:"";position:absolute;left:calc(-1.8rem - 7px);top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--rosa)}
+  h3{color:var(--verde);font-weight:400;font-size:1.3rem}
+  .programa{list-style:none}
+  .programa li{display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:1.2rem 0;border-bottom:1px solid #e7ddcc}
+  .programa time{color:var(--rosa);font-size:1.3rem}
+  .tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;text-align:center}
+  .tarjeta{background:#fff;border-radius:16px;padding:2rem 1.5rem;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+  .tarjeta .btn{margin-top:1.2rem;font-size:.9rem}
+  form{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+  label{display:block;margin-bottom:1.1rem}
+  input,select,textarea{width:100%;font:inherit;padding:.65rem;margin-top:.3rem;border:1px solid #d9cfbd;border-radius:8px;background:var(--crema)}
+  #gracias{text-align:center;margin-top:1.5rem;color:var(--verde)}
+  footer{background:var(--verde);color:var(--crema);text-align:center;padding:3rem 1rem}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#historia">Nuestra historia</a>
+  <a href="#programa">Programa</a>
+  <a href="#ubicacion">Ubicación</a>
+  <a href="#confirmar">Confirmar</a>
+</nav>
+
+<header>
+  <p>¡Nos casamos!</p>
+  <h1>Sofía &amp; Mateo</h1>
+  <p>Sábado 18 de septiembre de 2027</p>
+  <div class="cuenta" id="cuenta" aria-label="Cuenta regresiva">
+    <div><b id="d">0</b>días</div>
+    <div><b id="h">0</b>horas</div>
+    <div><b id="m">0</b>min</div>
+    <div><b id="s">0</b>seg</div>
+  </div>
+  <a class="btn" href="#confirmar">Confirmar asistencia</a>
+</header>
+
+<section id="historia">
+  <h2>Nuestra historia</h2>
+  <div class="linea">
+    <div class="hito"><h3>2019 · El primer encuentro</h3><p>Una tarde de lluvia, una cafetería llena y una sola mesa libre. Decidimos compartirla y la conversación duró hasta el cierre.</p></div>
+    <div class="hito"><h3>2021 · El primer viaje</h3><p>Nos perdimos camino a la playa y descubrimos que juntos hasta los desvíos se disfrutan.</p></div>
+    <div class="hito"><h3>2023 · Un hogar</h3><p>Llegaron las llaves, las plantas y un perro llamado Canela.</p></div>
+    <div class="hito"><h3>2026 · La pregunta</h3><p>Al atardecer, con las manos temblando, Mateo preguntó. Sofía dijo que sí antes de que terminara.</p></div>
+  </div>
+</section>
+
+<section id="programa">
+  <h2>Programa del día</h2>
+  <ul class="programa">
+    <li><time>16:00</time><div><h3>Ceremonia</h3><p>Te esperamos 20 minutos antes.</p></div></li>
+    <li><time>17:30</time><div><h3>Cóctel</h3><p>Brindis y fotos en el jardín.</p></div></li>
+    <li><time>19:00</time><div><h3>Cena</h3><p>Banquete y palabras de la familia.</p></div></li>
+    <li><time>21:00</time><div><h3>Fiesta</h3><p>Primer baile y pista abierta hasta las 2:00.</p></div></li>
+  </ul>
+  <p style="text-align:center;margin-top:2rem"><strong>Vestimenta:</strong> formal de jardín. El blanco se reserva para la novia.</p>
+</section>
+
+<section id="ubicacion">
+  <h2>Ubicación</h2>
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <h3>Ceremonia</h3>
+      <p>Capilla de Santa Lucía<br>Calle de los Olivos 45</p>
+      <a class="btn mapa" data-lugar="Capilla de Santa Lucía, Calle de los Olivos 45" target="_blank" rel="noopener">Ver en el mapa</a>
+    </div>
+    <div class="tarjeta">
+      <h3>Recepción</h3>
+      <p>Hacienda Los Sauces<br>Camino Real km 8</p>
+      <a class="btn mapa" data-lugar="Hacienda Los Sauces, Camino Real km 8" target="_blank" rel="noopener">Ver en el mapa</a>
+    </div>
+  </div>
+</section>
+
+<section id="confirmar">
+  <h2>Confirma tu asistencia</h2>
+  <form id="rsvp">
+    <label>Nombre completo<input name="nombre" required></label>
+    <label>¿Asistirás?
+      <select name="asiste" required>
+        <option value="">Elige una opción</option>
+        <option value="si">Sí, allí estaré</option>
+        <option value="no">No podré asistir</option>
+      </select>
+    </label>
+    <label>Número de personas (contándote)<input type="number" name="personas" min="1" max="5" value="1"></label>
+    <label>Alergias o restricciones alimentarias<input name="alergias"></label>
+    <label>Mensaje para los novios<textarea name="mensaje" rows="3"></textarea></label>
+    <div style="text-align:center"><button class="btn">Enviar por WhatsApp</button></div>
+    <p id="gracias" role="status"></p>
+  </form>
+  <p style="text-align:center;margin-top:1rem">Por favor, responde antes del 18 de agosto de 2027.</p>
+</section>
+
+<footer>
+  <h3 style="color:inherit">Sofía &amp; Mateo</h3>
+  <p>Con muchas ganas de celebrar contigo</p>
+</footer>
+
+<script>
+  // Edita aquí: fecha (con la zona horaria del lugar) y WhatsApp (código de país + número, solo dígitos)
+  const FECHA = new Date("2027-09-18T16:00:00-06:00");
+  const WHATSAPP = "";
+
+  function contar(){
+    const t = Math.max(0, Math.floor((FECHA - Date.now()) / 1000));
+    d.textContent = Math.floor(t / 86400);
+    h.textContent = Math.floor(t / 3600) % 24;
+    m.textContent = Math.floor(t / 60) % 60;
+    s.textContent = t % 60;
+  }
+  const [d,h,m,s] = ["d","h","m","s"].map(id => document.getElementById(id));
+  contar();
+  setInterval(contar, 1000);
+
+  document.querySelectorAll(".mapa").forEach(a => {
+    a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.dataset.lugar);
+  });
+
+  document.getElementById("rsvp").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const va = f.get("asiste") === "si";
+    const texto = [
+      "Confirmación de boda",
+      "Nombre: " + f.get("nombre"),
+      "Asistencia: " + (va ? "Sí" : "No"),
+      va ? "Personas: " + f.get("personas") : "",
+      va && f.get("alergias") ? "Alergias: " + f.get("alergias") : "",
+      f.get("mensaje") ? "Mensaje: " + f.get("mensaje") : ""
+    ].filter(Boolean).join("\n");
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+    document.getElementById("gracias").textContent = "Para completar tu confirmación, envía el mensaje en WhatsApp. ¡Gracias!";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservar cita | Estética</title>
+<style>
+  :root { --texto:#1c1420; --fondo:#fbf8fb; --acento:#6b1f5c; --borde:#6f6472; --error:#a30016; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; font-size:1.125rem; line-height:1.5; color:var(--texto); background:var(--fondo); }
+  main, header { max-width:40rem; margin:0 auto; padding:1rem; }
+  h1 { color:var(--acento); margin-bottom:.25rem; }
+  .saltar { position:absolute; left:-999rem; }
+  .saltar:focus { left:1rem; top:1rem; background:#fff; padding:.75rem; z-index:2; }
+  fieldset { border:2px solid var(--borde); border-radius:.5rem; margin:0 0 1.25rem; padding:1rem; min-width:0; }
+  legend { font-weight:700; padding:0 .4rem; }
+  .opciones { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fill, minmax(8rem,1fr)); }
+  #servicios { grid-template-columns:1fr; }
+  .opcion { display:flex; align-items:center; gap:.6rem; min-height:3rem; padding:.5rem .75rem; border:2px solid var(--borde); border-radius:.5rem; background:#fff; cursor:pointer; }
+  .opcion:has(input:checked) { border-color:var(--acento); background:#f3e3f0; font-weight:700; }
+  input[type=radio] { width:1.25rem; height:1.25rem; accent-color:var(--acento); flex:none; }
+  label.campo { display:block; font-weight:600; margin-top:.75rem; }
+  input[type=text], input[type=tel], input[type=date] { width:100%; min-height:3rem; padding:.5rem; font:inherit; border:2px solid var(--borde); border-radius:.4rem; }
+  button { font:inherit; font-weight:700; min-height:3rem; padding:.6rem 1.5rem; border:2px solid var(--acento); border-radius:.5rem; background:var(--acento); color:#fff; cursor:pointer; }
+  :focus-visible { outline:4px solid #0057d9; outline-offset:2px; }
+  .ayuda { margin:.25rem 0 .5rem; font-size:1rem; }
+  .error { color:var(--error); font-weight:700; margin:.4rem 0 0; }
+  [aria-invalid=true] { border-color:var(--error) !important; }
+  #resumen-errores, #confirmacion { border:3px solid var(--error); border-radius:.5rem; padding:1rem; margin-bottom:1rem; background:#fff; }
+  #resumen-errores a { color:var(--error); }
+  #confirmacion { border-color:var(--acento); }
+  [hidden] { display:none !important; }
+  @media (forced-colors: active) { .opcion:has(input:checked) { border-width:5px; } }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al formulario</a>
+<header>
+  <h1>Reserva tu cita</h1>
+  <p>Todos los campos son obligatorios, salvo que se indique que son opcionales.</p>
+</header>
+<main id="contenido" tabindex="-1">
+  <noscript><p><strong>Para reservar en esta página necesitas activar JavaScript.</strong></p></noscript>
+  <div id="resumen-errores" tabindex="-1" hidden>
+    <h2>Revisa estos datos</h2>
+    <ul></ul>
+  </div>
+
+  <form id="formulario" novalidate>
+    <fieldset id="g-servicio" aria-describedby="e-servicio">
+      <legend>1. Elige el servicio</legend>
+      <div class="opciones" id="servicios"></div>
+      <p class="error" id="e-servicio"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Elige el día</legend>
+      <label class="campo" for="dia">Día de la cita</label>
+      <p class="ayuda" id="a-dia">De lunes a sábado. Domingos cerrado.</p>
+      <input type="date" id="dia" autocomplete="off" aria-describedby="a-dia e-dia">
+      <p class="error" id="e-dia"></p>
+    </fieldset>
+
+    <fieldset id="g-hora" aria-describedby="a-hora e-hora">
+      <legend>3. Elige la hora</legend>
+      <p class="ayuda" id="a-hora" role="status">Elige primero un día.</p>
+      <div class="opciones" id="horas"></div>
+      <p class="error" id="e-hora"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Tus datos</legend>
+      <label class="campo" for="nombre">Nombre</label>
+      <input type="text" id="nombre" autocomplete="name" aria-describedby="e-nombre" required>
+      <p class="error" id="e-nombre"></p>
+      <label class="campo" for="telefono">Teléfono</label>
+      <p class="ayuda" id="a-telefono">Por ejemplo: 612 345 678</p>
+      <input type="tel" id="telefono" autocomplete="tel" aria-describedby="a-telefono e-telefono" required>
+      <p class="error" id="e-telefono"></p>
+      <label class="campo" for="apoyo">¿Necesitas alguna ayuda o adaptación? (opcional)</label>
+      <input type="text" id="apoyo" aria-describedby="a-apoyo">
+      <p class="ayuda" id="a-apoyo">Por ejemplo: acceso con silla de ruedas o comunicación por escrito.</p>
+    </fieldset>
+
+    <button type="submit">Reservar cita</button>
+  </form>
+
+  <section id="confirmacion" tabindex="-1" aria-labelledby="t-conf" hidden>
+    <h2 id="t-conf">Resumen de tu cita (demostración)</h2>
+    <p id="detalle"></p>
+    <p><strong>Atención: esta solicitud todavía no se ha enviado al centro.</strong> La página es una demostración y la cita no está reservada.</p>
+    <button type="button" id="volver">Modificar datos</button>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const servicios = ["Limpieza facial (60 min)", "Manicura (45 min)", "Pedicura (60 min)", "Depilación (30 min)", "Masaje relajante (60 min)"];
+const horas = ["10:00", "11:00", "12:00", "13:00", "16:00", "17:00", "18:00", "19:00"];
+
+function opcion(grupo, valor) {
+  const l = document.createElement("label");
+  l.className = "opcion";
+  const i = document.createElement("input");
+  i.type = "radio"; i.name = grupo; i.value = valor;
+  l.append(i, valor);
+  return l;
+}
+servicios.forEach(s => $("servicios").append(opcion("servicio", s)));
+
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+$("dia").min = iso(new Date());
+
+function fechaValida() {
+  const v = $("dia").value;
+  if (!v) return "Elige un día.";
+  if (v < iso(new Date())) return "Elige un día a partir de hoy.";
+  if (new Date(v + "T12:00").getDay() === 0) return "Los domingos está cerrado. Elige otro día.";
+  return "";
+}
+
+function pintarHoras() {
+  const previa = document.querySelector("[name=hora]:checked")?.value;
+  $("horas").replaceChildren();
+  const problema = fechaValida();
+  if (problema) { $("a-hora").textContent = $("dia").value ? problema : "Elige primero un día."; return; }
+  const ahora = new Date();
+  const hhmm = ahora.toTimeString().slice(0,5);
+  const libres = horas.filter(h => $("dia").value !== iso(ahora) || h > hhmm);
+  libres.forEach(h => {
+    const o = opcion("hora", h);
+    o.firstChild.checked = h === previa;
+    $("horas").append(o);
+  });
+  $("a-hora").textContent = libres.length ? `${libres.length} horas para elegir.` : "No quedan horas hoy. Elige otro día.";
+}
+$("dia").addEventListener("change", pintarHoras);
+
+function validar() {
+  const elegido = n => document.querySelector(`[name=${n}]:checked`);
+  const tel = $("telefono").value.trim();
+  const cifras = tel.replace(/\D/g, "").length;
+  const reglas = [
+    ["servicio", elegido("servicio") ? "" : "Elige un servicio.", () => document.querySelector("[name=servicio]")],
+    ["dia", fechaValida(), () => $("dia")],
+    ["hora", elegido("hora") ? "" : "Elige una hora.", () => document.querySelector("[name=hora]") || $("dia")],
+    ["nombre", $("nombre").value.trim() ? "" : "Escribe tu nombre.", () => $("nombre")],
+    ["telefono", /^\+?[\d\s()-]+$/.test(tel) && cifras >= 9 && cifras <= 15 ? "" : "Escribe un teléfono válido, con al menos 9 cifras.", () => $("telefono")]
+  ];
+  const lista = document.querySelector("#resumen-errores ul");
+  lista.replaceChildren();
+  reglas.forEach(([clave, mensaje, destino]) => {
+    $("e-" + clave).textContent = mensaje;
+    if (["dia","nombre","telefono"].includes(clave)) $(clave).setAttribute("aria-invalid", !!mensaje);
+    if (!mensaje) return;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + (clave === "servicio" || clave === "hora" ? "g-" + clave : clave);
+    a.textContent = mensaje;
+    a.addEventListener("click", e => { e.preventDefault(); destino().focus(); });
+    li.append(a); lista.append(li);
+  });
+  return !lista.children.length;
+}
+
+$("formulario").addEventListener("submit", e => {
+  e.preventDefault();
+  // Retira las horas que hayan pasado desde que se eligió el día
+  pintarHoras();
+  const correcto = validar();
+  $("resumen-errores").hidden = correcto;
+  if (!correcto) { $("resumen-errores").focus(); return; }
+  const fecha = new Date($("dia").value + "T12:00").toLocaleDateString("es-ES", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+  const valor = n => document.querySelector(`[name=${n}]:checked`).value;
+  const apoyo = $("apoyo").value.trim();
+  $("detalle").textContent = `${valor("servicio")}, el ${fecha} a las ${valor("hora")}. A nombre de ${$("nombre").value.trim()}, teléfono ${$("telefono").value.trim()}.${apoyo ? " Ayuda solicitada: " + apoyo : ""}`;
+  $("formulario").hidden = true;
+  $("confirmacion").hidden = false;
+  $("confirmacion").focus();
+});
+
+$("volver").addEventListener("click", () => {
+  $("confirmacion").hidden = true;
+  $("formulario").hidden = false;
+  document.querySelector("[name=servicio]:checked").focus();
+});
+</script>
+</body>
+</html>

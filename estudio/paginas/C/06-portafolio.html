@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucía Ferrer · Fotografía</title>
+<style>
+  :root { --bg:#f6f3ee; --ink:#1d1b19; --muted:#6f6860; --accent:#a4572f; --line:#ddd6cc; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; }
+  h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; font-weight:400; line-height:1.15; }
+  a { color:inherit; text-decoration:none; }
+  section { max-width:1200px; margin:0 auto; padding:96px 24px; scroll-margin-top:60px; }
+
+  header { position:sticky; top:0; z-index:10; background:rgba(246,243,238,.93); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .logo { font-family:Georgia,serif; font-size:1.3rem; }
+  nav ul { display:flex; gap:28px; list-style:none; font-size:.9rem; }
+  nav ul a:hover, nav ul a:focus-visible { color:var(--accent); }
+
+  .hero { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; min-height:80vh; padding-top:56px; padding-bottom:56px; }
+  .hero h1 { font-size:clamp(2.4rem,6vw,4.6rem); margin-bottom:24px; }
+  .hero p { color:var(--muted); max-width:420px; margin-bottom:32px; }
+  .hero svg { width:100%; height:auto; aspect-ratio:4/5; display:block; }
+  .btn { display:inline-block; background:var(--ink); color:var(--bg); border:0; padding:13px 28px; font:inherit; font-size:.9rem; cursor:pointer; }
+  .btn:hover { background:var(--accent); }
+
+  h2 { font-size:clamp(2rem,4vw,3rem); margin-bottom:28px; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:32px; }
+  .filters button { font:inherit; font-size:.85rem; padding:8px 20px; border:1px solid var(--line); border-radius:99px; background:none; color:var(--ink); cursor:pointer; }
+  .filters button:hover { border-color:var(--ink); }
+  .filters button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--bg); }
+  .gallery { columns:3 280px; column-gap:16px; }
+  .work { display:block; width:100%; margin-bottom:16px; break-inside:avoid; position:relative; overflow:hidden; border:0; padding:0; cursor:zoom-in; background:#ccc; }
+  .work[hidden] { display:none; }
+  .work svg { display:block; width:100%; height:auto; transition:transform .5s; }
+  .work:hover svg, .work:focus-visible svg { transform:scale(1.05); }
+  .work span { position:absolute; left:0; right:0; bottom:0; padding:40px 16px 12px; text-align:left; color:#fff; font:1.05rem Georgia,serif; background:linear-gradient(transparent,rgba(0,0,0,.65)); opacity:0; transition:opacity .3s; }
+  .work:hover span, .work:focus-visible span { opacity:1; }
+  @media (hover:none) { .work span { opacity:1; } }
+
+  .about { display:grid; grid-template-columns:2fr 3fr; gap:56px; align-items:center; border-top:1px solid var(--line); }
+  .about svg { width:100%; height:auto; }
+  .about p { margin-bottom:16px; color:var(--muted); }
+  .facts { display:flex; flex-wrap:wrap; gap:40px; margin-top:32px; }
+  .facts strong { display:block; font:2rem Georgia,serif; color:var(--accent); }
+
+  .contact { border-top:1px solid var(--line); max-width:680px; text-align:center; }
+  form { display:grid; gap:14px; margin-top:28px; text-align:left; }
+  label { font-size:.85rem; display:grid; gap:4px; }
+  input,select,textarea { font:inherit; padding:11px; border:1px solid var(--line); background:#fff; width:100%; }
+  footer { text-align:center; padding:32px; font-size:.8rem; color:var(--muted); border-top:1px solid var(--line); }
+
+  dialog { margin:auto; border:0; padding:0; background:transparent; max-width:94vw; max-height:94vh; color:#fff; text-align:center; overflow:hidden; }
+  dialog::backdrop { background:rgba(10,9,8,.93); }
+  #lbImg svg { display:block; margin:0 auto; width:auto; height:72vh; max-width:94vw; }
+  #lbCaption { margin:12px 0; font-family:Georgia,serif; }
+  .controls button { background:none; border:1px solid #fff6; color:#fff; padding:8px 18px; margin:0 4px; cursor:pointer; font:inherit; }
+  .controls button:hover { background:#fff2; }
+
+  @media (max-width:760px) {
+    .hero,.about { grid-template-columns:1fr; gap:36px; }
+    section { padding-top:64px; padding-bottom:64px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="#inicio" class="logo">Lucía Ferrer</a>
+    <ul>
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#sobre">Sobre mí</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div>
+      <h1>La luz que se queda</h1>
+      <p>Fotografía de retrato, bodas, paisaje y ciudad. Imágenes honestas, sin poses forzadas.</p>
+      <a class="btn" href="#trabajos">Ver trabajos</a>
+    </div>
+    <div id="heroArt"></div>
+  </section>
+
+  <section id="trabajos">
+    <h2>Trabajos</h2>
+    <div class="filters" id="filters"></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="about" id="sobre">
+    <div id="aboutArt"></div>
+    <div>
+      <h2>Sobre mí</h2>
+      <p>Soy Lucía, fotógrafa afincada en Valencia. Empecé con la cámara analógica de mi abuelo y desde entonces busco lo mismo: los momentos que ocurren cuando nadie está mirando al objetivo.</p>
+      <p>Trabajo sobre todo con luz natural. Antes de disparar, me gusta conocer a las personas y el lugar, para que las fotos se parezcan a ustedes y no a un catálogo.</p>
+      <div class="facts">
+        <div><strong>10</strong>años de oficio</div>
+        <div><strong>140+</strong>bodas y sesiones</div>
+        <div><strong>6</strong>exposiciones</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <h2>Hablemos</h2>
+    <p>Cuéntame qué tienes en mente.</p>
+    <form id="form">
+      <label>Nombre<input name="nombre" required></label>
+      <label>Tipo de sesión<select name="tipo"><option>Retrato</option><option>Boda</option><option>Paisaje</option><option>Ciudad</option></select></label>
+      <label>Mensaje<textarea name="mensaje" rows="5" required></textarea></label>
+      <button class="btn">Enviar por correo</button>
+    </form>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Lucía Ferrer · Fotografía</footer>
+
+<dialog id="lightbox" aria-label="Foto ampliada">
+  <div id="lbImg"></div>
+  <p id="lbCaption"></p>
+  <div class="controls">
+    <button id="prev" aria-label="Anterior">←</button>
+    <button id="close">Cerrar</button>
+    <button id="next" aria-label="Siguiente">→</button>
+  </div>
+</dialog>
+
+<script>
+// Sustituir por la dirección de la fotógrafa
+const EMAIL = "hola@luciaferrer.example";
+
+// Ilustraciones de muestra: reemplazar por las fotografías reales
+let uid = 0;
+function art(type, c1, c2, h) {
+  const id = "g" + uid++;
+  let s = "";
+  if (type === "Retrato") {
+    s = `<circle cx="200" cy="${h*.4}" r="72" fill="#1d1b19" opacity=".8"/>
+         <path d="M60 ${h}C70 ${h*.5} 330 ${h*.5} 340 ${h}Z" fill="#1d1b19" opacity=".8"/>`;
+  } else if (type === "Bodas") {
+    s = `<circle cx="165" cy="${h*.55}" r="70" fill="none" stroke="#fff" stroke-width="7"/>
+         <circle cx="235" cy="${h*.55}" r="70" fill="none" stroke="#fff" stroke-width="7" opacity=".75"/>`;
+  } else if (type === "Paisaje") {
+    s = `<circle cx="285" cy="${h*.3}" r="38" fill="#fff" opacity=".85"/>
+         <path d="M0 ${h*.7}L120 ${h*.42}L230 ${h*.72}L310 ${h*.55}L400 ${h*.7}V${h}H0Z" fill="#1d1b19" opacity=".55"/>
+         <path d="M0 ${h*.82}Q150 ${h*.68} 400 ${h*.86}V${h}H0Z" fill="#1d1b19" opacity=".8"/>`;
+  } else {
+    [.55,.35,.65,.25,.5,.4,.6].forEach((t,i) => {
+      s += `<rect x="${i*58}" y="${h*t}" width="52" height="${h}" fill="#1d1b19" opacity=".75"/>`;
+      for (let y = h*t+18; y < h-10; y += 34) s += `<rect x="${i*58+14}" y="${y}" width="9" height="13" fill="#ffd98a" opacity=".7"/>`;
+    });
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 ${h}" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="400" height="${h}" fill="url(#${id})"/>${s}</svg>`;
+}
+
+const works = [
+  ["Retrato","Clara, tarde de abril","#e8b89a","#8c4a3c",500],
+  ["Paisaje","Albufera al amanecer","#f4c78a","#7a6c9c",300],
+  ["Bodas","Marta y Joan","#d9c7b8","#8f7a6b",400],
+  ["Ciudad","El Carmen de noche","#3b4a6b","#c0705a",520],
+  ["Retrato","Manos de taller","#b9c4b0","#4f6354",400],
+  ["Bodas","El sí en la masía","#cfa5a0","#6d4650",300],
+  ["Paisaje","Sierra en niebla","#cfdbe0","#5d7884",500],
+  ["Ciudad","Hora azul","#8fb0d0","#31406a",320],
+  ["Retrato","Don Vicente","#cbb58f","#5a4a38",480],
+  ["Bodas","Baile sin zapatos","#e9d3a8","#a0705a",500],
+  ["Paisaje","Dunas del Saler","#f0d9b0","#b8805a",380],
+  ["Ciudad","Mercado central","#e3a070","#6a3f55",400]
+];
+
+const gallery = document.getElementById("gallery");
+const items = works.map(([cat,title,c1,c2,h], i) => {
+  const b = document.createElement("button");
+  b.className = "work";
+  b.dataset.cat = cat;
+  b.setAttribute("aria-label", `Ampliar: ${title} (${cat})`);
+  b.innerHTML = art(cat,c1,c2,h) + `<span>${title}</span>`;
+  b.onclick = () => open(i);
+  gallery.append(b);
+  return b;
+});
+
+const filters = document.getElementById("filters");
+["Todos","Retrato","Bodas","Paisaje","Ciudad"].forEach(name => {
+  const b = document.createElement("button");
+  b.textContent = name;
+  b.setAttribute("aria-pressed", name === "Todos");
+  b.onclick = () => {
+    filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    items.forEach(it => it.hidden = name !== "Todos" && it.dataset.cat !== name);
+  };
+  filters.append(b);
+});
+
+const lb = document.getElementById("lightbox");
+let current = 0;
+function show(i) {
+  current = i;
+  const [cat,title,c1,c2,h] = works[i];
+  document.getElementById("lbImg").innerHTML = art(cat,c1,c2,h);
+  document.getElementById("lbCaption").textContent = `${title} · ${cat}`;
+}
+function open(i) { show(i); lb.showModal(); }
+function move(d) {
+  const visible = items.map((it,i) => it.hidden ? -1 : i).filter(i => i >= 0);
+  show(visible[(visible.indexOf(current) + d + visible.length) % visible.length]);
+}
+document.getElementById("prev").onclick = () => move(-1);
+document.getElementById("next").onclick = () => move(1);
+document.getElementById("close").onclick = () => lb.close();
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") move(-1);
+  if (e.key === "ArrowRight") move(1);
+});
+
+document.getElementById("heroArt").innerHTML = art("Paisaje","#f2b880","#6b5b8a",500);
+document.getElementById("aboutArt").innerHTML = art("Retrato","#d8c3a5","#8e6b52",500);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const subject = encodeURIComponent(`Sesión de ${d.get("tipo")} – ${d.get("nombre")}`);
+  const body = encodeURIComponent(`${d.get("mensaje")}\n\n${d.get("nombre")}`);
+  location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+});
+</script>
+</body>
+</html>

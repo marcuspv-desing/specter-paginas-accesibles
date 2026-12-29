@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel La Marea · Hotel pequeño frente al mar</title>
+<style>
+:root{--mar:#075a6b;--osc:#10272e;--arena:#fbf6ec;--coral:#a3391f;--blanco:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--osc);background:var(--arena)}
+.contraste{--mar:#000;--osc:#000;--arena:#fff;--coral:#000}
+.contraste .tarjeta,.contraste fieldset{border:2px solid #000}
+.salto{position:absolute;left:-999px;background:#ff0;color:#000;padding:.8rem;z-index:10}
+.salto:focus{left:.5rem;top:.5rem}
+:focus-visible{outline:4px solid #ffbf00;outline-offset:2px;box-shadow:0 0 0 7px #000}
+header{background:var(--mar);color:var(--blanco);padding:1rem}
+.cont{max-width:1050px;margin:auto}
+header .cont{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+nav ul{display:flex;flex-wrap:wrap;gap:1.2rem;list-style:none;margin:0;padding:0}
+nav a{color:var(--blanco);display:inline-block;padding:.5rem 0}
+.ajustes{display:flex;gap:.5rem;flex-wrap:wrap}
+button,.boton{font:inherit;min-height:44px;min-width:44px;padding:.5rem 1rem;border-radius:8px;border:2px solid var(--mar);background:var(--blanco);color:var(--mar);cursor:pointer}
+.principal{background:var(--coral);border-color:var(--coral);color:var(--blanco);font-weight:700}
+button[aria-pressed="true"]{background:var(--osc);color:var(--blanco)}
+main{padding:0 1rem}
+section{padding:2rem 0}
+h1{font-size:2.2rem;line-height:1.2;margin:.5rem 0}
+h2{font-size:1.6rem}
+svg{display:block;width:100%;height:auto}
+fieldset{border:1px solid #5d737a;border-radius:12px;background:var(--blanco);padding:1rem}
+.campos{display:flex;flex-wrap:wrap;gap:1rem;align-items:end}
+label{display:block;font-weight:600}
+input,select{font:inherit;min-height:44px;padding:.4rem;border:2px solid #4a6269;border-radius:6px;background:#fff;color:#000}
+[aria-invalid="true"]{border-color:#b00020;border-width:3px}
+#error{color:#b00020;font-weight:700}
+.rejilla{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.tarjeta{background:var(--blanco);border-radius:12px;padding:1.2rem;box-shadow:0 2px 8px #0002}
+.precio{font-size:1.4rem;font-weight:700;color:var(--mar)}
+.carrusel{max-width:800px;margin:auto}
+figure{margin:0}
+figcaption{padding:.5rem 0;text-align:center}
+.controles{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem}
+.tabla{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--blanco)}
+th,td{border:1px solid #5d737a;padding:.6rem;text-align:left}
+caption{text-align:left;padding:.5rem 0}
+footer{background:var(--osc);color:#fff;padding:1.5rem 1rem}
+footer a{color:#fff}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido principal</a>
+
+<header>
+  <div class="cont">
+    <strong>Hotel La Marea</strong>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#buscar">Reservar</a></li>
+        <li><a href="#fotos">Fotos</a></li>
+        <li><a href="#habitaciones">Habitaciones</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#accesibilidad">Accesibilidad</a></li>
+      </ul>
+    </nav>
+    <div class="ajustes" role="group" aria-label="Ajustes de lectura">
+      <button type="button" id="letra" aria-pressed="false">Letra grande</button>
+      <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+<div class="cont">
+
+<section aria-labelledby="titulo">
+  <h1 id="titulo">Despierta a pocos pasos del mar</h1>
+  <p>Un hotel pequeño y familiar en primera línea de playa, con desayuno casero incluido.</p>
+</section>
+
+<section id="buscar" aria-labelledby="t-buscar">
+  <h2 id="t-buscar">Busca tus fechas</h2>
+  <form id="formulario" novalidate>
+    <fieldset>
+      <legend>Datos de la estancia (todos obligatorios)</legend>
+      <div class="campos">
+        <div><label for="entrada">Fecha de entrada</label><input type="date" id="entrada" required aria-describedby="error"></div>
+        <div><label for="salida">Fecha de salida</label><input type="date" id="salida" required aria-describedby="error"></div>
+        <div><label for="personas">Huéspedes</label>
+          <select id="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+        <div><label><input type="checkbox" id="adaptada"> Solo habitación adaptada</label></div>
+        <button class="principal" type="submit">Buscar habitaciones</button>
+      </div>
+      <p id="error" role="alert"></p>
+    </fieldset>
+  </form>
+  <p id="resultado" role="status"></p>
+</section>
+
+<section id="fotos" aria-labelledby="t-fotos">
+  <h2 id="t-fotos">Fotos</h2>
+  <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Fotos del hotel">
+    <div id="pases" aria-live="polite">
+      <figure class="pase" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+        <svg viewBox="0 0 800 400" role="img" aria-label="Ilustración de la playa: sol sobre un mar azul y arena dorada">
+          <path fill="#aee0f5" d="M0 0h800v400H0z"/><circle cx="620" cy="90" r="50" fill="#ffc93c"/><path fill="#1784a0" d="M0 190h800v120H0z"/><path fill="#ecd08f" d="M0 290q200-40 400 0t400 0v110H0z"/>
+        </svg>
+        <figcaption>La playa, frente a la puerta del hotel</figcaption>
+      </figure>
+      <figure class="pase" role="group" aria-roledescription="diapositiva" aria-label="2 de 3" hidden>
+        <svg viewBox="0 0 800 400" role="img" aria-label="Ilustración de una habitación con cama doble y ventana al mar">
+          <path fill="#f3e3cb" d="M0 0h800v400H0z"/><path fill="#8fd0e8" d="M470 60h250v170H470z"/><path fill="#1784a0" d="M470 160h250v70H470z"/><path fill="#7a4e32" d="M80 160h30v190H80z"/><path fill="#fff" d="M110 240h330v70H110z"/><path fill="#a3391f" d="M230 240h210v70H230z"/><path fill="#c9a57b" d="M0 345h800v55H0z"/>
+        </svg>
+        <figcaption>Habitación doble con vistas al mar</figcaption>
+      </figure>
+      <figure class="pase" role="group" aria-roledescription="diapositiva" aria-label="3 de 3" hidden>
+        <svg viewBox="0 0 800 400" role="img" aria-label="Ilustración de la terraza con sombrilla y mesa junto al mar">
+          <path fill="#ffd9b0" d="M0 0h800v400H0z"/><path fill="#1784a0" d="M0 200h800v80H0z"/><path fill="#b98b60" d="M0 280h800v120H0z"/><path stroke="#333" stroke-width="8" d="M400 110v230M330 290h140"/><path fill="#a3391f" d="M250 150q150-140 300 0z"/>
+        </svg>
+        <figcaption>Terraza de desayunos al amanecer</figcaption>
+      </figure>
+    </div>
+    <div class="controles">
+      <button type="button" id="ant">← Foto anterior</button>
+      <button type="button" id="sig">Foto siguiente →</button>
+    </div>
+  </div>
+</section>
+
+<section id="habitaciones" aria-labelledby="t-hab">
+  <h2 id="t-hab">Habitaciones</h2>
+  <div class="rejilla" id="lista"></div>
+</section>
+
+<section id="precios" aria-labelledby="t-precios">
+  <h2 id="t-precios">Precios por noche</h2>
+  <div class="tabla" tabindex="0" role="region" aria-label="Tabla de precios">
+    <table>
+      <caption>Precios con desayuno e impuestos incluidos. Temporada alta: julio y agosto.</caption>
+      <thead><tr><th scope="col">Habitación</th><th scope="col">Resto del año</th><th scope="col">Temporada alta</th></tr></thead>
+      <tbody id="tarifas"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="accesibilidad" aria-labelledby="t-acc">
+  <h2 id="t-acc">Accesibilidad</h2>
+  <ul>
+    <li>Entrada a nivel de calle y pasarela hasta la playa.</li>
+    <li>Habitación adaptada en planta baja, con ducha sin escalón y barras de apoyo.</li>
+    <li>Se admiten perros guía y de asistencia.</li>
+    <li>Aviso de emergencia visual y sonoro.</li>
+  </ul>
+  <p>Cuéntanos qué necesitas antes de tu llegada y lo preparamos.</p>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="cont">
+    <address>Paseo de la Playa, 12 · <a href="tel:+34900000000">900 000 000</a> · <a href="mailto:reservas@hotellamarea.example">reservas@hotellamarea.example</a></address>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const habitaciones = [
+  {nombre:"Doble interior", max:2, baja:75, alta:110, texto:"Cama doble y patio tranquilo.", adaptada:false},
+  {nombre:"Doble vista al mar", max:2, baja:105, alta:150, texto:"Balcón frente a la playa.", adaptada:false},
+  {nombre:"Doble adaptada", max:2, baja:95, alta:135, texto:"Planta baja, puertas anchas y ducha sin escalón.", adaptada:true},
+  {nombre:"Familiar", max:4, baja:140, alta:195, texto:"Dos ambientes para hasta cuatro personas.", adaptada:false}
+];
+const euros = n => n.toLocaleString("es-ES") + " €";
+
+function pintar(lista, fechas){
+  $("lista").innerHTML = lista.map(h => {
+    let total = "";
+    if(fechas){
+      const suma = fechas.reduce((s,f) => s + ([6,7].includes(f.getUTCMonth()) ? h.alta : h.baja), 0);
+      total = `<p><strong>Total por ${fechas.length} ${fechas.length===1?"noche":"noches"}: ${euros(suma)}</strong></p>
+      <a class="boton" href="mailto:reservas@hotellamarea.example?subject=${encodeURIComponent(`Reserva ${h.nombre}: ${$("entrada").value} a ${$("salida").value}, ${$("personas").value} huéspedes`)}">Solicitar ${h.nombre}</a>`;
+    }
+    return `<article class="tarjeta"><h3>${h.nombre}</h3><p>${h.texto}</p><p>Hasta ${h.max} personas</p><p class="precio">Desde ${euros(h.baja)} por noche</p>${total}</article>`;
+  }).join("");
+}
+pintar(habitaciones);
+$("tarifas").innerHTML = habitaciones.map(h => `<tr><th scope="row">${h.nombre}</th><td>${euros(h.baja)}</td><td>${euros(h.alta)}</td></tr>`).join("");
+
+const hoy = new Date();
+const iso = d => d.toISOString().slice(0,10);
+const hoyIso = iso(new Date(hoy - hoy.getTimezoneOffset()*60000));
+const siguiente = v => iso(new Date(Date.parse(v) + 86400000));
+$("entrada").min = hoyIso;
+$("salida").min = siguiente(hoyIso);
+$("entrada").addEventListener("change", e => {
+  if(e.target.value) $("salida").min = siguiente(e.target.value);
+});
+
+$("formulario").addEventListener("submit", e => {
+  e.preventDefault();
+  const ent = $("entrada"), sal = $("salida");
+  ent.removeAttribute("aria-invalid"); sal.removeAttribute("aria-invalid");
+  $("error").textContent = ""; $("resultado").textContent = "";
+  let campo, msg;
+  if(!ent.value || ent.value < hoyIso){campo = ent; msg = "Elige una fecha de entrada a partir de hoy.";}
+  else if(!sal.value || sal.value <= ent.value){campo = sal; msg = "La fecha de salida debe ser posterior a la de entrada.";}
+  else if((Date.parse(sal.value)-Date.parse(ent.value))/86400000 > 30){campo = sal; msg = "La estancia máxima en línea es de 30 noches.";}
+  if(msg){
+    campo.setAttribute("aria-invalid","true");
+    $("error").textContent = msg;
+    campo.focus();
+    pintar(habitaciones);
+    return;
+  }
+  const noches = [];
+  for(let t = Date.parse(ent.value); t < Date.parse(sal.value); t += 86400000) noches.push(new Date(t));
+  const libres = habitaciones.filter(h => h.max >= +$("personas").value && (!$("adaptada").checked || h.adaptada));
+  pintar(libres, noches);
+  $("resultado").innerHTML = libres.length
+    ? `Opciones que se ajustan a tu búsqueda: ${libres.length}. La disponibilidad se confirma por correo. <a href="#habitaciones">Ver habitaciones y totales</a>`
+    : "No hay habitaciones que cumplan esos criterios. Prueba con menos huéspedes o llámanos.";
+});
+
+let actual = 0;
+const pases = document.querySelectorAll(".pase");
+function mover(paso){
+  pases[actual].hidden = true;
+  actual = (actual + paso + pases.length) % pases.length;
+  pases[actual].hidden = false;
+}
+$("ant").addEventListener("click", () => mover(-1));
+$("sig").addEventListener("click", () => mover(1));
+
+function alternar(boton, accion){
+  $(boton).addEventListener("click", e => {
+    const activo = e.currentTarget.getAttribute("aria-pressed") !== "true";
+    e.currentTarget.setAttribute("aria-pressed", activo);
+    accion(activo);
+  });
+}
+alternar("letra", a => document.documentElement.style.fontSize = a ? "130%" : "");
+alternar("contraste", a => document.body.classList.toggle("contraste", a));
+</script>
+</body>
+</html>

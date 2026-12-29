@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión · Mis Finanzas</title>
+<style>
+  :root {
+    --fondo: #f2f5f7; --panel: #ffffff; --texto: #14212b; --suave: #3f515e;
+    --primario: #075e54; --primario-oscuro: #04433c; --sobre-primario: #ffffff;
+    --borde: #5d6f7c; --error: #a3141b; --exito: #12602a; --foco: #1a56db;
+  }
+  :root[data-contraste="alto"] {
+    --fondo: #000; --panel: #000; --texto: #fff; --suave: #fff;
+    --primario: #ffe100; --primario-oscuro: #fff27a; --sobre-primario: #000;
+    --borde: #fff; --error: #ff9b9b; --exito: #8dff9f; --foco: #00e5ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-contraste="alto"]) {
+      --fondo: #0f171d; --panel: #18232c; --texto: #eef4f7; --suave: #c2d0da;
+      --primario: #5fd4c0; --primario-oscuro: #8ae3d4; --sobre-primario: #06201c;
+      --borde: #91a5b3; --error: #ffa4a8; --exito: #8fe0a5; --foco: #8ab4ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--fondo); color: var(--texto);
+    font: 1.0625rem/1.55 system-ui, sans-serif; padding: 1rem;
+  }
+  .saltar { position: absolute; left: -999rem; }
+  .saltar:focus { left: 1rem; top: 1rem; background: var(--panel); color: var(--texto); padding: .75rem; z-index: 1; }
+  header, main { max-width: 30rem; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; margin-bottom: 1rem; }
+  main { background: var(--panel); border: 1px solid var(--borde); border-radius: .75rem; padding: 1.5rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; line-height: 1.25; }
+  p { margin: .25rem 0 1rem; }
+  button, input { font: inherit; }
+  button {
+    min-height: 2.75rem; padding: .5rem 1rem; border-radius: .5rem; cursor: pointer;
+    border: 2px solid var(--borde); background: var(--panel); color: var(--texto);
+  }
+  button.principal {
+    width: 100%; background: var(--primario); border-color: var(--primario);
+    color: var(--sobre-primario); font-weight: 700; margin-top: .5rem;
+  }
+  button.principal:hover { background: var(--primario-oscuro); border-color: var(--primario-oscuro); }
+  .modos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1rem 0; }
+  .modos button[aria-pressed="true"] {
+    background: var(--primario); color: var(--sobre-primario); border-color: var(--primario);
+    font-weight: 700; text-decoration: underline;
+  }
+  .campo { margin-bottom: 1.1rem; }
+  label { display: block; font-weight: 600; margin-bottom: .25rem; }
+  input:not([type="checkbox"]) {
+    width: 100%; min-height: 3rem; padding: .5rem .75rem; border-radius: .5rem;
+    border: 2px solid var(--borde); background: var(--panel); color: var(--texto);
+  }
+  input[aria-invalid="true"] { border-color: var(--error) !important; border-width: 3px !important; }
+  .fila { display: flex; gap: .5rem; }
+  .fila button { flex-shrink: 0; }
+  .ayuda { display: block; color: var(--suave); font-size: .95rem; margin-bottom: .35rem; }
+  .error { color: var(--error); font-weight: 600; margin: .35rem 0 0; }
+  .casilla { display: flex; gap: .75rem; align-items: center; min-height: 2.75rem; font-weight: 400; }
+  .casilla input { width: 1.5rem; height: 1.5rem; flex-shrink: 0; accent-color: var(--primario); }
+  #resumen { border: 3px solid var(--error); border-radius: .5rem; padding: .75rem 1rem; margin-bottom: 1rem; }
+  #resumen h2 { font-size: 1.1rem; margin: 0 0 .25rem; }
+  #resumen a { color: var(--error); }
+  #estado { color: var(--exito); font-weight: 700; margin: 1rem 0 0; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  @media (forced-colors: active) {
+    .modos button[aria-pressed="true"] { border-width: 5px; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al formulario</a>
+
+<header aria-label="Opciones de accesibilidad">
+  <button type="button" id="texto-grande" aria-pressed="false">Texto grande</button>
+  <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <h1 id="titulo">Iniciar sesión</h1>
+  <p id="intro">Entra para consultar tus cuentas y presupuestos.</p>
+
+  <div class="modos" role="group" aria-label="Elige una opción">
+    <button type="button" id="modo-entrar" aria-pressed="true">Ya tengo cuenta</button>
+    <button type="button" id="modo-crear" aria-pressed="false">Soy nuevo</button>
+  </div>
+
+  <div id="resumen" tabindex="-1" hidden>
+    <h2>Revisa estos campos</h2>
+    <ul id="lista-errores"></ul>
+  </div>
+
+  <form id="formulario" method="post" novalidate>
+    <p>Todos los campos son obligatorios, salvo los marcados como opcionales.</p>
+
+    <div class="campo" data-registro hidden>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" autocomplete="name" required>
+      <p class="error" id="nombre-error" hidden></p>
+    </div>
+
+    <div class="campo">
+      <label for="correo">Correo electrónico</label>
+      <span class="ayuda" id="correo-ayuda">Ejemplo: ana@correo.com</span>
+      <input id="correo" name="correo" type="email" autocomplete="username" spellcheck="false" aria-describedby="correo-ayuda" required>
+      <p class="error" id="correo-error" hidden></p>
+    </div>
+
+    <div class="campo">
+      <label for="clave">Contraseña</label>
+      <span class="ayuda" id="clave-ayuda" data-registro hidden>Mínimo 12 caracteres. Puedes usar una frase o un gestor de contraseñas.</span>
+      <div class="fila">
+        <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+        <button type="button" id="ver" aria-pressed="false" aria-controls="clave">Mostrar<span class="saltar"> contraseña</span></button>
+      </div>
+      <p class="error" id="clave-error" hidden></p>
+    </div>
+
+    <div class="campo" data-registro hidden>
+      <label class="casilla" for="terminos">
+        <input type="checkbox" id="terminos" name="terminos" required>
+        Acepto los términos de uso y la política de privacidad
+      </label>
+      <p class="error" id="terminos-error" hidden></p>
+    </div>
+
+    <div class="campo" data-registro hidden>
+      <label class="casilla" for="avisos">
+        <input type="checkbox" id="avisos" name="avisos">
+        Quiero recibir avisos por correo (opcional)
+      </label>
+    </div>
+
+    <button type="submit" class="principal" id="enviar">Entrar</button>
+  </form>
+
+  <p id="estado" role="status"></p>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const form = $('formulario'), clave = $('clave'), ver = $('ver'), resumen = $('resumen');
+  const campos = ['nombre', 'correo', 'clave', 'terminos'].map($);
+  let registro = false;
+
+  function marcar(campo, mensaje) {
+    const error = $(campo.id + '-error');
+    error.textContent = mensaje ? 'Error: ' + mensaje : '';
+    error.hidden = !mensaje;
+    const ids = [];
+    const ayuda = $(campo.id + '-ayuda');
+    if (ayuda && !ayuda.hidden) ids.push(ayuda.id);
+    if (mensaje) ids.push(error.id);
+    ids.length ? campo.setAttribute('aria-describedby', ids.join(' ')) : campo.removeAttribute('aria-describedby');
+    mensaje ? campo.setAttribute('aria-invalid', 'true') : campo.removeAttribute('aria-invalid');
+  }
+
+  function validar(c) {
+    if (c.id === 'nombre') return c.value.trim() ? '' : 'Escribe tu nombre.';
+    if (c.id === 'correo') {
+      if (!c.value.trim()) return 'Escribe tu correo electrónico.';
+      return c.validity.valid ? '' : 'El correo no es válido. Usa un formato como ana@correo.com.';
+    }
+    if (c.id === 'clave') {
+      if (!c.value) return 'Escribe tu contraseña.';
+      return registro && c.value.length < 12 ? 'La contraseña necesita al menos 12 caracteres.' : '';
+    }
+    return c.checked ? '' : 'Debes aceptar los términos para crear la cuenta.';
+  }
+
+  function cambiarModo(nuevo) {
+    registro = nuevo;
+    document.querySelectorAll('[data-registro]').forEach(e => e.hidden = !nuevo);
+    $('modo-entrar').setAttribute('aria-pressed', !nuevo);
+    $('modo-crear').setAttribute('aria-pressed', nuevo);
+    const titulo = nuevo ? 'Crear cuenta' : 'Iniciar sesión';
+    $('titulo').textContent = titulo;
+    document.title = titulo + ' · Mis Finanzas';
+    $('intro').textContent = nuevo ? 'Regístrate para organizar tu dinero.' : 'Entra para consultar tus cuentas y presupuestos.';
+    $('enviar').textContent = nuevo ? 'Crear cuenta' : 'Entrar';
+    clave.autocomplete = nuevo ? 'new-password' : 'current-password';
+    campos.forEach(c => marcar(c, ''));
+    resumen.hidden = true;
+    $('estado').textContent = '';
+  }
+
+  $('modo-entrar').addEventListener('click', () => cambiarModo(false));
+  $('modo-crear').addEventListener('click', () => cambiarModo(true));
+
+  ver.addEventListener('click', () => {
+    const mostrar = clave.type === 'password';
+    clave.type = mostrar ? 'text' : 'password';
+    ver.setAttribute('aria-pressed', mostrar);
+  });
+
+  form.addEventListener('input', e => {
+    if (e.target.getAttribute('aria-invalid') && !validar(e.target)) marcar(e.target, '');
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    $('estado').textContent = '';
+    const lista = $('lista-errores');
+    lista.textContent = '';
+    campos.filter(c => registro || !c.closest('[data-registro]')).forEach(c => {
+      const mensaje = validar(c);
+      marcar(c, mensaje);
+      if (!mensaje) return;
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + c.id;
+      a.textContent = mensaje;
+      a.addEventListener('click', ev => { ev.preventDefault(); c.focus(); });
+      li.append(a);
+      lista.append(li);
+    });
+    resumen.hidden = !lista.children.length;
+    if (!resumen.hidden) { resumen.focus(); return; }
+    // Conectar aquí con el servidor (HTTPS) para autenticar o registrar.
+    $('estado').textContent = 'Datos correctos. Esta es una demostración: no se ha enviado información.';
+  });
+
+  // Cambia el pulsado de un ajuste visual
+  function ajuste(id, aplicar) {
+    $(id).addEventListener('click', e => {
+      const activo = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+      e.currentTarget.setAttribute('aria-pressed', activo);
+      aplicar(activo);
+    });
+  }
+  const raiz = document.documentElement;
+  ajuste('texto-grande', on => raiz.style.fontSize = on ? '131.25%' : '');
+  ajuste('contraste', on => on ? raiz.dataset.contraste = 'alto' : delete raiz.dataset.contraste);
+})();
+</script>
+</body>
+</html>

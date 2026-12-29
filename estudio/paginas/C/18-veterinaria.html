@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veterinaria Huellitas</title>
+<style>
+  :root{--verde:#1f7a68;--oscuro:#143d35;--crema:#fbf8f2;--coral:#c8432f;--texto:#2c3432}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--texto);background:var(--crema);line-height:1.6}
+  section,footer{scroll-margin-top:70px}
+  .cont{width:min(1080px,92%);margin:auto}
+  header{position:sticky;top:0;background:#fff;box-shadow:0 2px 10px #0001;z-index:10}
+  nav{display:flex;justify-content:space-between;align-items:center;min-height:68px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.35rem;color:var(--verde);text-decoration:none}
+  .menu{display:flex;gap:22px;list-style:none}
+  .menu a{text-decoration:none;color:var(--texto);font-weight:600}
+  .menu a:hover{color:var(--verde)}
+  .hamb{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer}
+  .hero{background:linear-gradient(135deg,var(--oscuro),var(--verde));color:#fff;padding:90px 0;text-align:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;margin-bottom:16px}
+  .hero p{max-width:600px;margin:0 auto 30px;font-size:1.15rem}
+  .btn{display:inline-block;padding:13px 26px;border-radius:40px;font-weight:700;text-decoration:none;margin:6px;background:#fff;color:var(--oscuro)}
+  .btn.rojo{background:var(--coral);color:#fff}
+  section{padding:70px 0}
+  h2{text-align:center;font-size:2rem;color:var(--oscuro);margin-bottom:36px}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .tarjeta{background:#fff;padding:28px;border-radius:18px;box-shadow:0 6px 20px #0000000d;transition:transform .2s}
+  .tarjeta:hover{transform:translateY(-5px)}
+  .tarjeta span{font-size:2.4rem}
+  .tarjeta h3{color:var(--verde);margin:8px 0}
+  #urgencias{background:#fdeae6}
+  .urg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center}
+  .urg h2{text-align:left;margin-bottom:12px;color:var(--coral)}
+  .urg ul{background:#fff;border-radius:18px;padding:28px 28px 28px 46px}
+  .acordeon{max-width:760px;margin:auto}
+  .item{background:#fff;border-radius:12px;margin-bottom:12px;box-shadow:0 3px 12px #0000000d;overflow:hidden}
+  .item button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;background:none;border:0;padding:18px 22px;font:600 1.02rem inherit;font-family:inherit;color:var(--oscuro);cursor:pointer}
+  .item button::after{content:"+";font-size:1.4rem;line-height:1;color:var(--verde)}
+  .item button[aria-expanded="true"]::after{content:"−"}
+  .resp{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s,visibility .3s}
+  .resp>div{overflow:hidden}
+  .resp p{padding:0 22px 20px}
+  .item.abierto .resp{grid-template-rows:1fr;visibility:visible}
+  .ubic{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+  .mapa{width:100%;height:auto;border-radius:18px;display:block;font:600 14px system-ui,sans-serif}
+  .info p{margin-bottom:14px}
+  footer{background:var(--oscuro);color:#fff;text-align:center;padding:28px 0}
+  @media(max-width:700px){
+    .hamb{display:block}
+    .menu{display:none;width:100%;flex-direction:column;gap:10px;padding-bottom:16px}
+    .menu.ver{display:flex}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="cont">
+    <a href="#inicio" class="logo">🐾 Huellitas</a>
+    <button class="hamb" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <ul class="menu">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#urgencias">Urgencias</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="inicio">
+    <div class="cont">
+      <h1>Cuidamos a quien te cuida el corazón</h1>
+      <p>Medicina veterinaria cercana y profesional para perros, gatos y pequeños animales.</p>
+      <a class="btn" href="tel:+525512345678">📅 Agendar cita</a>
+      <a class="btn rojo" href="#urgencias">🚨 Urgencias 24 h</a>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <div class="cont">
+      <h2>Nuestros servicios</h2>
+      <div class="rejilla">
+        <article class="tarjeta"><span>🩺</span><h3>Consulta general</h3><p>Revisiones completas, diagnóstico y seguimiento personalizado.</p></article>
+        <article class="tarjeta"><span>💉</span><h3>Vacunación</h3><p>Esquemas de vacunas y desparasitación según edad y estilo de vida.</p></article>
+        <article class="tarjeta"><span>🏥</span><h3>Cirugía</h3><p>Esterilizaciones y cirugías de tejidos blandos con monitoreo anestésico.</p></article>
+        <article class="tarjeta"><span>🔬</span><h3>Laboratorio e imagen</h3><p>Análisis clínicos, rayos X y ultrasonido.</p></article>
+        <article class="tarjeta"><span>🦷</span><h3>Salud dental</h3><p>Limpiezas, extracciones y prevención de enfermedad periodontal.</p></article>
+        <article class="tarjeta"><span>✂️</span><h3>Estética</h3><p>Baño, corte y cuidado de uñas y oídos con trato paciente.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="urgencias">
+    <div class="cont urg">
+      <div>
+        <h2>Urgencias 24 horas</h2>
+        <p>Llámanos antes de salir para que preparemos la llegada de tu mascota.</p>
+        <p><a class="btn rojo" href="tel:+525587654321">📞 55 8765 4321</a></p>
+      </div>
+      <ul>
+        <li>Dificultad para respirar</li>
+        <li>Atropellamiento, caídas o golpes fuertes</li>
+        <li>Sangrado que no se detiene</li>
+        <li>Convulsiones o pérdida de conocimiento</li>
+        <li>Ingestión de venenos, medicamentos o chocolate</li>
+        <li>Abdomen inflamado o intentos de vomitar sin éxito</li>
+        <li>No puede orinar</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="cont">
+      <h2>Preguntas frecuentes</h2>
+      <div class="acordeon">
+        <div class="item"><button aria-expanded="false" aria-controls="r1">¿Necesito cita previa?</button><div class="resp" id="r1"><div><p>Para consultas y estética te recomendamos agendar. Las urgencias se atienden sin cita.</p></div></div></div>
+        <div class="item"><button aria-expanded="false" aria-controls="r2">¿Cuándo debo empezar a vacunar a mi cachorro?</button><div class="resp" id="r2"><div><p>Por lo general entre las 6 y 8 semanas de edad. El veterinario definirá el calendario tras revisarlo.</p></div></div></div>
+        <div class="item"><button aria-expanded="false" aria-controls="r3">¿Atienden animales exóticos?</button><div class="resp" id="r3"><div><p>Atendemos conejos, hurones y roedores. Para otras especies, consúltanos antes.</p></div></div></div>
+        <div class="item"><button aria-expanded="false" aria-controls="r4">¿Qué formas de pago aceptan?</button><div class="resp" id="r4"><div><p>Efectivo, tarjetas de débito y crédito, y transferencia.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacion">
+    <div class="cont">
+      <h2>Dónde estamos</h2>
+      <div class="ubic">
+        <svg class="mapa" viewBox="0 0 600 400" role="img" aria-label="Mapa: Huellitas está en la esquina de Av. de los Árboles y Calle Luna, frente al Parque Central">
+          <rect width="600" height="400" fill="#e9e5da"/>
+          <rect x="330" y="40" width="220" height="140" rx="14" fill="#b9dcae"/>
+          <path d="M0 225H600M290 0V400M0 25H600M110 0V400M0 345H600M480 225V400" stroke="#fff" stroke-width="26" fill="none"/>
+          <text x="440" y="115" text-anchor="middle" fill="#2f5e2a">Parque Central</text>
+          <text x="420" y="230" fill="#555">Av. de los Árboles</text>
+          <text transform="translate(295 150) rotate(-90)" fill="#555">Calle Luna</text>
+          <path d="M322 270c-20-28-32-42-32-58a32 32 0 1 1 64 0c0 16-12 30-32 58z" fill="#c8432f"/>
+          <circle cx="322" cy="212" r="12" fill="#fff"/>
+          <text x="322" y="297" text-anchor="middle" fill="#143d35">Huellitas</text>
+        </svg>
+        <div class="info">
+          <p>📍 <strong>Dirección:</strong><br>Av. de los Árboles 123, Col. Centro, Ciudad de México</p>
+          <p>🕘 <strong>Consultas:</strong><br>Lunes a sábado, 9:00 a 20:00<br>Urgencias: todos los días, 24 h</p>
+          <p>📞 <a href="tel:+525512345678">55 1234 5678</a><br>✉️ <a href="mailto:hola@huellitas.example">hola@huellitas.example</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="anio"></span> Veterinaria Huellitas</footer>
+
+<script>
+  const hamb = document.querySelector('.hamb');
+  const menu = document.querySelector('.menu');
+  function alternarMenu(ver){
+    menu.classList.toggle('ver', ver);
+    hamb.setAttribute('aria-expanded', ver);
+  }
+  hamb.addEventListener('click', () => alternarMenu(!menu.classList.contains('ver')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) alternarMenu(false); });
+
+  const botones = document.querySelectorAll('.item button');
+  botones.forEach(boton => boton.addEventListener('click', () => {
+    const abrir = boton.getAttribute('aria-expanded') === 'false';
+    botones.forEach(b => {
+      const activo = b === boton && abrir;
+      b.setAttribute('aria-expanded', activo);
+      b.parentElement.classList.toggle('abierto', activo);
+    });
+  }));
+
+  document.getElementById('anio').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

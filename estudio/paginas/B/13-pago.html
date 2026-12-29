@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finalizar compra - Mi Tienda</title>
+<style>
+  :root {
+    --texto: #1a1a1a;
+    --suave: #4a4a4a;
+    --fondo: #f4f5f7;
+    --panel: #ffffff;
+    --borde: #6b6b6b;
+    --principal: #0b4f9c;
+    --principal-osc: #073a75;
+    --error: #a4000f;
+    --foco: #b35c00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--texto);
+    background: var(--fondo);
+  }
+  .saltar {
+    position: absolute;
+    left: .5rem;
+    top: -10rem;
+    padding: .75rem 1rem;
+    background: var(--panel);
+    color: var(--principal);
+    z-index: 10;
+  }
+  .saltar:focus { top: .5rem; }
+  header, main, footer { max-width: 68rem; margin: 0 auto; padding: 1rem; }
+  h1 { margin: .5rem 0 0; font-size: 1.8rem; }
+  h2 { margin-top: 0; font-size: 1.35rem; }
+  .rejilla { display: grid; gap: 1.5rem; }
+  @media (min-width: 52rem) {
+    .rejilla { grid-template-columns: 1fr 22rem; align-items: start; }
+    .resumen { grid-column: 2; grid-row: 1; }
+    .formulario { grid-column: 1; grid-row: 1; }
+  }
+  .panel, fieldset {
+    background: var(--panel);
+    border: 1px solid #c4c7cc;
+    border-radius: .5rem;
+    padding: 1.25rem;
+    margin: 0 0 1.5rem;
+    min-width: 0;
+  }
+  legend { float: left; width: 100%; padding: 0; margin-bottom: 1rem; }
+  legend h2 { margin: 0; }
+  legend + * { clear: both; }
+  .campo { margin-bottom: 1.1rem; }
+  .fila { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+  label { display: block; font-weight: 600; }
+  .ayuda { display: block; color: var(--suave); font-size: .95rem; }
+  input, select {
+    width: 100%;
+    min-height: 3rem;
+    margin-top: .25rem;
+    padding: .5rem .75rem;
+    font: inherit;
+    color: var(--texto);
+    background: #fff;
+    border: 2px solid var(--borde);
+    border-radius: .35rem;
+  }
+  [aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+  .error { display: block; margin-top: .3rem; color: var(--error); font-weight: 600; }
+  .error:empty { display: none; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  #resumen-errores, #confirmacion {
+    border: 3px solid var(--error);
+    border-radius: .5rem;
+    background: var(--panel);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  #confirmacion { border-color: #14652f; }
+  #resumen-errores a { color: var(--error); }
+  [hidden] { display: none !important; }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; color: var(--suave); padding-bottom: .5rem; }
+  th, td { padding: .5rem 0; border-bottom: 1px solid #d5d7db; text-align: left; vertical-align: top; }
+  th + th, td:last-child { text-align: right; white-space: nowrap; padding-left: .75rem; }
+  tbody th, tfoot th { font-weight: 400; }
+  .total th, .total td { font-weight: 700; font-size: 1.25rem; border-bottom: 0; }
+  button {
+    width: 100%;
+    min-height: 3.25rem;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--principal);
+    border: 2px solid transparent;
+    border-radius: .35rem;
+    cursor: pointer;
+  }
+  button:hover { background: var(--principal-osc); }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (forced-colors: active) {
+    button { border-color: ButtonText; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<header>
+  <h1>Finalizar compra</h1>
+  <p>Todos los campos son obligatorios, salvo los marcados como opcionales.</p>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <div id="confirmacion" role="region" aria-labelledby="titulo-ok" tabindex="-1" hidden>
+    <h2 id="titulo-ok">Datos validados correctamente</h2>
+    <p>Esto es una demostración: no se ha enviado ningún dato ni se ha realizado ningún cargo.</p>
+  </div>
+
+  <div class="rejilla" id="compra">
+    <section class="panel resumen" aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen">Resumen de la compra</h2>
+      <table>
+        <caption>Precios en euros, IVA incluido</caption>
+        <thead>
+          <tr><th scope="col">Artículo</th><th scope="col">Importe</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Mochila urbana azul<span class="ayuda">Cantidad: 1</span></th><td>39,90 €</td></tr>
+          <tr><th scope="row">Botella térmica<span class="ayuda">Cantidad: 2, a 12,50 € cada una</span></th><td>25,00 €</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Subtotal</th><td>64,90 €</td></tr>
+          <tr><th scope="row">Envío</th><td>4,95 €</td></tr>
+          <tr class="total"><th scope="row">Total</th><td>69,85 €</td></tr>
+        </tfoot>
+      </table>
+      <p class="ayuda">IVA (21 %) incluido en el total: 12,12 €</p>
+    </section>
+
+    <div class="formulario">
+      <div id="resumen-errores" role="region" aria-labelledby="titulo-errores" tabindex="-1" hidden>
+        <h2 id="titulo-errores"></h2>
+        <ul></ul>
+      </div>
+
+      <form id="pago" method="post">
+        <fieldset>
+          <legend><h2>Dirección de envío</h2></legend>
+          <div class="campo">
+            <label for="nombre">Nombre y apellidos</label>
+            <input id="nombre" name="nombre" autocomplete="shipping name" required>
+          </div>
+          <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <span class="ayuda" id="email-ayuda">Ejemplo: nombre@dominio.es</span>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-ayuda" required>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <span class="ayuda" id="telefono-ayuda">Para avisos de la entrega</span>
+            <input id="telefono" name="telefono" type="tel" autocomplete="shipping tel" aria-describedby="telefono-ayuda" required>
+          </div>
+          <div class="campo">
+            <label for="direccion">Calle y número</label>
+            <input id="direccion" name="direccion" autocomplete="shipping address-line1" required>
+          </div>
+          <div class="campo">
+            <label for="piso">Piso, puerta u otros datos (opcional)</label>
+            <input id="piso" name="piso" autocomplete="shipping address-line2">
+          </div>
+          <div class="fila">
+            <div class="campo">
+              <label for="cp">Código postal</label>
+              <span class="ayuda" id="cp-ayuda">5 cifras</span>
+              <input id="cp" name="cp" inputmode="numeric" autocomplete="shipping postal-code" aria-describedby="cp-ayuda" required>
+            </div>
+            <div class="campo">
+              <label for="ciudad">Localidad</label>
+              <span class="ayuda" aria-hidden="true">&nbsp;</span>
+              <input id="ciudad" name="ciudad" autocomplete="shipping address-level2" required>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="provincia">Provincia</label>
+            <input id="provincia" name="provincia" autocomplete="shipping address-level1" required>
+          </div>
+          <p>País de envío: España</p>
+        </fieldset>
+
+        <fieldset>
+          <legend><h2>Datos de la tarjeta</h2></legend>
+          <div class="campo">
+            <label for="titular">Titular de la tarjeta</label>
+            <input id="titular" autocomplete="cc-name" required>
+          </div>
+          <div class="campo">
+            <label for="tarjeta">Número de tarjeta</label>
+            <span class="ayuda" id="tarjeta-ayuda">De 13 a 19 cifras. Puede escribir espacios.</span>
+            <input id="tarjeta" inputmode="numeric" autocomplete="cc-number" aria-describedby="tarjeta-ayuda" required>
+          </div>
+          <div class="fila">
+            <div class="campo">
+              <label for="caducidad">Fecha de caducidad</label>
+              <span class="ayuda" id="caducidad-ayuda">Mes y año. Ejemplo: 0829 o 08/29</span>
+              <input id="caducidad" inputmode="numeric" autocomplete="cc-exp" aria-describedby="caducidad-ayuda" required>
+            </div>
+            <div class="campo">
+              <label for="cvc">Código de seguridad (CVC)</label>
+              <span class="ayuda" id="cvc-ayuda">3 o 4 cifras impresas en la tarjeta</span>
+              <input id="cvc" inputmode="numeric" autocomplete="cc-csc" aria-describedby="cvc-ayuda" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <button type="submit">Pagar 69,85 €</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p class="ayuda">¿Necesita ayuda para completar la compra? Contacte con el servicio de atención al cliente de la tienda.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const form = document.getElementById("pago");
+  const resumen = document.getElementById("resumen-errores");
+  const campos = Array.from(form.querySelectorAll("input"));
+  const tituloPagina = document.title;
+  form.noValidate = true;
+
+  const vacios = {
+    nombre: "Escriba su nombre y apellidos.",
+    email: "Escriba su correo electrónico.",
+    telefono: "Escriba su teléfono.",
+    direccion: "Escriba la calle y el número.",
+    cp: "Escriba el código postal.",
+    ciudad: "Escriba la localidad.",
+    provincia: "Escriba la provincia.",
+    titular: "Escriba el nombre del titular de la tarjeta.",
+    tarjeta: "Escriba el número de tarjeta.",
+    caducidad: "Escriba la fecha de caducidad.",
+    cvc: "Escriba el código de seguridad."
+  };
+
+  function luhn(numero) {
+    let suma = 0;
+    for (let i = 0; i < numero.length; i++) {
+      let n = Number(numero[numero.length - 1 - i]);
+      if (i % 2) { n *= 2; if (n > 9) n -= 9; }
+      suma += n;
+    }
+    return suma % 10 === 0;
+  }
+
+  function comprobar(campo) {
+    const valor = campo.value.trim();
+    if (!valor) return campo.required ? vacios[campo.id] : "";
+    switch (campo.id) {
+      case "email":
+        return campo.validity.valid ? "" : "El correo no es válido. Ejemplo: nombre@dominio.es";
+      case "telefono":
+        return /^\+?\d{9,15}$/.test(valor.replace(/[\s().-]/g, "")) ? "" : "El teléfono debe tener al menos 9 cifras.";
+      case "cp":
+        return /^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(valor) ? "" : "El código postal debe ser español y tener 5 cifras.";
+      case "tarjeta": {
+        const n = valor.replace(/[\s-]/g, "");
+        return /^\d{13,19}$/.test(n) && luhn(n) ? "" : "El número de tarjeta no es válido. Revise las cifras.";
+      }
+      case "caducidad": {
+        const m = valor.match(/^(0[1-9]|1[0-2])\s*\/?\s*(\d{2}|20\d{2})$/);
+        if (!m) return "Escriba el mes y el año. Ejemplo: 08/29";
+        const anio = Number(m[2].length === 2 ? "20" + m[2] : m[2]);
+        return new Date(anio, Number(m[1]), 1) > new Date() ? "" : "La tarjeta está caducada.";
+      }
+      case "cvc":
+        return /^\d{3,4}$/.test(valor) ? "" : "El código debe tener 3 o 4 cifras.";
+      default:
+        return "";
+    }
+  }
+
+  function marcar(campo, mensaje) {
+    const id = campo.id + "-error";
+    let nodo = document.getElementById(id);
+    if (!nodo) {
+      nodo = document.createElement("span");
+      nodo.id = id;
+      nodo.className = "error";
+      campo.after(nodo);
+      const descripcion = campo.getAttribute("aria-describedby");
+      campo.setAttribute("aria-describedby", descripcion ? descripcion + " " + id : id);
+    }
+    nodo.textContent = mensaje ? "Error: " + mensaje : "";
+    if (mensaje) campo.setAttribute("aria-invalid", "true");
+    else campo.removeAttribute("aria-invalid");
+  }
+
+  campos.forEach(function (campo) {
+    campo.addEventListener("input", function () {
+      if (campo.hasAttribute("aria-invalid") && !comprobar(campo)) marcar(campo, "");
+    });
+  });
+
+  form.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    const lista = resumen.querySelector("ul");
+    lista.textContent = "";
+
+    campos.forEach(function (campo) {
+      const mensaje = comprobar(campo);
+      marcar(campo, mensaje);
+      if (!mensaje) return;
+      const li = document.createElement("li");
+      const enlace = document.createElement("a");
+      enlace.href = "#" + campo.id;
+      enlace.textContent = mensaje;
+      enlace.addEventListener("click", function (e) {
+        e.preventDefault();
+        campo.focus();
+      });
+      li.append(enlace);
+      lista.append(li);
+    });
+
+    const total = lista.children.length;
+    if (total) {
+      document.getElementById("titulo-errores").textContent =
+        total === 1 ? "Hay 1 error en el formulario" : "Hay " + total + " errores en el formulario";
+      document.title = "Error: " + tituloPagina;
+      resumen.hidden = false;
+      resumen.focus();
+    } else {
+      resumen.hidden = true;
+      document.title = tituloPagina;
+      form.reset();
+      document.getElementById("compra").hidden = true;
+      const ok = document.getElementById("confirmacion");
+      ok.hidden = false;
+      ok.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

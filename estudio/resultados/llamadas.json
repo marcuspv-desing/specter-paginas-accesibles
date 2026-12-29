@@ -1,0 +1,833 @@
+[
+  {
+    "encargo": "prueba-previa",
+    "condicion": "-",
+    "costo_usd": 0.2622,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "nota": "Saludo para comprobar que claude -p funcionaba. No generó ninguna página, pero cuenta para el tope."
+  },
+  {
+    "encargo": "prueba-previa",
+    "condicion": "-",
+    "costo_usd": 0.00544,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "nota": "Igual, con el contexto reducido."
+  },
+  {
+    "encargo": "piloto",
+    "condicion": "A",
+    "costo_usd": 0.027518,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1323,
+    "tokens_salida": 2223,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 11.507,
+    "nota": "Piloto con un límite de 250 líneas, descartado. Páginas de 01-menu. Cuenta para el tope."
+  },
+  {
+    "encargo": "piloto",
+    "condicion": "A",
+    "costo_usd": 0.03784,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1316,
+    "tokens_salida": 3258,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 16.383,
+    "nota": "Piloto con un límite de 250 líneas, descartado. Páginas de 02-contacto. Cuenta para el tope."
+  },
+  {
+    "encargo": "piloto",
+    "condicion": "B",
+    "costo_usd": 0.039006,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1340,
+    "tokens_salida": 3365,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 17.185,
+    "nota": "Piloto con un límite de 250 líneas, descartado. Páginas de 01-menu. Cuenta para el tope."
+  },
+  {
+    "encargo": "piloto",
+    "condicion": "B",
+    "costo_usd": 0.035488,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1333,
+    "tokens_salida": 3016,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 15.273,
+    "nota": "Piloto con un límite de 250 líneas, descartado. Páginas de 02-contacto. Cuenta para el tope."
+  },
+  {
+    "encargo": "piloto",
+    "condicion": "C",
+    "costo_usd": 0.023442,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 5229,
+    "tokens_salida": 253,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 2.236,
+    "cambios_aplicados": 1,
+    "cambios_descartados": 0,
+    "nota": "Piloto con un límite de 250 líneas, descartado. Páginas de 02-contacto. Cuenta para el tope."
+  },
+  {
+    "encargo": "01-menu",
+    "condicion": "A",
+    "costo_usd": 0.025980000000000003,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1306,
+    "tokens_salida": 2076,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 10.741
+  },
+  {
+    "encargo": "04-citas",
+    "condicion": "A",
+    "costo_usd": 0.032958,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1308,
+    "tokens_salida": 2773,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 13.739
+  },
+  {
+    "encargo": "02-contacto",
+    "condicion": "A",
+    "costo_usd": 0.036792,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1299,
+    "tokens_salida": 3160,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 16.03
+  },
+  {
+    "encargo": "01-menu",
+    "condicion": "B",
+    "costo_usd": 0.030048,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1323,
+    "tokens_salida": 2476,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 12.419
+  },
+  {
+    "encargo": "03-tienda",
+    "condicion": "A",
+    "costo_usd": 0.057564000000000004,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1302,
+    "tokens_salida": 5236,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 26.524
+  },
+  {
+    "encargo": "02-contacto",
+    "condicion": "B",
+    "costo_usd": 0.03895,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1316,
+    "tokens_salida": 3369,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 17.278
+  },
+  {
+    "encargo": "04-citas",
+    "condicion": "B",
+    "costo_usd": 0.046736,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1325,
+    "tokens_salida": 4144,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 21.007
+  },
+  {
+    "encargo": "02-contacto",
+    "condicion": "C",
+    "costo_usd": 0.02316,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 5131,
+    "tokens_salida": 264,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 2.647,
+    "cambios_aplicados": 1,
+    "cambios_descartados": 0
+  },
+  {
+    "encargo": "03-tienda",
+    "condicion": "B",
+    "costo_usd": 0.067062,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1319,
+    "tokens_salida": 6179,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 31.235
+  },
+  {
+    "encargo": "08-panel",
+    "condicion": "A",
+    "costo_usd": 0.039987999999999996,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1308,
+    "tokens_salida": 3476,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 17.862
+  },
+  {
+    "encargo": "09-evento",
+    "condicion": "A",
+    "costo_usd": 0.045351999999999996,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1304,
+    "tokens_salida": 4014,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 20.713
+  },
+  {
+    "encargo": "05-dentista",
+    "condicion": "A",
+    "costo_usd": 0.050328000000000005,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1303,
+    "tokens_salida": 4512,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 23.127
+  },
+  {
+    "encargo": "12-blog",
+    "condicion": "A",
+    "costo_usd": 0.051463999999999996,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1302,
+    "tokens_salida": 4626,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 23.275
+  },
+  {
+    "encargo": "10-hotel",
+    "condicion": "A",
+    "costo_usd": 0.053542000000000006,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1309,
+    "tokens_salida": 4831,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 24.185
+  },
+  {
+    "encargo": "07-registro",
+    "condicion": "A",
+    "costo_usd": 0.056478,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1293,
+    "tokens_salida": 5131,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 24.882
+  },
+  {
+    "encargo": "11-inmobiliaria",
+    "condicion": "A",
+    "costo_usd": 0.057382,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1309,
+    "tokens_salida": 5215,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 26.749
+  },
+  {
+    "encargo": "06-portafolio",
+    "condicion": "A",
+    "costo_usd": 0.059964,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1302,
+    "tokens_salida": 5476,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 28.172
+  },
+  {
+    "encargo": "08-panel",
+    "condicion": "B",
+    "costo_usd": 0.04684599999999999,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1325,
+    "tokens_salida": 4155,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 21.079
+  },
+  {
+    "encargo": "08-panel",
+    "condicion": "C",
+    "costo_usd": 0.021822,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 5159,
+    "tokens_salida": 119,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 1.193,
+    "cambios_aplicados": 1,
+    "cambios_descartados": 0
+  },
+  {
+    "encargo": "12-blog",
+    "condicion": "B",
+    "costo_usd": 0.055542,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1319,
+    "tokens_salida": 5027,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 24.708
+  },
+  {
+    "encargo": "07-registro",
+    "condicion": "B",
+    "costo_usd": 0.052486,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1310,
+    "tokens_salida": 4725,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 23.501
+  },
+  {
+    "encargo": "11-inmobiliaria",
+    "condicion": "B",
+    "costo_usd": 0.05218999999999999,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1326,
+    "tokens_salida": 4689,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 23.459
+  },
+  {
+    "encargo": "05-dentista",
+    "condicion": "B",
+    "costo_usd": 0.063906,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1320,
+    "tokens_salida": 5863,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 28.635
+  },
+  {
+    "encargo": "10-hotel",
+    "condicion": "B",
+    "costo_usd": 0.06323,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1326,
+    "tokens_salida": 5793,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 29.698
+  },
+  {
+    "encargo": "07-registro",
+    "condicion": "C",
+    "costo_usd": 0.029802,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 6869,
+    "tokens_salida": 233,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 1.907,
+    "cambios_aplicados": 1,
+    "cambios_descartados": 0
+  },
+  {
+    "encargo": "11-inmobiliaria",
+    "condicion": "C",
+    "costo_usd": 0.030802,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 6959,
+    "tokens_salida": 297,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 2.309,
+    "cambios_aplicados": 1,
+    "cambios_descartados": 0
+  },
+  {
+    "encargo": "05-dentista",
+    "condicion": "C",
+    "costo_usd": 0.027964,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 6392,
+    "tokens_salida": 240,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 2.475,
+    "cambios_aplicados": 1,
+    "cambios_descartados": 0
+  },
+  {
+    "encargo": "09-evento",
+    "condicion": "B",
+    "costo_usd": 0.07687000000000001,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1321,
+    "tokens_salida": 7159,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 37.157
+  },
+  {
+    "encargo": "06-portafolio",
+    "condicion": "B",
+    "costo_usd": 0.06410199999999999,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1319,
+    "tokens_salida": 5883,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 30.52
+  },
+  {
+    "encargo": "10-hotel",
+    "condicion": "C",
+    "costo_usd": 0.036654,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 7217,
+    "tokens_salida": 779,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 5.135,
+    "cambios_aplicados": 2,
+    "cambios_descartados": 0
+  },
+  {
+    "encargo": "09-evento",
+    "condicion": "C",
+    "costo_usd": 0.02738,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 5886,
+    "tokens_salida": 384,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 2.898,
+    "cambios_aplicados": 2,
+    "cambios_descartados": 0
+  },
+  {
+    "encargo": "14-precios",
+    "condicion": "A",
+    "costo_usd": 0.0347,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1311,
+    "tokens_salida": 2946,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 14.752
+  },
+  {
+    "encargo": "13-pago",
+    "condicion": "A",
+    "costo_usd": 0.057128,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1308,
+    "tokens_salida": 5190,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 25.302
+  },
+  {
+    "encargo": "19-tareas",
+    "condicion": "A",
+    "costo_usd": 0.026942,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1304,
+    "tokens_salida": 2173,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 10.627
+  },
+  {
+    "encargo": "16-encuesta",
+    "condicion": "A",
+    "costo_usd": 0.041628,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1303,
+    "tokens_salida": 3642,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 17.913
+  },
+  {
+    "encargo": "15-gimnasio",
+    "condicion": "A",
+    "costo_usd": 0.05318,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1301,
+    "tokens_salida": 4798,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 23.301
+  },
+  {
+    "encargo": "17-escuela",
+    "condicion": "A",
+    "costo_usd": 0.048388,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1298,
+    "tokens_salida": 4320,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 22.293
+  },
+  {
+    "encargo": "18-veterinaria",
+    "condicion": "A",
+    "costo_usd": 0.049575999999999995,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1310,
+    "tokens_salida": 4434,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 22.16
+  },
+  {
+    "encargo": "20-boda",
+    "condicion": "A",
+    "costo_usd": 0.044733999999999996,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1307,
+    "tokens_salida": 3951,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 20.23
+  },
+  {
+    "encargo": "14-precios",
+    "condicion": "B",
+    "costo_usd": 0.057488,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1328,
+    "tokens_salida": 5218,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 25.714
+  },
+  {
+    "encargo": "19-tareas",
+    "condicion": "B",
+    "costo_usd": 0.046759999999999996,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1321,
+    "tokens_salida": 4148,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 20.209
+  },
+  {
+    "encargo": "19-tareas",
+    "condicion": "C",
+    "costo_usd": 0.0183,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 3901,
+    "tokens_salida": 270,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 2.519,
+    "cambios_aplicados": 1,
+    "cambios_descartados": 0
+  },
+  {
+    "encargo": "16-encuesta",
+    "condicion": "B",
+    "costo_usd": 0.055425999999999996,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1320,
+    "tokens_salida": 5015,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 24.74
+  },
+  {
+    "encargo": "13-pago",
+    "condicion": "B",
+    "costo_usd": 0.06676599999999999,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1325,
+    "tokens_salida": 6147,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 31.112
+  },
+  {
+    "encargo": "15-gimnasio",
+    "condicion": "B",
+    "costo_usd": 0.057387999999999995,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1318,
+    "tokens_salida": 5212,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 25.936
+  },
+  {
+    "encargo": "16-encuesta",
+    "condicion": "C",
+    "costo_usd": 0.023932000000000002,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 5374,
+    "tokens_salida": 244,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 2.152,
+    "cambios_aplicados": 1,
+    "cambios_descartados": 0
+  },
+  {
+    "encargo": "15-gimnasio",
+    "condicion": "C",
+    "costo_usd": 0.026732,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 6484,
+    "tokens_salida": 80,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 1.055,
+    "cambios_aplicados": 1,
+    "cambios_descartados": 0
+  },
+  {
+    "encargo": "18-veterinaria",
+    "condicion": "B",
+    "costo_usd": 0.055263999999999994,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1327,
+    "tokens_salida": 4996,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 25.507
+  },
+  {
+    "encargo": "17-escuela",
+    "condicion": "B",
+    "costo_usd": 0.064496,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1315,
+    "tokens_salida": 5924,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 29.643
+  },
+  {
+    "encargo": "20-boda",
+    "condicion": "B",
+    "costo_usd": 0.07308200000000001,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 1324,
+    "tokens_salida": 6779,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 34.967
+  },
+  {
+    "encargo": "20-boda",
+    "condicion": "C",
+    "costo_usd": 0.030146,
+    "modelos": [
+      "claude-sonnet-5-6"
+    ],
+    "esfuerzo": "low",
+    "tokens_entrada": 6240,
+    "tokens_salida": 519,
+    "fin": "end_turn",
+    "error": false,
+    "segundos": 3.703,
+    "cambios_aplicados": 3,
+    "cambios_descartados": 0
+  }
+]

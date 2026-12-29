@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de ventas</title>
+<style>
+  :root{--fondo:#f4f6f8;--caja:#fff;--texto:#17202a;--suave:#45525f;--borde:#6b7785;--acento:#0b5cad;--bien:#11632f;--mal:#a3161a;--foco:#b45309}
+  :root[data-tema="oscuro"]{--fondo:#0d1117;--caja:#161c24;--texto:#f0f4f8;--suave:#c3ccd6;--borde:#8b98a8;--acento:#7cbcff;--bien:#6fdc95;--mal:#ff9c9c;--foco:#ffd166}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5}
+  .saltar{position:absolute;left:-999rem;background:var(--caja);color:var(--acento);padding:.75rem}
+  .saltar:focus{left:.5rem;top:.5rem;z-index:2}
+  header,main,footer{max-width:70rem;margin:auto;padding:1rem}
+  header{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+  h1{margin:0;font-size:1.8rem}
+  h2{margin:0 0 .75rem;font-size:1.25rem}
+  .controles{display:flex;flex-wrap:wrap;gap:.5rem}
+  button,select,input{font:inherit;min-height:2.75rem;padding:.4rem .8rem;border:2px solid var(--borde);border-radius:.4rem;background:var(--caja);color:var(--texto)}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+  section{background:var(--caja);border:1px solid var(--borde);border-radius:.6rem;padding:1rem;margin-bottom:1rem}
+  .indicadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin:0}
+  .indicadores div{border:1px solid var(--borde);border-radius:.5rem;padding:.75rem}
+  dt{color:var(--suave)}
+  dd{margin:0}
+  .valor{font-size:1.8rem;font-weight:700}
+  .sube{color:var(--bien)}.baja{color:var(--mal)}
+  .desplaza{overflow-x:auto}
+  svg{display:block;width:100%;min-width:36rem;height:auto}
+  svg text{fill:var(--texto);font-size:14px}
+  svg rect{fill:var(--acento)}
+  table{width:100%;border-collapse:collapse}
+  caption{text-align:left;color:var(--suave);margin-bottom:.5rem}
+  th,td{padding:.6rem;border-bottom:1px solid var(--borde);text-align:left;white-space:nowrap}
+  .num{text-align:right}
+  summary{cursor:pointer;padding:.5rem 0;color:var(--acento)}
+  label{margin-right:.5rem}
+  footer{color:var(--suave)}
+  @media (forced-colors:active){svg rect{fill:CanvasText}svg text{fill:CanvasText}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header>
+  <h1>Panel de ventas</h1>
+  <div class="controles" role="group" aria-label="Opciones de visualización">
+    <button type="button" id="menor" aria-label="Reducir tamaño del texto">A−</button>
+    <button type="button" id="mayor" aria-label="Aumentar tamaño del texto">A+</button>
+    <button type="button" id="tema" aria-pressed="false">Modo oscuro</button>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <p><strong>Datos de ejemplo</strong> del año 2026. Importes en euros.</p>
+
+  <section aria-labelledby="t-ind">
+    <h2 id="t-ind">Indicadores de diciembre</h2>
+    <dl class="indicadores" id="indicadores"></dl>
+  </section>
+
+  <section aria-labelledby="t-graf">
+    <h2 id="t-graf">Ventas por mes</h2>
+    <p id="resumen"></p>
+    <div class="desplaza" tabindex="0" role="region" aria-label="Gráfica de ventas por mes, desplazable">
+      <svg id="grafica" viewBox="0 0 800 320" role="img" aria-labelledby="t-graf" aria-describedby="resumen"></svg>
+    </div>
+    <details>
+      <summary>Ver los datos de la gráfica en una tabla</summary>
+      <table>
+        <caption>Ventas y pedidos por mes, 2026</caption>
+        <thead><tr><th scope="col">Mes</th><th scope="col" class="num">Ventas</th><th scope="col" class="num">Pedidos</th></tr></thead>
+        <tbody id="datos-mes"></tbody>
+      </table>
+    </details>
+  </section>
+
+  <section aria-labelledby="t-ped">
+    <h2 id="t-ped">Últimos pedidos</h2>
+    <p>
+      <label for="estado">Filtrar por estado</label>
+      <select id="estado">
+        <option value="">Todos</option>
+        <option>Entregado</option>
+        <option>Enviado</option>
+        <option>Pendiente</option>
+        <option>Cancelado</option>
+      </select>
+    </p>
+    <p id="aviso" role="status"></p>
+    <div class="desplaza" tabindex="0" role="region" aria-label="Tabla de últimos pedidos, desplazable">
+      <table>
+        <caption>Pedidos más recientes primero</caption>
+        <thead><tr><th scope="col">Pedido</th><th scope="col">Fecha</th><th scope="col">Cliente</th><th scope="col">Estado</th><th scope="col" class="num">Importe</th></tr></thead>
+        <tbody id="pedidos"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>Panel de demostración.</footer>
+
+<script>
+const meses = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const ventas = [18200,17450,21300,22100,24800,23900,26500,19800,25400,27900,31200,36400];
+const numPedidos = [240,231,276,289,318,305,334,262,322,351,398,455];
+const pedidos = [
+  ["#1052","28/12/2026","Lucía Martín","Pendiente",124.50],
+  ["#1051","28/12/2026","Carlos Ruiz","Pendiente",89.90],
+  ["#1050","27/12/2026","Ana Gómez","Enviado",215.00],
+  ["#1049","27/12/2026","Javier López","Enviado",47.25],
+  ["#1048","26/12/2026","Marta Sánchez","Entregado",310.80],
+  ["#1047","24/12/2026","Pablo Díaz","Cancelado",65.00],
+  ["#1046","23/12/2026","Elena Torres","Entregado",158.40],
+  ["#1045","22/12/2026","Sergio Navarro","Entregado",92.10]
+];
+
+const $ = id => document.getElementById(id);
+const euros = (n, d = 0) => new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:"always"}).format(n);
+const decimal = n => n.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:1});
+const total = ventas.reduce((a,b) => a+b, 0);
+
+const ticket = i => ventas[i] / numPedidos[i];
+const indicadores = [
+  ["Ventas", euros(ventas[11]), ventas[11], ventas[10]],
+  ["Pedidos", numPedidos[11], numPedidos[11], numPedidos[10]],
+  ["Ticket medio", euros(ticket(11),2), ticket(11), ticket(10)],
+  ["Ventas acumuladas del año", euros(total)]
+];
+$("indicadores").innerHTML = indicadores.map(([nombre,valor,actual,previo]) => {
+  let cambio = "<dd>De enero a diciembre</dd>";
+  if (previo) {
+    const p = (actual/previo - 1) * 100;
+    cambio = `<dd class="${p>=0?"sube":"baja"}"><span aria-hidden="true">${p>=0?"▲":"▼"}</span> ${p>=0?"Sube":"Baja"} un ${decimal(Math.abs(p))} % frente a noviembre</dd>`;
+  }
+  return `<div><dt>${nombre}</dt><dd class="valor">${valor}</dd>${cambio}</div>`;
+}).join("");
+
+const max = Math.max(...ventas), min = Math.min(...ventas);
+$("resumen").textContent = `Total anual: ${euros(total)}. El mejor mes fue ${meses[ventas.indexOf(max)].toLowerCase()} (${euros(max)}) y el más bajo, ${meses[ventas.indexOf(min)].toLowerCase()} (${euros(min)}).`;
+
+$("grafica").innerHTML = ventas.map((v,i) => {
+  const x = 10 + i*65, h = v/max*250, y = 285 - h;
+  return `<rect x="${x}" y="${y}" width="48" height="${h}" rx="3"/>
+    <text x="${x+24}" y="${y-8}" text-anchor="middle">${decimal(v/1000)} k</text>
+    <text x="${x+24}" y="308" text-anchor="middle">${meses[i].slice(0,3)}</text>`;
+}).join("");
+
+$("datos-mes").innerHTML = meses.map((m,i) => `<tr><th scope="row">${m}</th><td class="num">${euros(ventas[i])}</td><td class="num">${numPedidos[i]}</td></tr>`).join("");
+
+function pintarPedidos() {
+  const f = $("estado").value;
+  const lista = pedidos.filter(p => !f || p[3] === f);
+  $("pedidos").innerHTML = lista.map(([id,fecha,cliente,estado,importe]) =>
+    `<tr><th scope="row">${id}</th><td>${fecha}</td><td>${cliente}</td><td>${estado}</td><td class="num">${euros(importe,2)}</td></tr>`).join("");
+  $("aviso").textContent = `Mostrando ${lista.length} de ${pedidos.length} pedidos.`;
+}
+$("estado").addEventListener("change", pintarPedidos);
+pintarPedidos();
+
+let escala = 100;
+function cambiarTexto(paso) {
+  escala = Math.min(200, Math.max(80, escala + paso));
+  document.documentElement.style.fontSize = escala + "%";
+}
+$("menor").addEventListener("click", () => cambiarTexto(-10));
+$("mayor").addEventListener("click", () => cambiarTexto(10));
+
+function ponerTema(oscuro) {
+  document.documentElement.dataset.tema = oscuro ? "oscuro" : "claro";
+  $("tema").setAttribute("aria-pressed", oscuro);
+}
+ponerTema(matchMedia("(prefers-color-scheme: dark)").matches);
+$("tema").addEventListener("click", () => ponerTema($("tema").getAttribute("aria-pressed") !== "true"));
+</script>
+</body>
+</html>

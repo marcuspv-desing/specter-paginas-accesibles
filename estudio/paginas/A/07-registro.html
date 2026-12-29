@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monedero · Acceso</title>
+<style>
+  :root{
+    --verde:#0f766e; --verde-osc:#115e59; --menta:#ccfbf1;
+    --texto:#0f172a; --gris:#64748b; --borde:#cbd5e1;
+    --error:#b91c1c; --ok:#15803d; --fondo:#f1f5f9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);min-height:100vh;display:grid;place-items:center;padding:20px}
+  .contenedor{width:100%;max-width:940px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.12)}
+
+  .marca{background:linear-gradient(150deg,var(--verde),#042f2e);color:#fff;padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem}
+  .logo svg{width:34px;height:34px}
+  .marca h2{font-size:1.9rem;line-height:1.2;margin-bottom:12px}
+  .marca p{color:var(--menta);line-height:1.6}
+  .tarjeta{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:18px}
+  .tarjeta small{color:var(--menta)}
+  .tarjeta strong{display:block;font-size:1.6rem;margin:4px 0 14px}
+  .barras{display:flex;align-items:flex-end;gap:8px;height:70px}
+  .barras span{flex:1;background:#5eead4;border-radius:4px 4px 0 0}
+
+  .panel{padding:44px}
+  .pestanas{display:grid;grid-template-columns:1fr 1fr;background:var(--fondo);border-radius:10px;padding:4px;margin-bottom:28px}
+  .pestanas button{border:0;background:none;padding:10px;border-radius:8px;font:inherit;font-weight:600;color:var(--gris);cursor:pointer}
+  .pestanas button[aria-pressed="true"]{background:#fff;color:var(--texto);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  h1{font-size:1.5rem;margin-bottom:6px}
+  .sub{color:var(--gris);margin-bottom:22px}
+  .campo{margin-bottom:16px}
+  label{display:block;font-size:.9rem;font-weight:600;margin-bottom:6px}
+  input[type=text],input[type=email],input[type=password]{width:100%;padding:12px 14px;border:1px solid var(--borde);border-radius:10px;font:inherit}
+  input:focus-visible,button:focus-visible{outline:3px solid #2dd4bf;outline-offset:1px}
+  input[aria-invalid="true"]{border-color:var(--error)}
+  .clave{position:relative}
+  .clave input{padding-right:84px!important}
+  .ver{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--verde);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;padding:6px 8px}
+  .error{color:var(--error);font-size:.82rem;margin-top:5px;min-height:1em}
+  .fuerza{height:5px;background:#e2e8f0;border-radius:5px;margin-top:8px;overflow:hidden}
+  .fuerza i{display:block;height:100%;width:0;transition:.3s}
+  .pista{font-size:.8rem;color:var(--gris);margin-top:5px}
+  .fila{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:.9rem;margin-bottom:18px}
+  .check{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0}
+  .check input{margin-top:3px;accent-color:var(--verde)}
+  .enlace{border:0;background:none;color:var(--verde);font:inherit;font-weight:600;cursor:pointer}
+  .principal{width:100%;padding:13px;border:0;border-radius:10px;background:var(--verde);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .principal:hover{background:var(--verde-osc)}
+  .principal:disabled{opacity:.65;cursor:wait}
+  .aviso{margin-top:16px;font-size:.9rem;text-align:center;color:var(--ok);min-height:1.2em}
+
+  @media (max-width:760px){
+    .contenedor{grid-template-columns:1fr;max-width:460px}
+    .marca{padding:28px}
+    .marca .tarjeta,.marca p{display:none}
+    .marca h2{font-size:1.35rem;margin:0}
+    .panel{padding:28px}
+  }
+</style>
+</head>
+<body>
+<main class="contenedor">
+  <section class="marca">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5eead4"/><path d="M7 22l6-7 4 4 8-9" fill="none" stroke="#042f2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Monedero
+    </div>
+    <div>
+      <h2>Tu dinero, claro y bajo control.</h2>
+      <p>Registra gastos, crea presupuestos y alcanza tus metas de ahorro.</p>
+    </div>
+    <div class="tarjeta" aria-hidden="true">
+      <small>Ahorro acumulado (ejemplo)</small>
+      <strong>2.480,50 €</strong>
+      <div class="barras">
+        <span style="height:30%"></span><span style="height:45%"></span><span style="height:40%"></span><span style="height:62%"></span><span style="height:75%"></span><span style="height:100%"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="pestanas">
+      <button type="button" id="tabLogin" aria-pressed="true">Iniciar sesión</button>
+      <button type="button" id="tabRegistro" aria-pressed="false">Crear cuenta</button>
+    </div>
+    <h1 id="titulo">Bienvenido de nuevo</h1>
+    <p class="sub" id="subtitulo">Entra para ver tus finanzas.</p>
+
+    <form id="formulario" novalidate>
+      <div class="campo solo-registro" hidden>
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" autocomplete="name">
+        <p class="error" id="e-nombre" aria-live="polite"></p>
+      </div>
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" autocomplete="email" placeholder="tu@correo.com">
+        <p class="error" id="e-correo" aria-live="polite"></p>
+      </div>
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <div class="clave">
+          <input type="password" id="clave" autocomplete="current-password">
+          <button type="button" class="ver" data-para="clave" aria-pressed="false">Mostrar</button>
+        </div>
+        <div class="solo-registro" hidden>
+          <div class="fuerza"><i id="barra"></i></div>
+          <p class="pista" id="pista">Mínimo 8 caracteres.</p>
+        </div>
+        <p class="error" id="e-clave" aria-live="polite"></p>
+      </div>
+      <div class="campo solo-registro" hidden>
+        <label for="repetir">Repite la contraseña</label>
+        <div class="clave">
+          <input type="password" id="repetir" autocomplete="new-password">
+          <button type="button" class="ver" data-para="repetir" aria-pressed="false">Mostrar</button>
+        </div>
+        <p class="error" id="e-repetir" aria-live="polite"></p>
+      </div>
+
+      <div class="fila solo-login">
+        <label class="check"><input type="checkbox" id="recordar"> Recordarme</label>
+        <button type="button" class="enlace" id="olvido">¿Olvidaste tu contraseña?</button>
+      </div>
+      <div class="campo solo-registro" hidden>
+        <label class="check"><input type="checkbox" id="terminos"> Acepto los términos y la política de privacidad</label>
+        <p class="error" id="e-terminos" aria-live="polite"></p>
+      </div>
+
+      <button type="submit" class="principal" id="enviar">Iniciar sesión</button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const form = $('formulario');
+  let registro = false, temporizador;
+
+  function limpiar(){
+    form.querySelectorAll('.error').forEach(e => e.textContent = '');
+    form.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
+    $('aviso').textContent = '';
+  }
+
+  function cambiarModo(nuevo){
+    registro = nuevo;
+    clearTimeout(temporizador);
+    $('enviar').disabled = false;
+    limpiar();
+    ['clave','repetir'].forEach(id => $(id).value = '');
+    document.querySelectorAll('.ver').forEach(b => {
+      $(b.dataset.para).type = 'password';
+      b.textContent = 'Mostrar';
+      b.setAttribute('aria-pressed','false');
+    });
+    document.querySelectorAll('.solo-registro').forEach(e => e.hidden = !registro);
+    document.querySelector('.solo-login').hidden = registro;
+    $('tabLogin').setAttribute('aria-pressed', !registro);
+    $('tabRegistro').setAttribute('aria-pressed', registro);
+    $('titulo').textContent = registro ? 'Crea tu cuenta' : 'Bienvenido de nuevo';
+    $('subtitulo').textContent = registro ? 'Empieza a organizar tu dinero.' : 'Entra para ver tus finanzas.';
+    $('enviar').textContent = registro ? 'Crear cuenta' : 'Iniciar sesión';
+    $('clave').autocomplete = registro ? 'new-password' : 'current-password';
+    medir();
+  }
+
+  function medir(){
+    const v = $('clave').value;
+    let p = 0;
+    if(v.length >= 8) p++;
+    if(/[a-záéíóúñ]/.test(v) && /[A-ZÁÉÍÓÚÑ]/.test(v)) p++;
+    if(/\d/.test(v)) p++;
+    if(/[^A-Za-z0-9áéíóúñÁÉÍÓÚÑ]/.test(v)) p++;
+    if(v.length < 8) p = Math.min(p,1);
+    $('barra').style.width = p * 25 + '%';
+    $('barra').style.background = ['#b91c1c','#b91c1c','#d97706','#65a30d','#15803d'][p];
+    $('pista').textContent = !v ? 'Mínimo 8 caracteres.' : 'Seguridad: ' + ['muy débil','débil','media','buena','fuerte'][p];
+  }
+
+  function fallo(id, mensaje){
+    $('e-' + id).textContent = mensaje;
+    $(id).setAttribute('aria-invalid','true');
+  }
+
+  $('tabLogin').onclick = () => cambiarModo(false);
+  $('tabRegistro').onclick = () => cambiarModo(true);
+  $('clave').addEventListener('input', medir);
+
+  document.querySelectorAll('.ver').forEach(b => b.onclick = () => {
+    const i = $(b.dataset.para), mostrar = i.type === 'password';
+    i.type = mostrar ? 'text' : 'password';
+    b.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+    b.setAttribute('aria-pressed', mostrar);
+  });
+
+  const correoValido = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+  $('olvido').onclick = () => {
+    limpiar();
+    if(!correoValido($('correo').value.trim())){
+      fallo('correo','Escribe tu correo para recuperar la contraseña.');
+      $('correo').focus();
+      return;
+    }
+    $('aviso').textContent = 'Demostración: aquí se enviaría el enlace de recuperación.';
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    limpiar();
+    const clave = $('clave').value;
+    if(registro && !$('nombre').value.trim()) fallo('nombre','Escribe tu nombre.');
+    if(!correoValido($('correo').value.trim())) fallo('correo','Introduce un correo válido.');
+    if(!clave) fallo('clave','Escribe tu contraseña.');
+    else if(registro && clave.length < 8) fallo('clave','Usa al menos 8 caracteres.');
+    if(registro && (!$('repetir').value || $('repetir').value !== clave)) fallo('repetir','Las contraseñas no coinciden.');
+    if(registro && !$('terminos').checked) fallo('terminos','Debes aceptar los términos.');
+
+    const primero = form.querySelector('[aria-invalid="true"]');
+    if(primero){ primero.focus(); return; }
+
+    // Simulación: sustituir por la llamada real al servidor
+    $('enviar').disabled = true;
+    $('enviar').textContent = 'Un momento…';
+    temporizador = setTimeout(() => {
+      $('enviar').disabled = false;
+      $('enviar').textContent = registro ? 'Crear cuenta' : 'Iniciar sesión';
+      $('aviso').textContent = registro
+        ? 'Demostración: datos válidos, cuenta lista para crear.'
+        : 'Demostración: datos válidos, listo para iniciar sesión.';
+    }, 900);
+  });
+})();
+</script>
+</body>
+</html>

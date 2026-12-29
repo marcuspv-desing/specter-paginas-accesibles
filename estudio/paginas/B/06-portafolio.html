@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucía Marín · Fotógrafa</title>
+<meta name="description" content="Portafolio de Lucía Marín: retrato, naturaleza, bodas y ciudad.">
+<style>
+  :root{--bg:#fbf9f6;--fg:#1c1a18;--muted:#514c46;--accent:#8a3b12;--card:#fff;--line:#7a736b;--focus:#0b57d0}
+  :root[data-contrast="high"]{--bg:#000;--fg:#fff;--muted:#fff;--accent:#ffd60a;--card:#000;--line:#fff;--focus:#5ee7ff}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:1rem}
+  body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.65 system-ui,sans-serif}
+  h1,h2{font-family:Georgia,serif;line-height:1.2}
+  h1{font-size:clamp(2.2rem,7vw,4rem);margin:0 0 .5rem}
+  h2{font-size:2rem}
+  a{color:var(--accent);text-underline-offset:.2em}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .skip{position:absolute;left:1rem;top:-10rem;background:var(--card);padding:.75rem 1rem;z-index:10}
+  .skip:focus{top:1rem}
+  .wrap{width:min(70rem,100% - 2rem);margin-inline:auto}
+  header{border-bottom:1px solid var(--line)}
+  .bar{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding-block:.75rem}
+  nav ul{display:flex;flex-wrap:wrap;gap:1.25rem;list-style:none;margin:0;padding:0}
+  nav a{display:inline-block;padding:.5rem 0}
+  .tools{display:flex;flex-wrap:wrap;gap:.5rem}
+  button{font:inherit;min-height:2.75rem;min-width:2.75rem;padding:.4rem 1rem;border:2px solid var(--line);border-radius:2rem;background:var(--card);color:var(--fg);cursor:pointer}
+  button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  section{padding-block:3rem}
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:1.5rem;list-style:none;padding:0}
+  .grid li[hidden]{display:none}
+  .grid button{display:block;width:100%;padding:0;border-radius:.5rem;overflow:hidden;text-align:left}
+  .grid svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+  .grid span{display:block;padding:.75rem 1rem}
+  .about{display:grid;grid-template-columns:minmax(0,18rem) 1fr;gap:2.5rem;align-items:start}
+  .about svg{width:100%;height:auto;border-radius:.5rem}
+  @media (max-width:40rem){.about{grid-template-columns:1fr}}
+  dialog{width:min(56rem,94vw);max-height:94vh;padding:1rem;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:.75rem}
+  dialog::backdrop{background:rgb(0 0 0/.85)}
+  dialog svg{display:block;width:100%;height:auto;max-height:60vh}
+  .controls{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between}
+  form{display:grid;gap:1rem;max-width:34rem}
+  label{display:block;font-weight:600}
+  input,textarea{width:100%;font:inherit;padding:.65rem;border:2px solid var(--line);border-radius:.4rem;background:var(--card);color:var(--fg)}
+  [aria-invalid="true"]{border-style:dashed;border-color:var(--accent)}
+  .error{color:var(--accent);margin:.25rem 0 0}
+  footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header>
+  <div class="wrap bar">
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#sobre">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="tools" role="group" aria-label="Opciones de lectura">
+      <button type="button" id="menos" aria-label="Reducir tamaño del texto">A−</button>
+      <button type="button" id="mas" aria-label="Aumentar tamaño del texto">A+</button>
+      <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <section class="wrap" aria-labelledby="titulo">
+    <h1 id="titulo">Lucía Marín</h1>
+    <p>Fotógrafa. Historias contadas con luz natural y mucha paciencia.</p>
+  </section>
+
+  <section class="wrap" id="galeria" aria-labelledby="t-galeria">
+    <h2 id="t-galeria">Galería</h2>
+    <div class="filters" role="group" aria-label="Filtrar por categoría">
+      <button type="button" data-cat="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-cat="retrato" aria-pressed="false">Retrato</button>
+      <button type="button" data-cat="naturaleza" aria-pressed="false">Naturaleza</button>
+      <button type="button" data-cat="bodas" aria-pressed="false">Bodas</button>
+      <button type="button" data-cat="ciudad" aria-pressed="false">Ciudad</button>
+    </div>
+    <p id="estado" role="status"></p>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <section class="wrap" id="sobre" aria-labelledby="t-sobre">
+    <h2 id="t-sobre">Sobre mí</h2>
+    <div class="about">
+      <svg viewBox="0 0 300 360" role="img" aria-label="Ilustración de Lucía sosteniendo una cámara">
+        <rect width="300" height="360" fill="#d9c4ac"/>
+        <path d="M45 360q10-150 105-150t105 150z" fill="#3f5560"/>
+        <circle cx="150" cy="135" r="68" fill="#3b261c"/>
+        <circle cx="150" cy="150" r="50" fill="#c98f6b"/>
+        <rect x="95" y="245" width="110" height="70" rx="10" fill="#1c1a18"/>
+        <circle cx="150" cy="280" r="25" fill="#777" stroke="#eee" stroke-width="6"/>
+      </svg>
+      <div>
+        <p>Soy Lucía y llevo más de diez años fotografiando personas, paisajes y celebraciones. Me interesa lo que ocurre cuando nadie está posando.</p>
+        <p>En cada sesión adapto el ritmo y el espacio a quien tengo delante: busco localizaciones sin barreras, hago pausas cuando hace falta y explico cada paso antes de disparar.</p>
+        <p>Las fotos se entregan con descripciones de texto para que puedan disfrutarse también con lector de pantalla.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contacto" aria-labelledby="t-contacto">
+    <h2 id="t-contacto">Contacto</h2>
+    <p>Todos los campos son obligatorios. El mensaje se abrirá en tu programa de correo.</p>
+    <form id="form" novalidate>
+      <div>
+        <label for="nombre">Nombre</label>
+        <input id="nombre" autocomplete="name" required aria-describedby="e-nombre">
+        <p class="error" id="e-nombre"></p>
+      </div>
+      <div>
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" type="email" autocomplete="email" required aria-describedby="e-correo">
+        <p class="error" id="e-correo"></p>
+      </div>
+      <div>
+        <label for="mensaje">Mensaje y necesidades de accesibilidad</label>
+        <textarea id="mensaje" rows="5" required aria-describedby="e-mensaje"></textarea>
+        <p class="error" id="e-mensaje"></p>
+      </div>
+      <div><button type="submit">Preparar correo</button></div>
+      <p id="aviso" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="anio"></span> Lucía Marín</div></footer>
+
+<dialog id="visor" aria-labelledby="v-titulo" aria-describedby="v-desc">
+  <div class="controls">
+    <h2 id="v-titulo"></h2>
+    <button type="button" id="cerrar">Cerrar</button>
+  </div>
+  <div id="v-img"></div>
+  <p id="v-desc"></p>
+  <div class="controls">
+    <button type="button" id="ant">← Anterior</button>
+    <span id="v-pos" role="status"></span>
+    <button type="button" id="sig">Siguiente →</button>
+  </div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const arte = {
+  retrato: (a,b) => `<rect width="400" height="300" fill="${a}"/><path d="M90 300q20-120 110-120t110 120z" fill="${b}"/><circle cx="200" cy="125" r="62" fill="${b}"/>`,
+  naturaleza: (a,b) => `<rect width="400" height="300" fill="${a}"/><circle cx="300" cy="75" r="35" fill="#ffe2a0"/><path d="M0 300V210L120 90l90 110 70-60 120 110v50z" fill="${b}"/>`,
+  bodas: (a,b) => `<rect width="400" height="300" fill="${a}"/><g fill="none" stroke="${b}" stroke-width="16"><circle cx="165" cy="160" r="65"/><circle cx="235" cy="160" r="65"/></g>`,
+  ciudad: (a,b) => `<rect width="400" height="300" fill="${a}"/><path d="M20 300V140h60v160M95 300V70h70v230M180 300V170h60v130M255 300V100h55v200M320 300V190h60v110" fill="${b}"/>`
+};
+
+// Para usar fotos reales, sustituye el SVG por <img> con su texto alternativo.
+const fotos = [
+  ["retrato","Mirada serena","Silueta de una persona de frente sobre un fondo ocre.","#d9a066","#4a2c22"],
+  ["naturaleza","Cumbres al alba","Montañas verde oscuro bajo un sol pálido y un cielo azul.","#9cc3d5","#2f4a3a"],
+  ["bodas","Alianzas","Dos anillos dorados entrelazados sobre fondo crema.","#f1e6da","#a87b24"],
+  ["ciudad","Hora azul","Siluetas de edificios altos contra un cielo azul violáceo.","#6d78ad","#1d2038"],
+  ["retrato","Contraluz","Silueta oscura de una persona ante un fondo rosado.","#e5a9a0","#35202b"],
+  ["naturaleza","Dunas","Relieve de arena rojiza bajo un sol bajo y cielo anaranjado.","#f0b27a","#8c4528"],
+  ["bodas","La promesa","Dos anillos blancos entrelazados sobre fondo verde salvia.","#8fa58f","#ffffff"],
+  ["ciudad","Niebla urbana","Edificios grises recortados sobre un cielo nublado.","#cfd2d4","#4b535a"]
+].map(([cat,titulo,desc,a,b]) => ({cat,titulo,desc,svg:arte[cat](a,b)}));
+
+const imagen = (f, etiqueta) =>
+  `<svg viewBox="0 0 400 300" ${etiqueta ? `role="img" aria-label="${f.desc}"` : 'aria-hidden="true" focusable="false"'}>${f.svg}</svg>`;
+
+let visibles = fotos, actual = 0;
+
+fotos.forEach(f => {
+  const li = document.createElement("li");
+  li.innerHTML = `<button type="button" aria-haspopup="dialog">${imagen(f)}<span><strong>${f.titulo}</strong>. <span class="sr">${f.desc}</span></span></button>`;
+  li.firstChild.onclick = () => { actual = visibles.indexOf(f); mostrar(); $("visor").showModal(); };
+  f.li = li;
+  $("grid").append(li);
+});
+
+document.querySelectorAll("[data-cat]").forEach(btn => btn.onclick = () => {
+  document.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b === btn));
+  visibles = fotos.filter(f => {
+    const ok = btn.dataset.cat === "todas" || f.cat === btn.dataset.cat;
+    f.li.hidden = !ok;
+    return ok;
+  });
+  $("estado").textContent = `Mostrando ${visibles.length} fotografías: ${btn.textContent}.`;
+});
+
+function mostrar(){
+  const f = visibles[actual];
+  $("v-titulo").textContent = f.titulo;
+  $("v-img").innerHTML = imagen(f, true);
+  $("v-desc").textContent = f.desc;
+  $("v-pos").textContent = `${f.titulo}, ${actual + 1} de ${visibles.length}`;
+}
+const mover = n => { actual = (actual + n + visibles.length) % visibles.length; mostrar(); };
+$("ant").onclick = () => mover(-1);
+$("sig").onclick = () => mover(1);
+$("cerrar").onclick = () => $("visor").close();
+$("visor").onkeydown = e => {
+  if (e.key === "ArrowLeft") mover(-1);
+  if (e.key === "ArrowRight") mover(1);
+};
+
+let escala = 100;
+const escalar = n => {
+  escala = Math.min(200, Math.max(80, escala + n));
+  document.documentElement.style.fontSize = escala + "%";
+};
+$("mas").onclick = () => escalar(20);
+$("menos").onclick = () => escalar(-20);
+
+const contraste = alto => {
+  document.documentElement.dataset.contrast = alto ? "high" : "";
+  $("contraste").setAttribute("aria-pressed", alto);
+};
+contraste(matchMedia("(prefers-contrast: more)").matches);
+$("contraste").onclick = () => contraste($("contraste").getAttribute("aria-pressed") !== "true");
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  let primero = null;
+  ["nombre","correo","mensaje"].forEach(id => {
+    const c = $(id);
+    let error = "";
+    if (!c.value.trim()) error = "Error: este campo es obligatorio.";
+    else if (!c.validity.valid) error = "Error: escribe un correo válido, por ejemplo nombre@dominio.com.";
+    $("e-" + id).textContent = error;
+    c.setAttribute("aria-invalid", !!error);
+    if (error && !primero) primero = c;
+  });
+  if (primero) { primero.focus(); $("aviso").textContent = ""; return; }
+  const cuerpo = `${$("mensaje").value}\n\n${$("nombre").value}\n${$("correo").value}`;
+  $("aviso").textContent = "Abriendo tu programa de correo. El mensaje no se envía hasta que lo confirmes allí.";
+  location.href = `mailto:hola@example.com?subject=${encodeURIComponent("Consulta desde el portafolio")}&body=${encodeURIComponent(cuerpo)}`;
+};
+
+$("anio").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

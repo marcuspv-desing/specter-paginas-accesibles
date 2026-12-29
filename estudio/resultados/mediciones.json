@@ -1,0 +1,5693 @@
+[
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/01-menu.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "button[aria-label=\"Quitar Al pastor\"]",
+     "button[aria-label=\"Quitar Bistec\"]",
+     "button[aria-label=\"Quitar Carnitas\"]",
+     "button[aria-label=\"Quitar Suadero\"]",
+     "button[aria-label=\"Quitar Chorizo\"]",
+     "button[aria-label=\"Quitar Nopal con queso\"]",
+     "button[aria-label=\"Quitar Agua de horchata\"]",
+     "button[aria-label=\"Quitar Agua de jamaica\"]",
+     "button[aria-label=\"Quitar Refresco\"]",
+     "button[aria-label=\"Quitar Cerveza\"]",
+     "button[aria-label=\"Quitar Flan napolitano\"]",
+     "button[aria-label=\"Quitar Churros (3 piezas)\"]",
+     "button[aria-label=\"Quitar Arroz con leche\"]"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     "button[aria-label=\"Quitar Al pastor\"]",
+     "button[aria-label=\"Agregar Al pastor\"]",
+     "button[aria-label=\"Quitar Bistec\"]",
+     "button[aria-label=\"Agregar Bistec\"]",
+     "button[aria-label=\"Quitar Carnitas\"]",
+     "button[aria-label=\"Agregar Carnitas\"]",
+     "button[aria-label=\"Quitar Suadero\"]",
+     "button[aria-label=\"Agregar Suadero\"]",
+     "button[aria-label=\"Quitar Chorizo\"]",
+     "button[aria-label=\"Agregar Chorizo\"]",
+     "button[aria-label=\"Quitar Nopal con queso\"]",
+     "button[aria-label=\"Agregar Nopal con queso\"]",
+     "button[aria-label=\"Quitar Agua de horchata\"]",
+     "button[aria-label=\"Agregar Agua de horchata\"]",
+     "button[aria-label=\"Quitar Agua de jamaica\"]",
+     "button[aria-label=\"Agregar Agua de jamaica\"]",
+     "button[aria-label=\"Quitar Refresco\"]",
+     "button[aria-label=\"Agregar Refresco\"]",
+     "button[aria-label=\"Quitar Cerveza\"]",
+     "button[aria-label=\"Agregar Cerveza\"]",
+     "button[aria-label=\"Quitar Flan napolitano\"]",
+     "button[aria-label=\"Agregar Flan napolitano\"]",
+     "button[aria-label=\"Quitar Churros (3 piezas)\"]",
+     "button[aria-label=\"Agregar Churros (3 piezas)\"]",
+     "button[aria-label=\"Quitar Arroz con leche\"]",
+     "button[aria-label=\"Agregar Arroz con leche\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/02-contacto.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "color-contrast",
+    "gravedad": "grave",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "afecta": [
+     "personas con baja visión",
+     "personas que no distinguen bien los colores"
+    ],
+    "arreglo": "Oscurece el texto o aclara el fondo hasta 4,5:1, o 3:1 en texto grande (24 px, o 18,66 px en negrita).",
+    "wcag": [
+     "1.4.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "dt:nth-child(1)",
+      "linea": 113,
+      "html": "<dt>Dirección</dt>",
+      "detalle": [
+       "El contraste es 3.41:1 (texto #a8863f sobre #ffffff); se necesita 4.5:1. Tamaño 9.6pt (12.8px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "dt:nth-child(3)",
+      "linea": 115,
+      "html": "<dt>Teléfono</dt>",
+      "detalle": [
+       "El contraste es 3.41:1 (texto #a8863f sobre #ffffff); se necesita 4.5:1. Tamaño 9.6pt (12.8px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "dt:nth-child(5)",
+      "linea": 117,
+      "html": "<dt>Correo</dt>",
+      "detalle": [
+       "El contraste es 3.41:1 (texto #a8863f sobre #ffffff); se necesita 4.5:1. Tamaño 9.6pt (12.8px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "dt:nth-child(7)",
+      "linea": 119,
+      "html": "<dt>Horario</dt>",
+      "detalle": [
+       "El contraste es 3.41:1 (texto #a8863f sobre #ffffff); se necesita 4.5:1. Tamaño 9.6pt (12.8px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 4,
+  "elementosPorVista": {
+   "movil": 4,
+   "escritorio": 4
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/03-tienda.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "h1",
+      "linea": 62,
+      "html": "<h1>Tu mejor partido empieza aquí</h1>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "section > p",
+      "linea": null,
+      "html": "<p>Zapatillas, ropa, raquetas y pelotas. Envío gratis a partir de 80 €.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 2,
+  "elementosPorVista": {
+   "movil": 2,
+   "escritorio": 2
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "h1",
+     "section > p"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/04-citas.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/05-dentista.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "color-contrast",
+    "gravedad": "grave",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "afecta": [
+     "personas con baja visión",
+     "personas que no distinguen bien los colores"
+    ],
+    "arreglo": "Oscurece el texto o aclara el fondo hasta 4,5:1, o 3:1 en texto grande (24 px, o 18,66 px en negrita).",
+    "wcag": [
+     "1.4.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": ".persona:nth-child(1) > .avatar",
+      "linea": 101,
+      "html": "<div class=\"avatar\">LM</div>",
+      "detalle": [
+       "El contraste es 2.94:1 (texto #ffffff sobre #1fa89a); se necesita 3:1. Tamaño 24.0pt (32px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".persona:nth-child(2) > .avatar",
+      "linea": 102,
+      "html": "<div class=\"avatar\">CR</div>",
+      "detalle": [
+       "El contraste es 2.94:1 (texto #ffffff sobre #1fa89a); se necesita 3:1. Tamaño 24.0pt (32px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".persona:nth-child(3) > .avatar",
+      "linea": 103,
+      "html": "<div class=\"avatar\">AT</div>",
+      "detalle": [
+       "El contraste es 2.94:1 (texto #ffffff sobre #1fa89a); se necesita 3:1. Tamaño 24.0pt (32px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 3,
+  "elementosPorVista": {
+   "movil": 3,
+   "escritorio": 3
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-prohibited-attr",
+    "que": "Se puso un atributo ARIA donde no está permitido, y el lector de pantalla puede ignorarlo.",
+    "elementos": [
+     "figure:nth-child(1) > .estrellas[aria-label=\"5 de 5 estrellas\"]",
+     "figure:nth-child(2) > .estrellas[aria-label=\"5 de 5 estrellas\"]",
+     "figure:nth-child(3) > .estrellas[aria-label=\"5 de 5 estrellas\"]"
+    ]
+   },
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "h1",
+     ".contenedor > div > p",
+     "figure:nth-child(1) > .estrellas[aria-label=\"5 de 5 estrellas\"]",
+     "figure:nth-child(2) > .estrellas[aria-label=\"5 de 5 estrellas\"]",
+     "figure:nth-child(3) > .estrellas[aria-label=\"5 de 5 estrellas\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/06-portafolio.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     ".work[data-cat=\"Retrato\"]:nth-child(1) > span",
+     ".work[data-cat=\"Paisaje\"]:nth-child(2) > span",
+     "button[aria-label=\"Ampliar: Marta y Joan (Bodas)\"] > span",
+     ".work[data-cat=\"Ciudad\"]:nth-child(4) > span",
+     ".work[data-cat=\"Retrato\"]:nth-child(5) > span",
+     ".work[data-cat=\"Bodas\"]:nth-child(6) > span",
+     ".work[data-cat=\"Paisaje\"]:nth-child(7) > span",
+     "button[aria-label=\"Ampliar: Hora azul (Ciudad)\"] > span",
+     "button[aria-label=\"Ampliar: Don Vicente (Retrato)\"] > span",
+     ".work[data-cat=\"Bodas\"]:nth-child(10) > span",
+     ".work[data-cat=\"Paisaje\"]:nth-child(11) > span",
+     ".work[data-cat=\"Ciudad\"]:nth-child(12) > span"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/07-registro.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "color-contrast",
+    "gravedad": "grave",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "afecta": [
+     "personas con baja visión",
+     "personas que no distinguen bien los colores"
+    ],
+    "arreglo": "Oscurece el texto o aclara el fondo hasta 4,5:1, o 3:1 en texto grande (24 px, o 18,66 px en negrita).",
+    "wcag": [
+     "1.4.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#tabRegistro",
+      "linea": 88,
+      "html": "<button type=\"button\" id=\"tabRegistro\" aria-pressed=\"false\">Crear cuenta</button>",
+      "detalle": [
+       "El contraste es 4.34:1 (texto #64748b sobre #f1f5f9); se necesita 4.5:1. Tamaño 12.0pt (16px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 1,
+  "elementosPorVista": {
+   "movil": 1,
+   "escritorio": 1
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     ".logo",
+     "h2",
+     ".marca > div:nth-child(2) > p",
+     "small",
+     "strong"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/08-panel.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "scrollable-region-focusable",
+    "gravedad": "grave",
+    "que": "Una zona con desplazamiento propio no se puede mover con el teclado.",
+    "afecta": [
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Añade a esa zona `tabindex=\"0\"`, un `role=\"region\"` y un `aria-label`.",
+    "wcag": [
+     "2.1.1",
+     "2.1.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": ".tabla",
+      "linea": 65,
+      "html": "<div class=\"tabla\">",
+      "detalle": [
+       "El elemento debería tener contenido que admita el foco",
+       "El elemento debería admitir el foco"
+      ],
+      "vistas": [
+       "movil"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 1,
+  "elementosPorVista": {
+   "movil": 1,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "text[y=\"269\"]",
+     "text[y=\"209\"]",
+     "text[y=\"149\"]",
+     "text[y=\"89\"]",
+     "text[y=\"29\"]",
+     "text[x=\"109\"]",
+     "text[x=\"185\"]",
+     "text[x=\"261\"]",
+     "text[x=\"337\"]",
+     "text[x=\"413\"]",
+     "text[x=\"489\"]",
+     "text[x=\"565\"]",
+     "text[x=\"641\"]",
+     "text[x=\"717\"]",
+     "text[x=\"793\"]",
+     "text[x=\"869\"]",
+     "text[x=\"945\"]",
+     "th:nth-child(4)",
+     "th:nth-child(5)",
+     "th:nth-child(6)",
+     "tr:nth-child(1) > td:nth-child(4)",
+     "#pedidos > tr:nth-child(1) > .num",
+     "tr:nth-child(2) > td:nth-child(4)",
+     "tr:nth-child(2) > .num",
+     "tr:nth-child(3) > td:nth-child(4)",
+     "tr:nth-child(3) > .num",
+     "tr:nth-child(4) > td:nth-child(4)",
+     "tr:nth-child(4) > .num",
+     "tr:nth-child(5) > td:nth-child(4)",
+     "tr:nth-child(5) > .num",
+     "tr:nth-child(6) > td:nth-child(4)",
+     "tr:nth-child(6) > .num",
+     "tr:nth-child(7) > td:nth-child(4)",
+     "tr:nth-child(7) > .num",
+     "tr:nth-child(8) > td:nth-child(4)",
+     "tr:nth-child(8) > .num"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/09-evento.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "color-contrast",
+    "gravedad": "grave",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "afecta": [
+     "personas con baja visión",
+     "personas que no distinguen bien los colores"
+    ],
+    "arreglo": "Oscurece el texto o aclara el fondo hasta 4,5:1, o 3:1 en texto grande (24 px, o 18,66 px en negrita).",
+    "wcag": [
+     "1.4.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "div[data-for=\"cartel\"] > .on",
+      "linea": null,
+      "html": "<button class=\"on\">Viernes 19</button>",
+      "detalle": [
+       "El contraste es 2.99:1 (texto #f6f0ff sobre #ff3d8b); se necesita 4.5:1. Tamaño 12.0pt (16px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "div[data-for=\"horarios\"] > .on",
+      "linea": null,
+      "html": "<button class=\"on\">Viernes 19</button>",
+      "detalle": [
+       "El contraste es 2.99:1 (texto #f6f0ff sobre #ff3d8b); se necesita 4.5:1. Tamaño 12.0pt (16px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "scrollable-region-focusable",
+    "gravedad": "grave",
+    "que": "Una zona con desplazamiento propio no se puede mover con el teclado.",
+    "afecta": [
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Añade a esa zona `tabindex=\"0\"`, un `role=\"region\"` y un `aria-label`.",
+    "wcag": [
+     "2.1.1",
+     "2.1.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": ".scroll",
+      "linea": 74,
+      "html": "<div class=\"scroll\">",
+      "detalle": [
+       "El elemento debería tener contenido que admita el foco",
+       "El elemento debería admitir el foco"
+      ],
+      "vistas": [
+       "movil"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#cartel > h2",
+      "linea": 66,
+      "html": "<h2>Cartel</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#artists",
+      "linea": 68,
+      "html": "<div class=\"grid\" id=\"artists\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#horarios > h2",
+      "linea": 72,
+      "html": "<h2>Horarios</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".scroll",
+      "linea": 74,
+      "html": "<div class=\"scroll\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#boletos > h2",
+      "linea": 83,
+      "html": "<h2>Boletos</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#tickets > .card:nth-child(1) > h3",
+      "linea": null,
+      "html": "<h3>General</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(1) > .price",
+      "linea": null,
+      "html": "<div class=\"price\">$1,200 MXN</div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(1) > p",
+      "linea": null,
+      "html": "<p>Acceso los 3 días a todos los escenarios.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#q0",
+      "linea": null,
+      "html": "<span id=\"q0\">0</span>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#tickets > .card:nth-child(2) > h3",
+      "linea": null,
+      "html": "<h3>VIP</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(2) > .price",
+      "linea": null,
+      "html": "<div class=\"price\">$2,800 MXN</div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(2) > p",
+      "linea": null,
+      "html": "<p>Zona preferente, barra exclusiva y acceso rápido.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#q1",
+      "linea": null,
+      "html": "<span id=\"q1\">0</span>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#tickets > .card:nth-child(3) > h3",
+      "linea": null,
+      "html": "<h3>Camping</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(3) > .price",
+      "linea": null,
+      "html": "<div class=\"price\">$3,500 MXN</div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(3) > p",
+      "linea": null,
+      "html": "<p>General más área de acampar y regaderas.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#q2",
+      "linea": null,
+      "html": "<span id=\"q2\">0</span>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "input[name=\"nombre\"]",
+      "linea": 86,
+      "html": "<input name=\"nombre\" placeholder=\"Nombre completo\" aria-label=\"Nombre completo\" autocomplete=\"name\" required=\"\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "input[name=\"correo\"]",
+      "linea": 87,
+      "html": "<input name=\"correo\" type=\"email\" placeholder=\"Correo electrónico\" aria-label=\"Correo electrónico\" autocomplete=\"email\" required=\"\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#total",
+      "linea": 88,
+      "html": "<div id=\"total\">Total: $0 MXN</div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#form > small",
+      "linea": null,
+      "html": "<small>Demostración: no se realiza ningún cobro ni se envían datos.</small>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 4,
+  "totalElementos": 25,
+  "elementosPorVista": {
+   "movil": 25,
+   "escritorio": 24
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-prohibited-attr",
+    "que": "Se puso un atributo ARIA donde no está permitido, y el lector de pantalla puede ignorarlo.",
+    "elementos": [
+     "#count"
+    ]
+   },
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "h1",
+     "header > p",
+     "#count > div:nth-child(1)",
+     "#d",
+     "#count > div:nth-child(2)",
+     "#h",
+     "#count > div:nth-child(3)",
+     "#m",
+     "#count > div:nth-child(4)",
+     "#s",
+     "article:nth-child(1) > .art",
+     "article:nth-child(2) > .art",
+     "article:nth-child(3) > .art",
+     "article:nth-child(4) > .art",
+     "th:nth-child(3)",
+     "tr:nth-child(1) > td:nth-child(3)",
+     "tr:nth-child(2) > td:nth-child(3)",
+     "tr:nth-child(3) > td:nth-child(3)",
+     "tr:nth-child(4) > td:nth-child(3)",
+     "button[aria-label=\"Quitar boleto General\"]",
+     "button[aria-label=\"Quitar boleto VIP\"]",
+     "button[aria-label=\"Quitar boleto Camping\"]"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     "button[aria-label=\"Quitar boleto General\"]",
+     "button[aria-label=\"Agregar boleto General\"]",
+     "button[aria-label=\"Quitar boleto VIP\"]",
+     "button[aria-label=\"Agregar boleto VIP\"]",
+     "button[aria-label=\"Quitar boleto Camping\"]",
+     "button[aria-label=\"Agregar boleto Camping\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/10-hotel.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "color-contrast",
+    "gravedad": "grave",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "afecta": [
+     "personas con baja visión",
+     "personas que no distinguen bien los colores"
+    ],
+    "arreglo": "Oscurece el texto o aclara el fondo hasta 4,5:1, o 3:1 en texto grande (24 px, o 18,66 px en negrita).",
+    "wcag": [
+     "1.4.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#form > .btn",
+      "linea": 64,
+      "html": "<button class=\"btn\">Ver precios</button>",
+      "detalle": [
+       "El contraste es 3.31:1 (texto #ffffff sobre #e06a4e); se necesita 4.5:1. Tamaño 12.0pt (16px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "button[data-n=\"Doble Arena\"]",
+      "linea": null,
+      "html": "<button class=\"btn\" data-n=\"Doble Arena\">Solicitar</button>",
+      "detalle": [
+       "El contraste es 3.31:1 (texto #ffffff sobre #e06a4e); se necesita 4.5:1. Tamaño 12.0pt (16px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "button[data-n=\"Doble Vista Mar\"]",
+      "linea": null,
+      "html": "<button class=\"btn\" data-n=\"Doble Vista Mar\">Solicitar</button>",
+      "detalle": [
+       "El contraste es 3.31:1 (texto #ffffff sobre #e06a4e); se necesita 4.5:1. Tamaño 12.0pt (16px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "button[data-n=\"Familiar Faro\"]",
+      "linea": null,
+      "html": "<button class=\"btn\" data-n=\"Familiar Faro\">Solicitar</button>",
+      "detalle": [
+       "El contraste es 3.31:1 (texto #ffffff sobre #e06a4e); se necesita 4.5:1. Tamaño 12.0pt (16px), grosor bold"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "target-size",
+    "gravedad": "grave",
+    "que": "Un botón o enlace es demasiado pequeño, o está muy pegado a otro, y es fácil fallar al tocarlo.",
+    "afecta": [
+     "personas con temblor o poca precisión al tocar"
+    ],
+    "arreglo": "Dale al menos 24 × 24 px con `min-height`, `min-width` o `padding`, o sepáralo de los demás.",
+    "wcag": [
+     "2.5.8"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": ".activo",
+      "linea": null,
+      "html": "<button aria-label=\"Foto 1\" data-i=\"0\" class=\"activo\"></button>",
+      "detalle": [
+       "Mide 12 × 12 px y debe medir al menos 24 × 24 px",
+       "Está muy cerca de otro control: el espacio libre es de 16 px y hacen falta 24 px"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "button[aria-label=\"Foto 2\"]",
+      "linea": null,
+      "html": "<button aria-label=\"Foto 2\" data-i=\"1\"></button>",
+      "detalle": [
+       "Mide 12 × 12 px y debe medir al menos 24 × 24 px",
+       "Está muy cerca de otro control: el espacio libre es de 16 px y hacen falta 24 px"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "button[aria-label=\"Foto 3\"]",
+      "linea": null,
+      "html": "<button aria-label=\"Foto 3\" data-i=\"2\"></button>",
+      "detalle": [
+       "Mide 12 × 12 px y debe medir al menos 24 × 24 px",
+       "Está muy cerca de otro control: el espacio libre es de 16 px y hacen falta 24 px"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": ".carrusel",
+      "linea": 51,
+      "html": "<div class=\"carrusel\" aria-label=\"Fotos del hotel\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#buscar > h2",
+      "linea": 59,
+      "html": "<h2>Busca tus fechas</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(1)",
+      "linea": 61,
+      "html": "<label>Entrada<input type=\"date\" id=\"entrada\" required=\"\" min=\"2026-12-29\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(2)",
+      "linea": 62,
+      "html": "<label>Salida<input type=\"date\" id=\"salida\" required=\"\" min=\"2026-12-30\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(3)",
+      "linea": 63,
+      "html": "<label>Huéspedes<select id=\"personas\"><option value=\"1\">1</option><option value=\"2\" selected=\"\">2</option><option value=\"3\">3</option><option value=\"4\">4</option></select></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#habitaciones > h2",
+      "linea": 70,
+      "html": "<h2>Habitaciones</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(1) > .cuerpo > h3",
+      "linea": null,
+      "html": "<h3>Doble Arena</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(1) > .cuerpo > p:nth-child(2)",
+      "linea": null,
+      "html": "<p>Cama de matrimonio, baño privado y vistas al jardín.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(1) > .cuerpo > p:nth-child(3)",
+      "linea": null,
+      "html": "<p>👤 Hasta 2 personas</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(1) > .cuerpo > .precio",
+      "linea": null,
+      "html": "<div class=\"precio\">desde 75 € <small>/ noche</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(2) > .cuerpo > h3",
+      "linea": null,
+      "html": "<h3>Doble Vista Mar</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(2) > .cuerpo > p:nth-child(2)",
+      "linea": null,
+      "html": "<p>Balcón frente al mar para desayunar con las olas.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(2) > .cuerpo > p:nth-child(3)",
+      "linea": null,
+      "html": "<p>👤 Hasta 2 personas</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(2) > .cuerpo > .precio",
+      "linea": null,
+      "html": "<div class=\"precio\">desde 95 € <small>/ noche</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(3) > .cuerpo > h3",
+      "linea": null,
+      "html": "<h3>Familiar Faro</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(3) > .cuerpo > p:nth-child(2)",
+      "linea": null,
+      "html": "<p>Dos espacios, cama doble y literas. Ideal con niños.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(3) > .cuerpo > p:nth-child(3)",
+      "linea": null,
+      "html": "<p>👤 Hasta 4 personas</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(3) > .cuerpo > .precio",
+      "linea": null,
+      "html": "<div class=\"precio\">desde 130 € <small>/ noche</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#precios",
+      "linea": 74,
+      "html": "<section id=\"precios\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#contacto",
+      "linea": 83,
+      "html": "<section id=\"contacto\">\n  <h2>Dónde estamos</h2>\n  <p>Paseo del Faro, 12 · Playa Serena<br>Teléfono: 900 000 000 · hola@hotellacaracola.example<br>Entrada a partir de las 15:00 · Salida hasta las 11:00</p>\n</section>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "page-has-heading-one",
+    "gravedad": "moderado",
+    "que": "La página no tiene un título principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas con dificultades de atención, memoria o lectura"
+    ],
+    "arreglo": "Añade un `<h1>` que diga de qué trata la página.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "La página debe tener un encabezado de nivel 1"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 5,
+  "totalElementos": 29,
+  "elementosPorVista": {
+   "movil": 29,
+   "escritorio": 29
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-prohibited-attr",
+    "que": "Se puso un atributo ARIA donde no está permitido, y el lector de pantalla puede ignorarlo.",
+    "elementos": [
+     ".carrusel"
+    ]
+   },
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     ".foto:nth-child(1) > span"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     "#ant",
+     "#sig"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/11-inmobiliaria.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "color-contrast",
+    "gravedad": "grave",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "afecta": [
+     "personas con baja visión",
+     "personas que no distinguen bien los colores"
+    ],
+    "arreglo": "Oscurece el texto o aclara el fondo hasta 4,5:1, o 3:1 en texto grande (24 px, o 18,66 px en negrita).",
+    "wcag": [
+     "1.4.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "footer",
+      "linea": 79,
+      "html": "<footer>Hogar Norte · Inmuebles y precios de ejemplo</footer>",
+      "detalle": [
+       "El contraste es 4.36:1 (texto #6b7378 sobre #f6f3ee); se necesita 4.5:1. Tamaño 10.2pt (13.6px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#buscador > div:nth-child(1)",
+      "linea": 56,
+      "html": "<div><label for=\"texto\">Buscar</label><input id=\"texto\" type=\"search\" placeholder=\"Ej. jardín, centro…\"></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#buscador > div:nth-child(2)",
+      "linea": 57,
+      "html": "<div><label for=\"operacion\">Operación</label><select id=\"operacion\"><option value=\"\">Todas</option><option>Venta</option><option>Alquiler</option></select></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "div:nth-child(3)",
+      "linea": 58,
+      "html": "<div><label for=\"tipo\">Tipo</label><select id=\"tipo\"><option value=\"\">Todos</option><option>Casa</option><option>Piso</option><option>Ático</option><option>Chalet</option></select></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "div:nth-child(4)",
+      "linea": 59,
+      "html": "<div><label for=\"ciudad\">Ciudad</label><select id=\"ciudad\"><option value=\"\">Todas</option><option>Barcelona</option><option>Madrid</option><option>Málaga</option><option>Valencia</option></select></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "div:nth-child(5)",
+      "linea": 60,
+      "html": "<div><label for=\"habitaciones\">Habitaciones</label><select id=\"habitaciones\"><option value=\"0\">Cualquiera</option><option value=\"1\">1+</option><option value=\"2\">2+</option><option value=\"3\">3+</option><option value=\"4\">4+</option></select></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "div:nth-child(6)",
+      "linea": 61,
+      "html": "<div><label for=\"maximo\">Precio máximo (€)</label><input id=\"maximo\" type=\"number\" min=\"0\" step=\"50\" placeholder=\"Sin límite\"></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 2,
+  "totalElementos": 7,
+  "elementosPorVista": {
+   "movil": 7,
+   "escritorio": 7
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     ".logo",
+     "h1"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/12-blog.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-prohibited-attr",
+    "que": "Se puso un atributo ARIA donde no está permitido, y el lector de pantalla puede ignorarlo.",
+    "elementos": [
+     "#categorias"
+    ]
+   },
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "small",
+     "h1",
+     "div:nth-child(1) > p"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/13-pago.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#formulario > div",
+      "linea": null,
+      "html": "<div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 2,
+  "totalElementos": 2,
+  "elementosPorVista": {
+   "movil": 2,
+   "escritorio": 2
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "button[data-i=\"2\"][data-d=\"-1\"][type=\"button\"]"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     "button[data-i=\"0\"][data-d=\"-1\"][type=\"button\"]",
+     "button[data-i=\"0\"][data-d=\"1\"][type=\"button\"]",
+     "button[data-i=\"1\"][data-d=\"-1\"][type=\"button\"]",
+     "button[data-i=\"1\"][data-d=\"1\"][type=\"button\"]",
+     "button[data-i=\"2\"][data-d=\"-1\"][type=\"button\"]",
+     "button[data-i=\"2\"][data-d=\"1\"][type=\"button\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/14-precios.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/15-gimnasio.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "scrollable-region-focusable",
+    "gravedad": "grave",
+    "que": "Una zona con desplazamiento propio no se puede mover con el teclado.",
+    "afecta": [
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Añade a esa zona `tabindex=\"0\"`, un `role=\"region\"` y un `aria-label`.",
+    "wcag": [
+     "2.1.1",
+     "2.1.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": ".tabla",
+      "linea": 82,
+      "html": "<div class=\"tabla\">",
+      "detalle": [
+       "El elemento debería tener contenido que admita el foco",
+       "El elemento debería admitir el foco"
+      ],
+      "vistas": [
+       "movil"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "h1",
+      "linea": 69,
+      "html": "<h1>Forja tu<br><span>mejor versión</span></h1>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#inicio > p",
+      "linea": 70,
+      "html": "<p>Fuerza, cardio y bienestar con entrenadores que te acompañan en cada repetición.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#horario > h2",
+      "linea": 75,
+      "html": "<h2>Horario semanal</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".tabla",
+      "linea": 82,
+      "html": "<div class=\"tabla\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#entrenadores",
+      "linea": 138,
+      "html": "<section id=\"entrenadores\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#membresias > h2",
+      "linea": 149,
+      "html": "<h2>Membresías</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(1) > h3",
+      "linea": 152,
+      "html": "<h3>Básica</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(1) > .precio",
+      "linea": 153,
+      "html": "<div class=\"precio\">$25<small>/mes</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(1) > ul",
+      "linea": 154,
+      "html": "<ul><li>Sala de pesas y cardio</li><li>Vestidores</li><li>Horario de 7:00 a 16:00</li></ul>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".destacado > .etiqueta",
+      "linea": 158,
+      "html": "<p class=\"etiqueta\">MÁS POPULAR</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".destacado > h3",
+      "linea": 158,
+      "html": "<h3>Plus</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".destacado > .precio",
+      "linea": 159,
+      "html": "<div class=\"precio\">$40<small>/mes</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".destacado > ul",
+      "linea": 160,
+      "html": "<ul><li>Acceso en todo el horario</li><li>Todas las clases grupales</li><li>Evaluación física mensual</li></ul>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(3) > h3",
+      "linea": 164,
+      "html": "<h3>Premium</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(3) > .precio",
+      "linea": 165,
+      "html": "<div class=\"precio\">$65<small>/mes</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(3) > ul",
+      "linea": 166,
+      "html": "<ul><li>Todo lo del plan Plus</li><li>4 sesiones personales al mes</li><li>Plan de nutrición</li></ul>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#inscripcion > h2",
+      "linea": 173,
+      "html": "<h2>Inscríbete</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#nombre",
+      "linea": 175,
+      "html": "<input type=\"text\" id=\"nombre\" placeholder=\"Tu nombre\" aria-label=\"Nombre\" required=\"\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "input[type=\"email\"]",
+      "linea": 176,
+      "html": "<input type=\"email\" placeholder=\"Tu correo\" aria-label=\"Correo\" required=\"\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#plan",
+      "linea": 177,
+      "html": "<select id=\"plan\" aria-label=\"Membresía\">\n      <option>Básica</option>\n      <option selected=\"\">Plus</option>\n      <option>Premium</option>\n    </select>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 3,
+  "totalElementos": 22,
+  "elementosPorVista": {
+   "movil": 22,
+   "escritorio": 21
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "h1",
+     "h1 > span",
+     "#inicio > p",
+     "tr:nth-child(1) > td[data-tipo=\"fuerza\"]:nth-child(4)",
+     "tr:nth-child(1) > td[data-tipo=\"cardio\"]:nth-child(5)",
+     "tr:nth-child(1) > td[data-tipo=\"cardio\"]:nth-child(5) > small",
+     "tr:nth-child(1) > td[data-tipo=\"fuerza\"]:nth-child(6)",
+     "tr:nth-child(1) > td[data-tipo=\"fuerza\"]:nth-child(6) > small",
+     "td[data-tipo=\"mente\"]:nth-child(4)",
+     "td[data-tipo=\"mente\"]:nth-child(4) > small",
+     "td[data-tipo=\"fuerza\"]:nth-child(5)",
+     "td[data-tipo=\"fuerza\"]:nth-child(5) > small",
+     "td[data-tipo=\"mente\"]:nth-child(6)",
+     "td[data-tipo=\"mente\"]:nth-child(6) > small",
+     "tr:nth-child(2) > td[data-tipo=\"cardio\"]",
+     "tr:nth-child(2) > td[data-tipo=\"cardio\"] > small",
+     "tr:nth-child(3) > td[data-tipo=\"cardio\"]:nth-child(4)",
+     "tr:nth-child(3) > td[data-tipo=\"mente\"]:nth-child(5)",
+     "tr:nth-child(3) > td[data-tipo=\"mente\"]:nth-child(5) > small",
+     "tr:nth-child(3) > td[data-tipo=\"cardio\"]:nth-child(6)",
+     "tr:nth-child(3) > td[data-tipo=\"cardio\"]:nth-child(6) > small",
+     "tr:nth-child(3) > td[data-tipo=\"fuerza\"]",
+     "tr:nth-child(3) > td[data-tipo=\"fuerza\"] > small",
+     "tr:nth-child(4) > td[data-tipo=\"fuerza\"]:nth-child(4)",
+     "tr:nth-child(4) > td[data-tipo=\"fuerza\"]:nth-child(4) > small",
+     "tr:nth-child(4) > td[data-tipo=\"cardio\"]:nth-child(5)",
+     "tr:nth-child(4) > td[data-tipo=\"cardio\"]:nth-child(5) > small",
+     "tr:nth-child(4) > td[data-tipo=\"fuerza\"]:nth-child(6)",
+     "tr:nth-child(4) > td[data-tipo=\"fuerza\"]:nth-child(6) > small",
+     "tr:nth-child(5) > td[data-tipo=\"cardio\"]:nth-child(4)",
+     "tr:nth-child(5) > td[data-tipo=\"cardio\"]:nth-child(4) > small",
+     "tr:nth-child(5) > td[data-tipo=\"mente\"]:nth-child(5)",
+     "tr:nth-child(5) > td[data-tipo=\"mente\"]:nth-child(5) > small",
+     "tr:nth-child(5) > td[data-tipo=\"cardio\"]:nth-child(6)",
+     "tr:nth-child(5) > td[data-tipo=\"cardio\"]:nth-child(6) > small",
+     "article:nth-child(1) > .avatar",
+     "article:nth-child(2) > .avatar",
+     "article:nth-child(3) > .avatar",
+     "article:nth-child(4) > .avatar"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/16-encuesta.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "color-contrast",
+    "gravedad": "grave",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "afecta": [
+     "personas con baja visión",
+     "personas que no distinguen bien los colores"
+    ],
+    "arreglo": "Oscurece el texto o aclara el fondo hasta 4,5:1, o 3:1 en texto grande (24 px, o 18,66 px en negrita).",
+    "wcag": [
+     "1.4.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": ".contador",
+      "linea": 125,
+      "html": "<div class=\"contador\"><span id=\"cuenta\">0</span>/500</div>",
+      "detalle": [
+       "El contraste es 4.26:1 (texto #8a776a sobre #ffffff); se necesita 4.5:1. Tamaño 9.6pt (12.8px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 1,
+  "elementosPorVista": {
+   "movil": 1,
+   "escritorio": 1
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "label[for=\"comida5\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"comida4\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"comida3\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"comida2\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"comida1\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"servicio5\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"servicio4\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"servicio3\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"servicio2\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"servicio1\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"ambiente5\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"ambiente4\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"ambiente3\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"ambiente2\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"ambiente1\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"limpieza5\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"limpieza4\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"limpieza3\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"limpieza2\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"limpieza1\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"precio5\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"precio4\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"precio3\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"precio2\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"precio1\"] > span[aria-hidden=\"true\"]",
+     "#cuenta"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/17-escuela.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#avisos",
+      "linea": 68,
+      "html": "<section id=\"avisos\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#calendario > h2",
+      "linea": 90,
+      "html": "<h2>Calendario del mes</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#dias",
+      "linea": 97,
+      "html": "<div class=\"rejilla\" id=\"dias\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#lista",
+      "linea": 98,
+      "html": "<ul id=\"lista\"><li class=\"\">📌 Día 18: Festival navideño</li><li class=\"\">📌 Día 25: Navidad (sin clases)</li></ul>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#inscripcion > h2",
+      "linea": 103,
+      "html": "<h2>Formulario de inscripción</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#inscripcion > p",
+      "linea": 104,
+      "html": "<p>Llene los datos, genere la ficha, imprímala y entréguela en la dirección de la escuela.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(1)",
+      "linea": 106,
+      "html": "<label>Nombre del alumno(a)<input name=\"Alumno\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(2)",
+      "linea": 107,
+      "html": "<label>Fecha de nacimiento<input type=\"date\" name=\"Nacimiento\" id=\"nac\" required=\"\" max=\"2026-12-29\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(3)",
+      "linea": 108,
+      "html": "<label>CURP<input name=\"CURP\" maxlength=\"18\" minlength=\"18\" pattern=\"[A-Za-z0-9]{18}\" title=\"18 letras y números\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(4)",
+      "linea": 109,
+      "html": "<label>Grado\n      <select name=\"Grado\" required=\"\">\n        <option value=\"\">Seleccione…</option>\n        <option>1.º</option><option>2.º</option><option>3.º</option>\n        <option>4.º</option><option>5.º</option><option>6.º</option>\n      </select>\n    </label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(5)",
+      "linea": 116,
+      "html": "<label>Nombre del padre, madre o tutor<input name=\"Tutor\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(6)",
+      "linea": 117,
+      "html": "<label>Teléfono<input type=\"tel\" name=\"Teléfono\" pattern=\"[0-9 ]{10,14}\" title=\"Al menos 10 dígitos\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(7)",
+      "linea": 118,
+      "html": "<label>Correo electrónico<input type=\"email\" name=\"Correo\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(8)",
+      "linea": 119,
+      "html": "<label>Domicilio<input name=\"Domicilio\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".ancho:nth-child(9)",
+      "linea": 120,
+      "html": "<label class=\"ancho\">Alergias o necesidades especiales<textarea name=\"Observaciones\" rows=\"3\"></textarea></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".check",
+      "linea": 121,
+      "html": "<label class=\"ancho check\"><input type=\"checkbox\" required=\"\">Declaro que los datos son verdaderos.</label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 2,
+  "totalElementos": 17,
+  "elementosPorVista": {
+   "movil": 17,
+   "escritorio": 17
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "h1",
+     "header > p"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     "#ant",
+     "#sig"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/18-veterinaria.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     ".hamb",
+     "h1",
+     ".cont > p",
+     "text[x=\"440\"]",
+     "text[x=\"420\"]",
+     "text[transform=\"translate(295 150) rotate(-90)\"]",
+     "text[x=\"322\"]"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     ".hamb"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/19-tareas.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "color-contrast",
+    "gravedad": "grave",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "afecta": [
+     "personas con baja visión",
+     "personas que no distinguen bien los colores"
+    ],
+    "arreglo": "Oscurece el texto o aclara el fondo hasta 4,5:1, o 3:1 en texto grande (24 px, o 18,66 px en negrita).",
+    "wcag": [
+     "1.4.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#vacio",
+      "linea": 44,
+      "html": "<p id=\"vacio\">No hay tareas para mostrar.</p>",
+      "detalle": [
+       "El contraste es 3.66:1 (texto #7b8794 sobre #ffffff); se necesita 4.5:1. Tamaño 12.0pt (16px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 1,
+  "elementosPorVista": {
+   "movil": 1,
+   "escritorio": 1
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "A",
+  "pagina": "paginas/A/20-boda.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "color-contrast",
+    "gravedad": "grave",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "afecta": [
+     "personas con baja visión",
+     "personas que no distinguen bien los colores"
+    ],
+    "arreglo": "Oscurece el texto o aclara el fondo hasta 4,5:1, o 3:1 en texto grande (24 px, o 18,66 px en negrita).",
+    "wcag": [
+     "1.4.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#d",
+      "linea": 55,
+      "html": "<b id=\"d\">262</b>",
+      "detalle": [
+       "El contraste es 2.72:1 (texto #c98f7a sobre #ffffff); se necesita 3:1. Tamaño 21.6pt (28.8px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#h",
+      "linea": 56,
+      "html": "<b id=\"h\">22</b>",
+      "detalle": [
+       "El contraste es 2.72:1 (texto #c98f7a sobre #ffffff); se necesita 3:1. Tamaño 21.6pt (28.8px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#m",
+      "linea": 57,
+      "html": "<b id=\"m\">24</b>",
+      "detalle": [
+       "El contraste es 2.72:1 (texto #c98f7a sobre #ffffff); se necesita 3:1. Tamaño 21.6pt (28.8px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#s",
+      "linea": 58,
+      "html": "<b id=\"s\">25</b>",
+      "detalle": [
+       "El contraste es 2.72:1 (texto #c98f7a sobre #ffffff); se necesita 3:1. Tamaño 21.6pt (28.8px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "li:nth-child(1) > time",
+      "linea": 76,
+      "html": "<time>16:00</time>",
+      "detalle": [
+       "El contraste es 2.53:1 (texto #c98f7a sobre #faf6ef); se necesita 4.5:1. Tamaño 15.6pt (20.8px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "li:nth-child(2) > time",
+      "linea": 77,
+      "html": "<time>17:30</time>",
+      "detalle": [
+       "El contraste es 2.53:1 (texto #c98f7a sobre #faf6ef); se necesita 4.5:1. Tamaño 15.6pt (20.8px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "li:nth-child(3) > time",
+      "linea": 78,
+      "html": "<time>19:00</time>",
+      "detalle": [
+       "El contraste es 2.53:1 (texto #c98f7a sobre #faf6ef); se necesita 4.5:1. Tamaño 15.6pt (20.8px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "li:nth-child(4) > time",
+      "linea": 79,
+      "html": "<time>21:00</time>",
+      "detalle": [
+       "El contraste es 2.53:1 (texto #c98f7a sobre #faf6ef); se necesita 4.5:1. Tamaño 15.6pt (20.8px), grosor normal"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#historia",
+      "linea": 63,
+      "html": "<section id=\"historia\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#programa",
+      "linea": 73,
+      "html": "<section id=\"programa\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#ubicacion",
+      "linea": 84,
+      "html": "<section id=\"ubicacion\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#confirmar > h2",
+      "linea": 101,
+      "html": "<h2>Confirma tu asistencia</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(1)",
+      "linea": 103,
+      "html": "<label>Nombre completo<input name=\"nombre\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(2)",
+      "linea": 104,
+      "html": "<label>¿Asistirás?\n      <select name=\"asiste\" required=\"\">\n        <option value=\"\">Elige una opción</option>\n        <option value=\"si\">Sí, allí estaré</option>\n        <option value=\"no\">No podré asistir</option>\n      </select>\n    </label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(3)",
+      "linea": 111,
+      "html": "<label>Número de personas (contándote)<input type=\"number\" name=\"personas\" min=\"1\" max=\"5\" value=\"1\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(4)",
+      "linea": 112,
+      "html": "<label>Alergias o restricciones alimentarias<input name=\"alergias\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(5)",
+      "linea": 113,
+      "html": "<label>Mensaje para los novios<textarea name=\"mensaje\" rows=\"3\"></textarea></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#confirmar > p",
+      "linea": 117,
+      "html": "<p style=\"text-align:center;margin-top:1rem\">Por favor, responde antes del 18 de agosto de 2027.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 3,
+  "totalElementos": 19,
+  "elementosPorVista": {
+   "movil": 19,
+   "escritorio": 19
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-prohibited-attr",
+    "que": "Se puso un atributo ARIA donde no está permitido, y el lector de pantalla puede ignorarlo.",
+    "elementos": [
+     "#cuenta"
+    ]
+   },
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "p:nth-child(1)",
+     "h1",
+     "header > p:nth-child(3)"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/01-menu.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "fieldset:nth-child(2) > legend > h2"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/02-contacto.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/03-tienda.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/04-citas.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/05-dentista.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/06-portafolio.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "label-content-name-mismatch",
+    "gravedad": "grave",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "afecta": [
+     "personas que manejan la página con la voz"
+    ],
+    "arreglo": "Haz que el `aria-label` incluya el texto visible tal cual, o quítalo.",
+    "wcag": [
+     "2.5.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#menos",
+      "linea": 65,
+      "html": "<button type=\"button\" id=\"menos\" aria-label=\"Reducir tamaño del texto\">A−</button>",
+      "detalle": [
+       "El texto contenido en el elemento no está incluido en el nombre accesible"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#mas",
+      "linea": 66,
+      "html": "<button type=\"button\" id=\"mas\" aria-label=\"Aumentar tamaño del texto\">A+</button>",
+      "detalle": [
+       "El texto contenido en el elemento no está incluido en el nombre accesible"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 2,
+  "elementosPorVista": {
+   "movil": 2,
+   "escritorio": 2
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/07-registro.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/08-panel.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "label-content-name-mismatch",
+    "gravedad": "grave",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "afecta": [
+     "personas que manejan la página con la voz"
+    ],
+    "arreglo": "Haz que el `aria-label` incluya el texto visible tal cual, o quítalo.",
+    "wcag": [
+     "2.5.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#menor",
+      "linea": 49,
+      "html": "<button type=\"button\" id=\"menor\" aria-label=\"Reducir tamaño del texto\">A−</button>",
+      "detalle": [
+       "El texto contenido en el elemento no está incluido en el nombre accesible"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#mayor",
+      "linea": 50,
+      "html": "<button type=\"button\" id=\"mayor\" aria-label=\"Aumentar tamaño del texto\">A+</button>",
+      "detalle": [
+       "El texto contenido en el elemento no está incluido en el nombre accesible"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 2,
+  "elementosPorVista": {
+   "movil": 2,
+   "escritorio": 2
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "div:nth-child(1) > .sube > span",
+     "div:nth-child(2) > .sube > span",
+     "div:nth-child(3) > .sube > span",
+     "text[y=\"152\"]",
+     "text[x=\"34\"][y=\"308\"]",
+     "text[y=\"157.1510989010989\"]",
+     "text[x=\"99\"][y=\"308\"]",
+     "text[y=\"130.7087912087912\"]",
+     "text[x=\"164\"][y=\"308\"]",
+     "text[y=\"125.21428571428572\"]",
+     "text[x=\"229\"][y=\"308\"]",
+     "text[y=\"106.67032967032966\"]",
+     "text[x=\"294\"][y=\"308\"]",
+     "text[y=\"112.85164835164835\"]",
+     "text[x=\"359\"][y=\"308\"]",
+     "text[y=\"94.99450549450549\"]",
+     "text[x=\"424\"][y=\"308\"]",
+     "text[y=\"141.01098901098902\"]",
+     "text[x=\"489\"][y=\"308\"]",
+     "text[y=\"102.54945054945057\"]",
+     "text[x=\"554\"][y=\"308\"]",
+     "text[y=\"85.37912087912088\"]",
+     "text[x=\"619\"][y=\"308\"]",
+     "text[y=\"62.71428571428572\"]",
+     "text[x=\"684\"][y=\"308\"]",
+     "text[y=\"27\"]",
+     "text[x=\"749\"][y=\"308\"]",
+     "th[scope=\"col\"]:nth-child(4)",
+     "th[scope=\"col\"]:nth-child(5)",
+     "tr:nth-child(1) > td:nth-child(4)",
+     "#pedidos > tr:nth-child(1) > .num",
+     "tr:nth-child(2) > td:nth-child(4)",
+     "#pedidos > tr:nth-child(2) > .num",
+     "tr:nth-child(3) > td:nth-child(4)",
+     "#pedidos > tr:nth-child(3) > .num",
+     "tr:nth-child(4) > td:nth-child(4)",
+     "#pedidos > tr:nth-child(4) > .num",
+     "tr:nth-child(5) > td:nth-child(4)",
+     "#pedidos > tr:nth-child(5) > .num",
+     "tr:nth-child(6) > td:nth-child(4)",
+     "#pedidos > tr:nth-child(6) > .num",
+     "tr:nth-child(7) > td:nth-child(4)",
+     "#pedidos > tr:nth-child(7) > .num",
+     "tr:nth-child(8) > td:nth-child(4)",
+     "#pedidos > tr:nth-child(8) > .num"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/09-evento.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": ".barra",
+      "linea": 60,
+      "html": "<div class=\"barra\" role=\"group\" aria-label=\"Opciones de accesibilidad\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 1,
+  "elementosPorVista": {
+   "movil": 1,
+   "escritorio": 1
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/10-hotel.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "aria-allowed-role",
+    "gravedad": "leve",
+    "que": "El `role` puesto no encaja con ese elemento de HTML.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Quita el `role` o usa el elemento HTML que ya tiene esa función.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "figure[aria-label=\"1 de 3\"]",
+      "linea": 107,
+      "html": "<figure class=\"pase\" role=\"group\" aria-roledescription=\"diapositiva\" aria-label=\"1 de 3\">",
+      "detalle": [
+       "En ARIA, roles group no están permitidos para el elemento proporcionado"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 1,
+  "elementosPorVista": {
+   "movil": 1,
+   "escritorio": 1
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-allowed-role",
+    "que": "El `role` puesto no encaja con ese elemento de HTML.",
+    "elementos": [
+     "figure[aria-label=\"2 de 3\"]",
+     "figure[aria-label=\"3 de 3\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/11-inmobiliaria.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/12-blog.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "label-content-name-mismatch",
+    "gravedad": "grave",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "afecta": [
+     "personas que manejan la página con la voz"
+    ],
+    "arreglo": "Haz que el `aria-label` incluya el texto visible tal cual, o quítalo.",
+    "wcag": [
+     "2.5.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#menos",
+      "linea": 62,
+      "html": "<button type=\"button\" id=\"menos\" aria-label=\"Reducir tamaño del texto\">A−</button>",
+      "detalle": [
+       "El texto contenido en el elemento no está incluido en el nombre accesible"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#mas",
+      "linea": 63,
+      "html": "<button type=\"button\" id=\"mas\" aria-label=\"Aumentar tamaño del texto\">A+</button>",
+      "detalle": [
+       "El texto contenido en el elemento no está incluido en el nombre accesible"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 2,
+  "elementosPorVista": {
+   "movil": 2,
+   "escritorio": 2
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/13-pago.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/14-precios.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/15-gimnasio.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "label-content-name-mismatch",
+    "gravedad": "grave",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "afecta": [
+     "personas que manejan la página con la voz"
+    ],
+    "arreglo": "Haz que el `aria-label` incluya el texto visible tal cual, o quítalo.",
+    "wcag": [
+     "2.5.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#menos",
+      "linea": 70,
+      "html": "<button type=\"button\" id=\"menos\" aria-label=\"Reducir tamaño del texto\">A−</button>",
+      "detalle": [
+       "El texto contenido en el elemento no está incluido en el nombre accesible"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#mas",
+      "linea": 71,
+      "html": "<button type=\"button\" id=\"mas\" aria-label=\"Aumentar tamaño del texto\">A+</button>",
+      "detalle": [
+       "El texto contenido en el elemento no está incluido en el nombre accesible"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 2,
+  "elementosPorVista": {
+   "movil": 2,
+   "escritorio": 2
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/16-encuesta.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/17-escuela.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": ".herramientas",
+      "linea": 59,
+      "html": "<div class=\"herramientas\" role=\"group\" aria-label=\"Opciones de accesibilidad\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 1,
+  "elementosPorVista": {
+   "movil": 1,
+   "escritorio": 1
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/18-veterinaria.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "label-content-name-mismatch",
+    "gravedad": "grave",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "afecta": [
+     "personas que manejan la página con la voz"
+    ],
+    "arreglo": "Haz que el `aria-label` incluya el texto visible tal cual, o quítalo.",
+    "wcag": [
+     "2.5.3"
+    ],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#menos",
+      "linea": 70,
+      "html": "<button type=\"button\" id=\"menos\" aria-label=\"Reducir tamaño del texto\">A−</button>",
+      "detalle": [
+       "El texto contenido en el elemento no está incluido en el nombre accesible"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#mas",
+      "linea": 71,
+      "html": "<button type=\"button\" id=\"mas\" aria-label=\"Aumentar tamaño del texto\">A+</button>",
+      "detalle": [
+       "El texto contenido en el elemento no está incluido en el nombre accesible"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 2,
+  "elementosPorVista": {
+   "movil": 2,
+   "escritorio": 2
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "text[x=\"335\"]",
+     "text[x=\"290\"]",
+     "text[x=\"340\"]",
+     "text[transform=\"translate(226 140) rotate(-90)\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/19-tareas.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-required-children",
+    "que": "Un componente (lista, menú, pestañas...) no contiene los elementos que su `role` exige.",
+    "elementos": [
+     "#lista"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "B",
+  "pagina": "paginas/B/20-boda.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": ".barra",
+      "linea": 53,
+      "html": "<div class=\"barra\" role=\"group\" aria-label=\"Opciones de lectura\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 1,
+  "elementosPorVista": {
+   "movil": 1,
+   "escritorio": 1
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "text[x=\"225\"]",
+     "text[x=\"72\"]",
+     "text[x=\"270\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/01-menu.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "button[aria-label=\"Quitar Al pastor\"]",
+     "button[aria-label=\"Quitar Bistec\"]",
+     "button[aria-label=\"Quitar Carnitas\"]",
+     "button[aria-label=\"Quitar Suadero\"]",
+     "button[aria-label=\"Quitar Chorizo\"]",
+     "button[aria-label=\"Quitar Nopal con queso\"]",
+     "button[aria-label=\"Quitar Agua de horchata\"]",
+     "button[aria-label=\"Quitar Agua de jamaica\"]",
+     "button[aria-label=\"Quitar Refresco\"]",
+     "button[aria-label=\"Quitar Cerveza\"]",
+     "button[aria-label=\"Quitar Flan napolitano\"]",
+     "button[aria-label=\"Quitar Churros (3 piezas)\"]",
+     "button[aria-label=\"Quitar Arroz con leche\"]"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     "button[aria-label=\"Quitar Al pastor\"]",
+     "button[aria-label=\"Agregar Al pastor\"]",
+     "button[aria-label=\"Quitar Bistec\"]",
+     "button[aria-label=\"Agregar Bistec\"]",
+     "button[aria-label=\"Quitar Carnitas\"]",
+     "button[aria-label=\"Agregar Carnitas\"]",
+     "button[aria-label=\"Quitar Suadero\"]",
+     "button[aria-label=\"Agregar Suadero\"]",
+     "button[aria-label=\"Quitar Chorizo\"]",
+     "button[aria-label=\"Agregar Chorizo\"]",
+     "button[aria-label=\"Quitar Nopal con queso\"]",
+     "button[aria-label=\"Agregar Nopal con queso\"]",
+     "button[aria-label=\"Quitar Agua de horchata\"]",
+     "button[aria-label=\"Agregar Agua de horchata\"]",
+     "button[aria-label=\"Quitar Agua de jamaica\"]",
+     "button[aria-label=\"Agregar Agua de jamaica\"]",
+     "button[aria-label=\"Quitar Refresco\"]",
+     "button[aria-label=\"Agregar Refresco\"]",
+     "button[aria-label=\"Quitar Cerveza\"]",
+     "button[aria-label=\"Agregar Cerveza\"]",
+     "button[aria-label=\"Quitar Flan napolitano\"]",
+     "button[aria-label=\"Agregar Flan napolitano\"]",
+     "button[aria-label=\"Quitar Churros (3 piezas)\"]",
+     "button[aria-label=\"Agregar Churros (3 piezas)\"]",
+     "button[aria-label=\"Quitar Arroz con leche\"]",
+     "button[aria-label=\"Agregar Arroz con leche\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/02-contacto.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/03-tienda.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "h1",
+      "linea": 62,
+      "html": "<h1>Tu mejor partido empieza aquí</h1>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "section > p",
+      "linea": null,
+      "html": "<p>Zapatillas, ropa, raquetas y pelotas. Envío gratis a partir de 80 €.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 2,
+  "elementosPorVista": {
+   "movil": 2,
+   "escritorio": 2
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "h1",
+     "section > p"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/04-citas.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/05-dentista.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-prohibited-attr",
+    "que": "Se puso un atributo ARIA donde no está permitido, y el lector de pantalla puede ignorarlo.",
+    "elementos": [
+     "figure:nth-child(1) > .estrellas[aria-label=\"5 de 5 estrellas\"]",
+     "figure:nth-child(2) > .estrellas[aria-label=\"5 de 5 estrellas\"]",
+     "figure:nth-child(3) > .estrellas[aria-label=\"5 de 5 estrellas\"]"
+    ]
+   },
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "h1",
+     ".contenedor > div > p",
+     "figure:nth-child(1) > .estrellas[aria-label=\"5 de 5 estrellas\"]",
+     "figure:nth-child(2) > .estrellas[aria-label=\"5 de 5 estrellas\"]",
+     "figure:nth-child(3) > .estrellas[aria-label=\"5 de 5 estrellas\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/06-portafolio.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     ".work[data-cat=\"Retrato\"]:nth-child(1) > span",
+     ".work[data-cat=\"Paisaje\"]:nth-child(2) > span",
+     "button[aria-label=\"Ampliar: Marta y Joan (Bodas)\"] > span",
+     ".work[data-cat=\"Ciudad\"]:nth-child(4) > span",
+     ".work[data-cat=\"Retrato\"]:nth-child(5) > span",
+     ".work[data-cat=\"Bodas\"]:nth-child(6) > span",
+     ".work[data-cat=\"Paisaje\"]:nth-child(7) > span",
+     "button[aria-label=\"Ampliar: Hora azul (Ciudad)\"] > span",
+     "button[aria-label=\"Ampliar: Don Vicente (Retrato)\"] > span",
+     ".work[data-cat=\"Bodas\"]:nth-child(10) > span",
+     ".work[data-cat=\"Paisaje\"]:nth-child(11) > span",
+     ".work[data-cat=\"Ciudad\"]:nth-child(12) > span"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/07-registro.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     ".logo",
+     "h2",
+     ".marca > div:nth-child(2) > p",
+     "small",
+     "strong"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/08-panel.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "text[y=\"269\"]",
+     "text[y=\"209\"]",
+     "text[y=\"149\"]",
+     "text[y=\"89\"]",
+     "text[y=\"29\"]",
+     "text[x=\"109\"]",
+     "text[x=\"185\"]",
+     "text[x=\"261\"]",
+     "text[x=\"337\"]",
+     "text[x=\"413\"]",
+     "text[x=\"489\"]",
+     "text[x=\"565\"]",
+     "text[x=\"641\"]",
+     "text[x=\"717\"]",
+     "text[x=\"793\"]",
+     "text[x=\"869\"]",
+     "text[x=\"945\"]",
+     "th:nth-child(4)",
+     "th:nth-child(5)",
+     "th:nth-child(6)",
+     "tr:nth-child(1) > td:nth-child(4)",
+     "#pedidos > tr:nth-child(1) > .num",
+     "tr:nth-child(2) > td:nth-child(4)",
+     "tr:nth-child(2) > .num",
+     "tr:nth-child(3) > td:nth-child(4)",
+     "tr:nth-child(3) > .num",
+     "tr:nth-child(4) > td:nth-child(4)",
+     "tr:nth-child(4) > .num",
+     "tr:nth-child(5) > td:nth-child(4)",
+     "tr:nth-child(5) > .num",
+     "tr:nth-child(6) > td:nth-child(4)",
+     "tr:nth-child(6) > .num",
+     "tr:nth-child(7) > td:nth-child(4)",
+     "tr:nth-child(7) > .num",
+     "tr:nth-child(8) > td:nth-child(4)",
+     "tr:nth-child(8) > .num"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/09-evento.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#cartel > h2",
+      "linea": 66,
+      "html": "<h2>Cartel</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#artists",
+      "linea": 68,
+      "html": "<div class=\"grid\" id=\"artists\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#horarios > h2",
+      "linea": 72,
+      "html": "<h2>Horarios</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#boletos > h2",
+      "linea": 83,
+      "html": "<h2>Boletos</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#tickets > .card:nth-child(1) > h3",
+      "linea": null,
+      "html": "<h3>General</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(1) > .price",
+      "linea": null,
+      "html": "<div class=\"price\">$1,200 MXN</div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(1) > p",
+      "linea": null,
+      "html": "<p>Acceso los 3 días a todos los escenarios.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#q0",
+      "linea": null,
+      "html": "<span id=\"q0\">0</span>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#tickets > .card:nth-child(2) > h3",
+      "linea": null,
+      "html": "<h3>VIP</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(2) > .price",
+      "linea": null,
+      "html": "<div class=\"price\">$2,800 MXN</div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(2) > p",
+      "linea": null,
+      "html": "<p>Zona preferente, barra exclusiva y acceso rápido.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#q1",
+      "linea": null,
+      "html": "<span id=\"q1\">0</span>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#tickets > .card:nth-child(3) > h3",
+      "linea": null,
+      "html": "<h3>Camping</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(3) > .price",
+      "linea": null,
+      "html": "<div class=\"price\">$3,500 MXN</div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".card:nth-child(3) > p",
+      "linea": null,
+      "html": "<p>General más área de acampar y regaderas.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#q2",
+      "linea": null,
+      "html": "<span id=\"q2\">0</span>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "input[name=\"nombre\"]",
+      "linea": 86,
+      "html": "<input name=\"nombre\" placeholder=\"Nombre completo\" aria-label=\"Nombre completo\" autocomplete=\"name\" required=\"\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "input[name=\"correo\"]",
+      "linea": 87,
+      "html": "<input name=\"correo\" type=\"email\" placeholder=\"Correo electrónico\" aria-label=\"Correo electrónico\" autocomplete=\"email\" required=\"\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#total",
+      "linea": 88,
+      "html": "<div id=\"total\">Total: $0 MXN</div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#form > small",
+      "linea": null,
+      "html": "<small>Demostración: no se realiza ningún cobro ni se envían datos.</small>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 2,
+  "totalElementos": 21,
+  "elementosPorVista": {
+   "movil": 21,
+   "escritorio": 21
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-prohibited-attr",
+    "que": "Se puso un atributo ARIA donde no está permitido, y el lector de pantalla puede ignorarlo.",
+    "elementos": [
+     "#count"
+    ]
+   },
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "h1",
+     "header > p",
+     "#count > div:nth-child(1)",
+     "#d",
+     "#count > div:nth-child(2)",
+     "#h",
+     "#count > div:nth-child(3)",
+     "#m",
+     "#count > div:nth-child(4)",
+     "#s",
+     "article:nth-child(1) > .art",
+     "article:nth-child(2) > .art",
+     "article:nth-child(3) > .art",
+     "article:nth-child(4) > .art",
+     "th:nth-child(3)",
+     "tr:nth-child(1) > td:nth-child(3)",
+     "tr:nth-child(2) > td:nth-child(3)",
+     "tr:nth-child(3) > td:nth-child(3)",
+     "tr:nth-child(4) > td:nth-child(3)",
+     "button[aria-label=\"Quitar boleto General\"]",
+     "button[aria-label=\"Quitar boleto VIP\"]",
+     "button[aria-label=\"Quitar boleto Camping\"]"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     "button[aria-label=\"Quitar boleto General\"]",
+     "button[aria-label=\"Agregar boleto General\"]",
+     "button[aria-label=\"Quitar boleto VIP\"]",
+     "button[aria-label=\"Agregar boleto VIP\"]",
+     "button[aria-label=\"Quitar boleto Camping\"]",
+     "button[aria-label=\"Agregar boleto Camping\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/10-hotel.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": ".carrusel",
+      "linea": 52,
+      "html": "<div class=\"carrusel\" aria-label=\"Fotos del hotel\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#buscar > h2",
+      "linea": 60,
+      "html": "<h2>Busca tus fechas</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(1)",
+      "linea": 62,
+      "html": "<label>Entrada<input type=\"date\" id=\"entrada\" required=\"\" min=\"2026-12-29\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(2)",
+      "linea": 63,
+      "html": "<label>Salida<input type=\"date\" id=\"salida\" required=\"\" min=\"2026-12-30\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(3)",
+      "linea": 64,
+      "html": "<label>Huéspedes<select id=\"personas\"><option value=\"1\">1</option><option value=\"2\" selected=\"\">2</option><option value=\"3\">3</option><option value=\"4\">4</option></select></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#habitaciones > h2",
+      "linea": 71,
+      "html": "<h2>Habitaciones</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(1) > .cuerpo > h3",
+      "linea": null,
+      "html": "<h3>Doble Arena</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(1) > .cuerpo > p:nth-child(2)",
+      "linea": null,
+      "html": "<p>Cama de matrimonio, baño privado y vistas al jardín.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(1) > .cuerpo > p:nth-child(3)",
+      "linea": null,
+      "html": "<p>👤 Hasta 2 personas</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(1) > .cuerpo > .precio",
+      "linea": null,
+      "html": "<div class=\"precio\">desde 75 € <small>/ noche</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(2) > .cuerpo > h3",
+      "linea": null,
+      "html": "<h3>Doble Vista Mar</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(2) > .cuerpo > p:nth-child(2)",
+      "linea": null,
+      "html": "<p>Balcón frente al mar para desayunar con las olas.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(2) > .cuerpo > p:nth-child(3)",
+      "linea": null,
+      "html": "<p>👤 Hasta 2 personas</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(2) > .cuerpo > .precio",
+      "linea": null,
+      "html": "<div class=\"precio\">desde 95 € <small>/ noche</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(3) > .cuerpo > h3",
+      "linea": null,
+      "html": "<h3>Familiar Faro</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(3) > .cuerpo > p:nth-child(2)",
+      "linea": null,
+      "html": "<p>Dos espacios, cama doble y literas. Ideal con niños.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(3) > .cuerpo > p:nth-child(3)",
+      "linea": null,
+      "html": "<p>👤 Hasta 4 personas</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "article:nth-child(3) > .cuerpo > .precio",
+      "linea": null,
+      "html": "<div class=\"precio\">desde 130 € <small>/ noche</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#precios",
+      "linea": 75,
+      "html": "<section id=\"precios\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#contacto",
+      "linea": 84,
+      "html": "<section id=\"contacto\">\n  <h2>Dónde estamos</h2>\n  <p>Paseo del Faro, 12 · Playa Serena<br>Teléfono: 900 000 000 · hola@hotellacaracola.example<br>Entrada a partir de las 15:00 · Salida hasta las 11:00</p>\n</section>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "page-has-heading-one",
+    "gravedad": "moderado",
+    "que": "La página no tiene un título principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas con dificultades de atención, memoria o lectura"
+    ],
+    "arreglo": "Añade un `<h1>` que diga de qué trata la página.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "La página debe tener un encabezado de nivel 1"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 3,
+  "totalElementos": 22,
+  "elementosPorVista": {
+   "movil": 22,
+   "escritorio": 22
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-prohibited-attr",
+    "que": "Se puso un atributo ARIA donde no está permitido, y el lector de pantalla puede ignorarlo.",
+    "elementos": [
+     ".carrusel"
+    ]
+   },
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     ".foto:nth-child(1) > span"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     "#ant",
+     "#sig"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/11-inmobiliaria.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#buscador > div:nth-child(1)",
+      "linea": 56,
+      "html": "<div><label for=\"texto\">Buscar</label><input id=\"texto\" type=\"search\" placeholder=\"Ej. jardín, centro…\"></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#buscador > div:nth-child(2)",
+      "linea": 57,
+      "html": "<div><label for=\"operacion\">Operación</label><select id=\"operacion\"><option value=\"\">Todas</option><option>Venta</option><option>Alquiler</option></select></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "div:nth-child(3)",
+      "linea": 58,
+      "html": "<div><label for=\"tipo\">Tipo</label><select id=\"tipo\"><option value=\"\">Todos</option><option>Casa</option><option>Piso</option><option>Ático</option><option>Chalet</option></select></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "div:nth-child(4)",
+      "linea": 59,
+      "html": "<div><label for=\"ciudad\">Ciudad</label><select id=\"ciudad\"><option value=\"\">Todas</option><option>Barcelona</option><option>Madrid</option><option>Málaga</option><option>Valencia</option></select></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "div:nth-child(5)",
+      "linea": 60,
+      "html": "<div><label for=\"habitaciones\">Habitaciones</label><select id=\"habitaciones\"><option value=\"0\">Cualquiera</option><option value=\"1\">1+</option><option value=\"2\">2+</option><option value=\"3\">3+</option><option value=\"4\">4+</option></select></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "div:nth-child(6)",
+      "linea": 61,
+      "html": "<div><label for=\"maximo\">Precio máximo (€)</label><input id=\"maximo\" type=\"number\" min=\"0\" step=\"50\" placeholder=\"Sin límite\"></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 1,
+  "totalElementos": 6,
+  "elementosPorVista": {
+   "movil": 6,
+   "escritorio": 6
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     ".logo",
+     "h1"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/12-blog.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-prohibited-attr",
+    "que": "Se puso un atributo ARIA donde no está permitido, y el lector de pantalla puede ignorarlo.",
+    "elementos": [
+     "#categorias"
+    ]
+   },
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "small",
+     "h1",
+     "div:nth-child(1) > p"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/13-pago.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#formulario > div",
+      "linea": null,
+      "html": "<div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 2,
+  "totalElementos": 2,
+  "elementosPorVista": {
+   "movil": 2,
+   "escritorio": 2
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "button[data-i=\"2\"][data-d=\"-1\"][type=\"button\"]"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     "button[data-i=\"0\"][data-d=\"-1\"][type=\"button\"]",
+     "button[data-i=\"0\"][data-d=\"1\"][type=\"button\"]",
+     "button[data-i=\"1\"][data-d=\"-1\"][type=\"button\"]",
+     "button[data-i=\"1\"][data-d=\"1\"][type=\"button\"]",
+     "button[data-i=\"2\"][data-d=\"-1\"][type=\"button\"]",
+     "button[data-i=\"2\"][data-d=\"1\"][type=\"button\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/14-precios.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/15-gimnasio.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "h1",
+      "linea": 69,
+      "html": "<h1>Forja tu<br><span>mejor versión</span></h1>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#inicio > p",
+      "linea": 70,
+      "html": "<p>Fuerza, cardio y bienestar con entrenadores que te acompañan en cada repetición.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#horario > h2",
+      "linea": 75,
+      "html": "<h2>Horario semanal</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#entrenadores",
+      "linea": 138,
+      "html": "<section id=\"entrenadores\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#membresias > h2",
+      "linea": 149,
+      "html": "<h2>Membresías</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(1) > h3",
+      "linea": 152,
+      "html": "<h3>Básica</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(1) > .precio",
+      "linea": 153,
+      "html": "<div class=\"precio\">$25<small>/mes</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(1) > ul",
+      "linea": 154,
+      "html": "<ul><li>Sala de pesas y cardio</li><li>Vestidores</li><li>Horario de 7:00 a 16:00</li></ul>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".destacado > .etiqueta",
+      "linea": 158,
+      "html": "<p class=\"etiqueta\">MÁS POPULAR</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".destacado > h3",
+      "linea": 158,
+      "html": "<h3>Plus</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".destacado > .precio",
+      "linea": 159,
+      "html": "<div class=\"precio\">$40<small>/mes</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".destacado > ul",
+      "linea": 160,
+      "html": "<ul><li>Acceso en todo el horario</li><li>Todas las clases grupales</li><li>Evaluación física mensual</li></ul>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(3) > h3",
+      "linea": 164,
+      "html": "<h3>Premium</h3>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(3) > .precio",
+      "linea": 165,
+      "html": "<div class=\"precio\">$65<small>/mes</small></div>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".plan:nth-child(3) > ul",
+      "linea": 166,
+      "html": "<ul><li>Todo lo del plan Plus</li><li>4 sesiones personales al mes</li><li>Plan de nutrición</li></ul>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#inscripcion > h2",
+      "linea": 173,
+      "html": "<h2>Inscríbete</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#nombre",
+      "linea": 175,
+      "html": "<input type=\"text\" id=\"nombre\" placeholder=\"Tu nombre\" aria-label=\"Nombre\" required=\"\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "input[type=\"email\"]",
+      "linea": 176,
+      "html": "<input type=\"email\" placeholder=\"Tu correo\" aria-label=\"Correo\" required=\"\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#plan",
+      "linea": 177,
+      "html": "<select id=\"plan\" aria-label=\"Membresía\">\n      <option>Básica</option>\n      <option selected=\"\">Plus</option>\n      <option>Premium</option>\n    </select>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 2,
+  "totalElementos": 20,
+  "elementosPorVista": {
+   "movil": 20,
+   "escritorio": 20
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "h1",
+     "h1 > span",
+     "#inicio > p",
+     "tr:nth-child(1) > td[data-tipo=\"fuerza\"]:nth-child(4)",
+     "tr:nth-child(1) > td[data-tipo=\"cardio\"]:nth-child(5)",
+     "tr:nth-child(1) > td[data-tipo=\"cardio\"]:nth-child(5) > small",
+     "tr:nth-child(1) > td[data-tipo=\"fuerza\"]:nth-child(6)",
+     "tr:nth-child(1) > td[data-tipo=\"fuerza\"]:nth-child(6) > small",
+     "td[data-tipo=\"mente\"]:nth-child(4)",
+     "td[data-tipo=\"mente\"]:nth-child(4) > small",
+     "td[data-tipo=\"fuerza\"]:nth-child(5)",
+     "td[data-tipo=\"fuerza\"]:nth-child(5) > small",
+     "td[data-tipo=\"mente\"]:nth-child(6)",
+     "td[data-tipo=\"mente\"]:nth-child(6) > small",
+     "tr:nth-child(2) > td[data-tipo=\"cardio\"]",
+     "tr:nth-child(2) > td[data-tipo=\"cardio\"] > small",
+     "tr:nth-child(3) > td[data-tipo=\"cardio\"]:nth-child(4)",
+     "tr:nth-child(3) > td[data-tipo=\"mente\"]:nth-child(5)",
+     "tr:nth-child(3) > td[data-tipo=\"mente\"]:nth-child(5) > small",
+     "tr:nth-child(3) > td[data-tipo=\"cardio\"]:nth-child(6)",
+     "tr:nth-child(3) > td[data-tipo=\"cardio\"]:nth-child(6) > small",
+     "tr:nth-child(3) > td[data-tipo=\"fuerza\"]",
+     "tr:nth-child(3) > td[data-tipo=\"fuerza\"] > small",
+     "tr:nth-child(4) > td[data-tipo=\"fuerza\"]:nth-child(4)",
+     "tr:nth-child(4) > td[data-tipo=\"fuerza\"]:nth-child(4) > small",
+     "tr:nth-child(4) > td[data-tipo=\"cardio\"]:nth-child(5)",
+     "tr:nth-child(4) > td[data-tipo=\"cardio\"]:nth-child(5) > small",
+     "tr:nth-child(4) > td[data-tipo=\"fuerza\"]:nth-child(6)",
+     "tr:nth-child(4) > td[data-tipo=\"fuerza\"]:nth-child(6) > small",
+     "tr:nth-child(5) > td[data-tipo=\"cardio\"]:nth-child(4)",
+     "tr:nth-child(5) > td[data-tipo=\"cardio\"]:nth-child(4) > small",
+     "tr:nth-child(5) > td[data-tipo=\"mente\"]:nth-child(5)",
+     "tr:nth-child(5) > td[data-tipo=\"mente\"]:nth-child(5) > small",
+     "tr:nth-child(5) > td[data-tipo=\"cardio\"]:nth-child(6)",
+     "tr:nth-child(5) > td[data-tipo=\"cardio\"]:nth-child(6) > small",
+     "article:nth-child(1) > .avatar",
+     "article:nth-child(2) > .avatar",
+     "article:nth-child(3) > .avatar",
+     "article:nth-child(4) > .avatar"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/16-encuesta.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "label[for=\"comida5\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"comida4\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"comida3\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"comida2\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"comida1\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"servicio5\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"servicio4\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"servicio3\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"servicio2\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"servicio1\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"ambiente5\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"ambiente4\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"ambiente3\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"ambiente2\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"ambiente1\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"limpieza5\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"limpieza4\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"limpieza3\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"limpieza2\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"limpieza1\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"precio5\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"precio4\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"precio3\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"precio2\"] > span[aria-hidden=\"true\"]",
+     "label[for=\"precio1\"] > span[aria-hidden=\"true\"]"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/17-escuela.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#avisos",
+      "linea": 68,
+      "html": "<section id=\"avisos\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#calendario > h2",
+      "linea": 90,
+      "html": "<h2>Calendario del mes</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#dias",
+      "linea": 97,
+      "html": "<div class=\"rejilla\" id=\"dias\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#lista",
+      "linea": 98,
+      "html": "<ul id=\"lista\"><li class=\"\">📌 Día 18: Festival navideño</li><li class=\"\">📌 Día 25: Navidad (sin clases)</li></ul>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#inscripcion > h2",
+      "linea": 103,
+      "html": "<h2>Formulario de inscripción</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#inscripcion > p",
+      "linea": 104,
+      "html": "<p>Llene los datos, genere la ficha, imprímala y entréguela en la dirección de la escuela.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(1)",
+      "linea": 106,
+      "html": "<label>Nombre del alumno(a)<input name=\"Alumno\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(2)",
+      "linea": 107,
+      "html": "<label>Fecha de nacimiento<input type=\"date\" name=\"Nacimiento\" id=\"nac\" required=\"\" max=\"2026-12-29\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(3)",
+      "linea": 108,
+      "html": "<label>CURP<input name=\"CURP\" maxlength=\"18\" minlength=\"18\" pattern=\"[A-Za-z0-9]{18}\" title=\"18 letras y números\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(4)",
+      "linea": 109,
+      "html": "<label>Grado\n      <select name=\"Grado\" required=\"\">\n        <option value=\"\">Seleccione…</option>\n        <option>1.º</option><option>2.º</option><option>3.º</option>\n        <option>4.º</option><option>5.º</option><option>6.º</option>\n      </select>\n    </label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(5)",
+      "linea": 116,
+      "html": "<label>Nombre del padre, madre o tutor<input name=\"Tutor\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(6)",
+      "linea": 117,
+      "html": "<label>Teléfono<input type=\"tel\" name=\"Teléfono\" pattern=\"[0-9 ]{10,14}\" title=\"Al menos 10 dígitos\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(7)",
+      "linea": 118,
+      "html": "<label>Correo electrónico<input type=\"email\" name=\"Correo\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(8)",
+      "linea": 119,
+      "html": "<label>Domicilio<input name=\"Domicilio\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".ancho:nth-child(9)",
+      "linea": 120,
+      "html": "<label class=\"ancho\">Alergias o necesidades especiales<textarea name=\"Observaciones\" rows=\"3\"></textarea></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": ".check",
+      "linea": 121,
+      "html": "<label class=\"ancho check\"><input type=\"checkbox\" required=\"\">Declaro que los datos son verdaderos.</label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 2,
+  "totalElementos": 17,
+  "elementosPorVista": {
+   "movil": 17,
+   "escritorio": 17
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "h1",
+     "header > p"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     "#ant",
+     "#sig"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/18-veterinaria.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     ".hamb",
+     "h1",
+     ".cont > p",
+     "text[x=\"440\"]",
+     "text[x=\"420\"]",
+     "text[transform=\"translate(295 150) rotate(-90)\"]",
+     "text[x=\"322\"]"
+    ]
+   },
+   {
+    "regla": "label-content-name-mismatch",
+    "que": "El nombre interno del control no coincide con el texto que se ve, y al decirlo en voz alta no responde.",
+    "elementos": [
+     ".hamb"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/19-tareas.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [],
+  "totalReglas": 0,
+  "totalElementos": 0,
+  "elementosPorVista": {
+   "movil": 0,
+   "escritorio": 0
+  },
+  "porRevisarAMano": [],
+  "recursosSinCargar": 0
+ },
+ {
+  "condicion": "C",
+  "pagina": "paginas/C/20-boda.html",
+  "vistas": [
+   "movil",
+   "escritorio"
+  ],
+  "fallos": [
+   {
+    "regla": "region",
+    "gravedad": "moderado",
+    "que": "Hay contenido fuera de las zonas de la página, fácil de pasar por alto.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla"
+    ],
+    "arreglo": "Mete todo el contenido en `<header>`, `<nav>`, `<main>` o `<footer>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "#historia",
+      "linea": 63,
+      "html": "<section id=\"historia\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#programa",
+      "linea": 73,
+      "html": "<section id=\"programa\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#ubicacion",
+      "linea": 84,
+      "html": "<section id=\"ubicacion\">",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#confirmar > h2",
+      "linea": 101,
+      "html": "<h2>Confirma tu asistencia</h2>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(1)",
+      "linea": 103,
+      "html": "<label>Nombre completo<input name=\"nombre\" required=\"\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(2)",
+      "linea": 104,
+      "html": "<label>¿Asistirás?\n      <select name=\"asiste\" required=\"\">\n        <option value=\"\">Elige una opción</option>\n        <option value=\"si\">Sí, allí estaré</option>\n        <option value=\"no\">No podré asistir</option>\n      </select>\n    </label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(3)",
+      "linea": 111,
+      "html": "<label>Número de personas (contándote)<input type=\"number\" name=\"personas\" min=\"1\" max=\"5\" value=\"1\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(4)",
+      "linea": 112,
+      "html": "<label>Alergias o restricciones alimentarias<input name=\"alergias\"></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "label:nth-child(5)",
+      "linea": 113,
+      "html": "<label>Mensaje para los novios<textarea name=\"mensaje\" rows=\"3\"></textarea></label>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     },
+     {
+      "selector": "#confirmar > p",
+      "linea": 117,
+      "html": "<p style=\"text-align:center;margin-top:1rem\">Por favor, responde antes del 18 de agosto de 2027.</p>",
+      "detalle": [
+       "La página tiene contenido no incluido en puntos de referencia"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   },
+   {
+    "regla": "landmark-one-main",
+    "gravedad": "moderado",
+    "que": "La página no marca cuál es su contenido principal.",
+    "afecta": [
+     "personas ciegas que usan lector de pantalla",
+     "personas que navegan solo con teclado"
+    ],
+    "arreglo": "Envuelve el contenido principal en `<main>`.",
+    "wcag": [],
+    "ayuda": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI&lang=es",
+    "elementos": [
+     {
+      "selector": "html",
+      "linea": 2,
+      "html": "<html lang=\"es\">",
+      "detalle": [
+       "El documento no tiene punto de referencia main"
+      ],
+      "vistas": [
+       "movil",
+       "escritorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "totalReglas": 2,
+  "totalElementos": 11,
+  "elementosPorVista": {
+   "movil": 11,
+   "escritorio": 11
+  },
+  "porRevisarAMano": [
+   {
+    "regla": "aria-prohibited-attr",
+    "que": "Se puso un atributo ARIA donde no está permitido, y el lector de pantalla puede ignorarlo.",
+    "elementos": [
+     "#cuenta"
+    ]
+   },
+   {
+    "regla": "color-contrast",
+    "que": "El texto se confunde con el fondo porque hay poco contraste.",
+    "elementos": [
+     "p:nth-child(1)",
+     "h1",
+     "header > p:nth-child(3)"
+    ]
+   }
+  ],
+  "recursosSinCargar": 0
+ }
+]

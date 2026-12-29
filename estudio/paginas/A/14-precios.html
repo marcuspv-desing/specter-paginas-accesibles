@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios · Facturia</title>
+<style>
+  :root{--azul:#2747d6;--tinta:#141a2e;--gris:#5c6480;--fondo:#f5f7fc;--borde:#dfe3f0;--verde:#0f7a4f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.55}
+  main{max-width:1060px;margin:auto;padding:56px 20px}
+  header{text-align:center;margin-bottom:40px}
+  h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;margin-bottom:10px}
+  header p,.desc,.nota{color:var(--gris)}
+  .selector{display:inline-flex;margin-top:26px;background:#fff;border:1px solid var(--borde);border-radius:99px;padding:4px}
+  .selector button{border:0;background:none;font:inherit;font-weight:600;color:var(--gris);padding:8px 20px;border-radius:99px;cursor:pointer}
+  .selector button[aria-pressed="true"]{background:var(--azul);color:#fff}
+  .ahorro{display:block;margin-top:10px;color:var(--verde);font-weight:600;font-size:.9rem}
+  .planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+  .plan{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:28px;display:flex;flex-direction:column;position:relative}
+  .destacado{border:2px solid var(--azul);box-shadow:0 14px 34px #2747d622}
+  .etiqueta{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--azul);color:#fff;font-size:.78rem;font-weight:700;padding:3px 14px;border-radius:99px;white-space:nowrap}
+  .precio{margin-top:18px;font-size:2.7rem;font-weight:800}
+  .precio small{font-size:1rem;font-weight:500;color:var(--gris)}
+  .nota{font-size:.85rem;min-height:1.5em}
+  ul{list-style:none;margin:20px 0 26px;flex:1}
+  li{padding:6px 0 6px 26px;position:relative}
+  li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:700}
+  .cta{display:block;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:10px;border:2px solid var(--azul);color:var(--azul)}
+  .destacado .cta,.cta:hover{background:var(--azul);color:#fff}
+  .iva{text-align:center;margin-top:18px;font-size:.85rem}
+  .faq{max-width:720px;margin:72px auto 0}
+  .faq h2{text-align:center;margin-bottom:24px}
+  details{background:#fff;border:1px solid var(--borde);border-radius:12px;margin-bottom:10px;padding:0 20px}
+  summary{cursor:pointer;font-weight:600;padding:16px 0}
+  details p{padding-bottom:16px;color:var(--gris)}
+  :focus-visible{outline:3px solid #f2a100;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Factura sin complicaciones</h1>
+    <p>Elige el plan que encaja con tu negocio. Puedes cambiarlo cuando quieras.</p>
+    <div class="selector" role="group" aria-label="Periodo de pago">
+      <button type="button" data-periodo="mensual" aria-pressed="true">Mensual</button>
+      <button type="button" data-periodo="anual" aria-pressed="false">Anual</button>
+    </div>
+    <span class="ahorro">Con el pago anual te ahorras 2 meses</span>
+  </header>
+
+  <section class="planes" aria-label="Planes">
+    <article class="plan">
+      <h2>Autónomo</h2>
+      <p class="desc">Para empezar a facturar.</p>
+      <p class="precio" data-mes="9" aria-live="polite"><span>9 €</span> <small>/mes</small></p>
+      <p class="nota"></p>
+      <ul>
+        <li>30 facturas al mes</li>
+        <li>1 usuario</li>
+        <li>Presupuestos y clientes ilimitados</li>
+        <li>Soporte por correo</li>
+      </ul>
+      <a class="cta" href="#">Empezar con Autónomo</a>
+    </article>
+
+    <article class="plan destacado">
+      <span class="etiqueta">Recomendado</span>
+      <h2>Pyme</h2>
+      <p class="desc">Para negocios en marcha.</p>
+      <p class="precio" data-mes="19" aria-live="polite"><span>19 €</span> <small>/mes</small></p>
+      <p class="nota"></p>
+      <ul>
+        <li>Facturas ilimitadas</li>
+        <li>3 usuarios</li>
+        <li>Facturas recurrentes</li>
+        <li>Recordatorios de cobro</li>
+        <li>Acceso para tu asesoría</li>
+      </ul>
+      <a class="cta" href="#">Empezar con Pyme</a>
+    </article>
+
+    <article class="plan">
+      <h2>Empresa</h2>
+      <p class="desc">Para equipos con más volumen.</p>
+      <p class="precio" data-mes="39" aria-live="polite"><span>39 €</span> <small>/mes</small></p>
+      <p class="nota"></p>
+      <ul>
+        <li>Todo lo de Pyme</li>
+        <li>10 usuarios</li>
+        <li>Varias empresas en una cuenta</li>
+        <li>API e integraciones</li>
+        <li>Soporte prioritario</li>
+      </ul>
+      <a class="cta" href="#">Empezar con Empresa</a>
+    </article>
+  </section>
+  <p class="iva nota">Precios sin IVA.</p>
+
+  <section class="faq">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿Puedo cambiar de plan más adelante?</summary>
+      <p>Sí. Puedes subir o bajar de plan desde los ajustes de tu cuenta, y el importe se ajusta de forma proporcional.</p>
+    </details>
+    <details>
+      <summary>¿Cómo funciona el pago anual?</summary>
+      <p>Pagas una vez al año el equivalente a 10 meses y usas el programa durante 12.</p>
+    </details>
+    <details>
+      <summary>¿Puedo cancelar cuando quiera?</summary>
+      <p>Sí. La cuenta sigue activa hasta que termine el periodo ya pagado y no se vuelve a cobrar.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa con mis facturas si me doy de baja?</summary>
+      <p>Puedes descargarlas en PDF y exportar tus datos antes de cerrar la cuenta.</p>
+    </details>
+    <details>
+      <summary>¿Qué formas de pago aceptáis?</summary>
+      <p>Tarjeta de crédito o débito y domiciliación bancaria.</p>
+    </details>
+  </section>
+</main>
+<script>
+  const botones = document.querySelectorAll('[data-periodo]');
+  botones.forEach(boton => boton.addEventListener('click', () => {
+    const anual = boton.dataset.periodo === 'anual';
+    botones.forEach(b => b.setAttribute('aria-pressed', b === boton));
+    document.querySelectorAll('.precio').forEach(precio => {
+      const total = precio.dataset.mes * (anual ? 10 : 1);
+      precio.querySelector('span').textContent = total + ' €';
+      precio.querySelector('small').textContent = anual ? '/año' : '/mes';
+      precio.nextElementSibling.textContent = anual
+        ? 'Ahorras ' + precio.dataset.mes * 2 + ' € al año'
+        : '';
+    });
+  }));
+</script>
+</body>
+</html>

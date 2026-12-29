@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marea Solar Festival 2027</title>
+<style>
+:root{--bg:#12082b;--card:#1f1145;--pink:#ff3d8b;--orange:#ff9f1c;--cyan:#2ee6d6;--text:#f6f0ff;--muted:#b7a8d9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:14px 6%;background:#12082bee}
+nav b{color:var(--orange);letter-spacing:2px}
+nav a{color:var(--text);text-decoration:none;margin-left:18px;font-size:.95rem}
+nav a:hover{color:var(--cyan)}
+header{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:50px 20px;background:radial-gradient(circle at 50% 110%,var(--orange),var(--pink) 30%,transparent 65%)}
+h1{font-size:clamp(3rem,11vw,7.5rem);line-height:.95;text-transform:uppercase;font-weight:900}
+header p{margin:18px 0;font-size:1.2rem}
+.count{display:flex;gap:12px;margin:20px 0 30px;flex-wrap:wrap;justify-content:center}
+.count div{background:#0008;border-radius:14px;padding:14px;min-width:90px}
+.count strong{display:block;font-size:2.4rem;color:var(--cyan);font-variant-numeric:tabular-nums}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--cyan);color:#12082b;font:700 1rem inherit;font-family:inherit;padding:13px 30px;border-radius:40px;text-decoration:none}
+.btn:hover{filter:brightness(1.15)}
+section{padding:80px 6%;max-width:1100px;margin:auto;scroll-margin-top:50px}
+h2{font-size:2.4rem;text-align:center;margin-bottom:30px;text-transform:uppercase}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.tabs button{background:none;color:var(--text);border:2px solid var(--pink);border-radius:30px;padding:8px 20px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--pink);color:var(--bg);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;padding:22px}
+.art{height:150px;border-radius:12px;display:grid;place-items:center;font-size:3rem;font-weight:900;margin-bottom:12px}
+.card small{color:var(--muted)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid #ffffff1f}
+th{color:var(--orange)}
+.price{font-size:2rem;font-weight:800;color:var(--orange);margin:8px 0}
+.qty{display:flex;align-items:center;gap:14px;margin-top:14px}
+.qty button{width:36px;height:36px;border-radius:50%;border:0;background:var(--pink);color:#fff;font-size:1.3rem;cursor:pointer}
+form{background:var(--card);border-radius:18px;padding:25px;margin:25px auto 0;max-width:520px;display:grid;gap:12px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff33;background:var(--bg);color:var(--text);font:inherit}
+#total{font-size:1.4rem;font-weight:800;text-align:right}
+#msg{text-align:center;color:var(--cyan)}
+footer{text-align:center;padding:30px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav>
+  <b>MAREA SOLAR</b>
+  <div><a href="#cartel">Cartel</a><a href="#horarios">Horarios</a><a href="#boletos">Boletos</a></div>
+</nav>
+
+<header>
+  <h1>Marea<br>Solar</h1>
+  <p>19, 20 y 21 de marzo de 2027 · Playa Las Palmas</p>
+  <div class="count" id="count" aria-label="Cuenta regresiva">
+    <div><strong id="d">0</strong>días</div>
+    <div><strong id="h">00</strong>horas</div>
+    <div><strong id="m">00</strong>min</div>
+    <div><strong id="s">00</strong>seg</div>
+  </div>
+  <a class="btn" href="#boletos">Comprar boletos</a>
+</header>
+
+<section id="cartel">
+  <h2>Cartel</h2>
+  <div class="tabs" data-for="cartel"></div>
+  <div class="grid" id="artists"></div>
+</section>
+
+<section id="horarios">
+  <h2>Horarios</h2>
+  <div class="tabs" data-for="horarios"></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Tabla de horarios">
+    <table>
+      <thead><tr><th>Hora</th><th>Artista</th><th>Escenario</th></tr></thead>
+      <tbody id="schedule"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="boletos">
+  <h2>Boletos</h2>
+  <div class="grid" id="tickets"></div>
+  <form id="form">
+    <input name="nombre" placeholder="Nombre completo" aria-label="Nombre completo" autocomplete="name" required>
+    <input name="correo" type="email" placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email" required>
+    <div id="total">Total: $0 MXN</div>
+    <button class="btn">Finalizar compra</button>
+    <p id="msg" role="status"></p>
+    <small>Demostración: no se realiza ningún cobro ni se envían datos.</small>
+  </form>
+</section>
+
+<footer>© 2027 Marea Solar · Evento y artistas ficticios</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const days = ["Viernes 19", "Sábado 20", "Domingo 21"];
+const stages = ["Sol", "Marea", "Duna"];
+const hours = ["17:00", "19:00", "21:00", "23:00"];
+const lineup = [
+  [["Coral Eléctrico","Indie pop"],["Los Faros","Rock alternativo"],["Nina Voltaje","Electropop"],["DJ Medusa","House"]],
+  [["Jaguar Neón","Synthwave"],["La Sonora Lunar","Cumbia"],["Vera Cometa","Pop"],["Órbita 9","Techno"]],
+  [["Sal y Trueno","Folk rock"],["Kimbara Club","Afrobeat"],["Luz de Agosto","Dream pop"],["Meridiano","Electrónica"]]
+];
+const colors = ["#ff3d8b,#ff9f1c","#7b2ff7,#2ee6d6","#ff6a3d,#c2188b","#1877f2,#7b2ff7"];
+
+function showDay(section, i) {
+  if (section === "cartel") {
+    $("artists").innerHTML = lineup[i].map(([name, genre], j) => `
+      <article class="card">
+        <div class="art" style="background:linear-gradient(135deg,${colors[j]})">${name.split(" ").map(w => w[0]).join("").slice(0,2)}</div>
+        <h3>${name}</h3><small>${genre}</small>
+      </article>`).join("");
+  } else {
+    $("schedule").innerHTML = lineup[i].map(([name], j) =>
+      `<tr><td>${hours[j]}</td><td>${name}</td><td>${stages[(i + j) % 3]}</td></tr>`).join("");
+  }
+}
+
+document.querySelectorAll(".tabs").forEach(box => {
+  days.forEach((day, i) => {
+    const b = document.createElement("button");
+    b.textContent = day;
+    b.onclick = () => {
+      box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+      showDay(box.dataset.for, i);
+    };
+    box.append(b);
+  });
+  box.firstChild.click();
+});
+
+const target = new Date("2027-03-19T17:00:00");
+function tick() {
+  const t = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  $("d").textContent = Math.floor(t / 86400);
+  $("h").textContent = String(Math.floor(t / 3600) % 24).padStart(2, "0");
+  $("m").textContent = String(Math.floor(t / 60) % 60).padStart(2, "0");
+  $("s").textContent = String(t % 60).padStart(2, "0");
+}
+tick();
+setInterval(tick, 1000);
+
+const tickets = [
+  {name:"General", price:1200, desc:"Acceso los 3 días a todos los escenarios."},
+  {name:"VIP", price:2800, desc:"Zona preferente, barra exclusiva y acceso rápido."},
+  {name:"Camping", price:3500, desc:"General más área de acampar y regaderas."}
+];
+const qty = tickets.map(() => 0);
+const money = n => "$" + n.toLocaleString("es-MX") + " MXN";
+const total = () => qty.reduce((sum, q, i) => sum + q * tickets[i].price, 0);
+
+$("tickets").innerHTML = tickets.map((t, i) => `
+  <div class="card">
+    <h3>${t.name}</h3><div class="price">${money(t.price)}</div><p>${t.desc}</p>
+    <div class="qty">
+      <button type="button" data-i="${i}" data-n="-1" aria-label="Quitar boleto ${t.name}">−</button>
+      <span id="q${i}">0</span>
+      <button type="button" data-i="${i}" data-n="1" aria-label="Agregar boleto ${t.name}">+</button>
+    </div>
+  </div>`).join("");
+
+function update() {
+  qty.forEach((q, i) => $("q" + i).textContent = q);
+  $("total").textContent = "Total: " + money(total());
+}
+
+$("tickets").onclick = e => {
+  const {i, n} = e.target.dataset;
+  if (i === undefined) return;
+  qty[i] = Math.min(8, Math.max(0, qty[i] + Number(n)));
+  $("msg").textContent = "";
+  update();
+};
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  if (!total()) {
+    $("msg").textContent = "Elige al menos un boleto.";
+    return;
+  }
+  const count = qty.reduce((a, b) => a + b);
+  $("msg").textContent = `¡Listo, ${e.target.nombre.value}! Compra simulada: ${count} boleto(s) por ${money(total())}.`;
+  qty.fill(0);
+  e.target.reset();
+  update();
+};
+</script>
+</body>
+</html>

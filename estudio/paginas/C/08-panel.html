@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de ventas</title>
+<style>
+  :root{--fondo:#f4f6fa;--tarjeta:#fff;--texto:#1d2433;--suave:#667085;--borde:#e4e7ee;--azul:#3563e9;--verde:#067647;--rojo:#b42318}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);padding:24px}
+  main{max-width:1100px;margin:auto;display:grid;gap:18px}
+  header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  h1{font-size:1.6rem}
+  h2{font-size:1.05rem}
+  .sub{color:var(--suave);font-size:.9rem}
+  select,input{font:inherit;padding:8px 12px;border:1px solid var(--borde);border-radius:8px;background:#fff;color:inherit}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:20px;min-width:0}
+  .kpi b{display:block;font-size:1.8rem;margin:6px 0}
+  .sube{color:var(--verde)}
+  .baja{color:var(--rojo)}
+  .cabecera{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  #grafica{width:100%;height:auto;display:block}
+  #grafica text{font-size:12px;fill:var(--suave)}
+  .barra{fill:var(--azul);cursor:pointer;transition:opacity .2s}
+  .barra:hover,.barra:focus{opacity:.7}
+  .barra.activa{fill:#1e3a9f}
+  .tabla{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;white-space:nowrap}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--borde)}
+  th{color:var(--suave);font-weight:600}
+  .num{text-align:right}
+  .estado{padding:3px 10px;border-radius:20px;font-size:.8rem;font-weight:600}
+  .Entregado{background:#dcfae6;color:var(--verde)}
+  .Enviado{background:#e0eaff;color:#2441a8}
+  .Pendiente{background:#fef0c7;color:#93370d}
+  .Cancelado{background:#fee4e2;color:var(--rojo)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Panel de ventas</h1>
+      <p class="sub">Datos de ejemplo · 2026</p>
+    </div>
+    <label>Mes <select id="mes"></select></label>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="tarjeta">
+    <div class="cabecera">
+      <h2>Ventas por mes</h2>
+      <span class="sub">Pulsa una barra para ver ese mes</span>
+    </div>
+    <svg id="grafica" viewBox="0 0 1000 300" role="img" aria-label="Gráfica de ventas por mes"></svg>
+  </section>
+
+  <section class="tarjeta">
+    <div class="cabecera">
+      <h2>Últimos pedidos</h2>
+      <input id="buscar" type="search" placeholder="Buscar cliente, pedido o estado" aria-label="Buscar pedidos">
+    </div>
+    <div class="tabla" tabindex="0" role="region" aria-label="Tabla de últimos pedidos">
+      <table>
+        <thead>
+          <tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Estado</th><th class="num">Importe</th></tr>
+        </thead>
+        <tbody id="pedidos"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+// Datos de ejemplo: sustitúyelos por los de tu negocio
+const meses = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+const ventas = [18400,17250,21300,22100,24800,23900,26500,21700,25900,28300,33600,39200];
+const numPedidos = [230,218,262,270,301,289,318,265,307,334,401,455];
+const clientesNuevos = [41,38,52,49,61,55,63,44,58,66,82,91];
+const pedidos = [
+  ["#3810","28/12/2026","Lucía Fernández","Cafetera",89.90,"Pendiente"],
+  ["#3809","28/12/2026","Carlos Ruiz","Juego de tazas",34.50,"Pendiente"],
+  ["#3808","27/12/2026","Marta Gómez","Batidora",59.95,"Enviado"],
+  ["#3807","27/12/2026","Javier López","Sartén antiadherente",27.00,"Enviado"],
+  ["#3806","26/12/2026","Ana Torres","Tostadora",42.75,"Entregado"],
+  ["#3805","23/12/2026","Pedro Sánchez","Robot de cocina",249.00,"Entregado"],
+  ["#3804","22/12/2026","Elena Martín","Cuchillos (set)",64.20,"Cancelado"],
+  ["#3803","21/12/2026","Diego Navarro","Hervidor",31.90,"Entregado"]
+];
+
+const $ = id => document.getElementById(id);
+const euros = (n, dec = 0) => n.toLocaleString("es-ES",{style:"currency",currency:"EUR",minimumFractionDigits:dec,maximumFractionDigits:dec,useGrouping:"always"});
+const selector = $("mes");
+selector.innerHTML = meses.map((m,i) => `<option value="${i}">${m} 2026</option>`).join("");
+selector.value = 11;
+
+function pintarKpis(i){
+  const ticket = ventas.map((v,k) => v / numPedidos[k]);
+  const datos = [
+    ["Ventas",ventas,v => euros(v)],
+    ["Pedidos",numPedidos,v => v],
+    ["Ticket medio",ticket,v => euros(v,2)],
+    ["Clientes nuevos",clientesNuevos,v => v]
+  ];
+  $("kpis").innerHTML = datos.map(([nombre,serie,formato]) => {
+    let cambio = '<span class="sub">Sin mes anterior</span>';
+    if(i > 0){
+      const p = (serie[i] / serie[i-1] - 1) * 100;
+      cambio = `<span class="${p >= 0 ? "sube" : "baja"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(1).replace(".",",")} %</span> <span class="sub">vs. ${meses[i-1]}</span>`;
+    }
+    return `<article class="tarjeta kpi"><span class="sub">${nombre}</span><b>${formato(serie[i])}</b>${cambio}</article>`;
+  }).join("");
+}
+
+function pintarGrafica(sel){
+  const tope = Math.ceil(Math.max(...ventas) / 10000) * 10000;
+  const base = 265, alto = 240;
+  let svg = "";
+  for(let k = 0; k <= 4; k++){
+    const y = base - alto * k / 4;
+    svg += `<line x1="70" x2="1000" y1="${y}" y2="${y}" stroke="#e4e7ee"/><text x="62" y="${y+4}" text-anchor="end">${euros(tope*k/4)}</text>`;
+  }
+  ventas.forEach((v,i) => {
+    const x = 85 + i * 76, h = v / tope * alto;
+    svg += `<rect class="barra ${i === sel ? "activa" : ""}" data-i="${i}" tabindex="0" x="${x}" y="${base-h}" width="48" height="${h}" rx="5"><title>${meses[i]}: ${euros(v)}</title></rect><text x="${x+24}" y="288" text-anchor="middle">${meses[i]}</text>`;
+  });
+  $("grafica").innerHTML = svg;
+}
+
+function pintarPedidos(){
+  const q = $("buscar").value.trim().toLowerCase();
+  const filas = pedidos.filter(p => p.join(" ").toLowerCase().includes(q));
+  $("pedidos").innerHTML = filas.map(([id,fecha,cliente,producto,importe,estado]) =>
+    `<tr><td>${id}</td><td>${fecha}</td><td>${cliente}</td><td>${producto}</td><td><span class="estado ${estado}">${estado}</span></td><td class="num">${euros(importe,2)}</td></tr>`
+  ).join("") || '<tr><td colspan="6" class="sub">No hay pedidos que coincidan.</td></tr>';
+}
+
+function actualizar(){
+  const i = Number(selector.value);
+  pintarKpis(i);
+  pintarGrafica(i);
+}
+
+function elegirBarra(e){
+  if(e.target.dataset.i === undefined) return;
+  selector.value = e.target.dataset.i;
+  actualizar();
+}
+
+selector.addEventListener("change", actualizar);
+$("grafica").addEventListener("click", elegirBarra);
+$("grafica").addEventListener("keydown", e => { if(e.key === "Enter") elegirBarra(e); });
+$("buscar").addEventListener("input", pintarPedidos);
+actualizar();
+pintarPedidos();
+</script>
+</body>
+</html>

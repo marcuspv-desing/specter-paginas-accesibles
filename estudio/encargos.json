@@ -1,0 +1,22 @@
+[
+  { "id": "01-menu", "pedido": "Hazme una página con el menú de una taquería: tacos, bebidas y postres con sus precios, y un botón para pedir." },
+  { "id": "02-contacto", "pedido": "Hazme una página de contacto para un despacho de abogados, con un formulario y los datos de la oficina." },
+  { "id": "03-tienda", "pedido": "Hazme la portada de una tienda de tenis en línea, con productos, precios, filtros por talla y carrito." },
+  { "id": "04-citas", "pedido": "Hazme una página para reservar cita en una estética: elegir servicio, día y hora, y dejar el nombre y el teléfono." },
+  { "id": "05-dentista", "pedido": "Hazme la página de un consultorio dental con servicios, equipo, opiniones de pacientes y un botón para agendar." },
+  { "id": "06-portafolio", "pedido": "Hazme un portafolio para una fotógrafa, con galería de trabajos por categoría y una sección sobre ella." },
+  { "id": "07-registro", "pedido": "Hazme una pantalla de registro e inicio de sesión para una app de finanzas personales." },
+  { "id": "08-panel", "pedido": "Hazme un panel de ventas para un negocio, con indicadores, una gráfica por mes y la tabla de los últimos pedidos." },
+  { "id": "09-evento", "pedido": "Hazme la página de un festival de música, con cuenta regresiva, cartel de artistas, horarios y venta de boletos." },
+  { "id": "10-hotel", "pedido": "Hazme la página de un hotel pequeño de playa, con habitaciones, fotos en carrusel, precios y un buscador de fechas." },
+  { "id": "11-inmobiliaria", "pedido": "Hazme una página para una inmobiliaria, con buscador de casas, resultados en tarjetas y el detalle en una ventana emergente." },
+  { "id": "12-blog", "pedido": "Hazme la portada de un blog de cocina, con entradas recientes, categorías, buscador y suscripción por correo." },
+  { "id": "13-pago", "pedido": "Hazme la pantalla de pago de una tienda en línea: resumen de la compra, dirección de envío y datos de la tarjeta." },
+  { "id": "14-precios", "pedido": "Hazme una página de precios para un programa de facturación, con tres planes, cambio entre pago mensual y anual, y preguntas frecuentes." },
+  { "id": "15-gimnasio", "pedido": "Hazme la página de un gimnasio, con horario semanal de clases en una tabla, entrenadores y membresías." },
+  { "id": "16-encuesta", "pedido": "Hazme una encuesta de satisfacción para clientes de un restaurante, con estrellas, opciones y comentarios." },
+  { "id": "17-escuela", "pedido": "Hazme la página de una escuela primaria, con avisos, calendario del mes y formulario de inscripción." },
+  { "id": "18-veterinaria", "pedido": "Hazme la página de una veterinaria, con servicios, urgencias, preguntas frecuentes en acordeón y mapa de ubicación." },
+  { "id": "19-tareas", "pedido": "Hazme una app de lista de tareas en una página, donde pueda agregar, marcar, filtrar y borrar tareas." },
+  { "id": "20-boda", "pedido": "Hazme una invitación de boda en línea, con la historia de la pareja, el programa, la ubicación y confirmación de asistencia." }
+]

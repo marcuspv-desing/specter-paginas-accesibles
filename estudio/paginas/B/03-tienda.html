@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punto de Set | Tienda de tenis en línea</title>
+<style>
+  :root{--verde:#0b4d2c;--lima:#d8f34e;--texto:#161a17;--gris:#4a524c;--fondo:#f6f7f3;--borde:#6b746d}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5}
+  :focus-visible{outline:3px solid #b34700;outline-offset:3px}
+  header :focus-visible,.hero :focus-visible{outline-color:#fff}
+  .saltar{position:absolute;left:1rem;top:-5rem;background:#fff;color:#000;padding:.7rem 1rem;z-index:10}
+  .saltar:focus{top:1rem;outline-color:#b34700}
+  .contenedor{width:min(1100px,100% - 2rem);margin-inline:auto}
+  header{background:var(--verde);color:#fff;padding:.8rem 0}
+  header .contenedor{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+  .logo{font-size:1.4rem;font-weight:800}
+  .acciones{display:flex;gap:.5rem;flex-wrap:wrap}
+  button{font:inherit;cursor:pointer;min-height:44px;padding:.5rem 1rem;border-radius:8px;border:2px solid var(--verde);background:#fff;color:var(--verde);font-weight:600}
+  button.primario{background:var(--verde);color:#fff}
+  button:disabled{cursor:not-allowed;opacity:.65}
+  header button{border-color:#fff}
+  .hero{background:var(--verde);color:#fff;padding:2.5rem 0 3rem;border-top:4px solid var(--lima)}
+  .hero h1{margin:0 0 .5rem;font-size:clamp(1.8rem,5vw,3rem);line-height:1.15}
+  .hero a{display:inline-block;background:var(--lima);color:#102015;font-weight:700;padding:.7rem 1.2rem;border-radius:8px}
+  fieldset{border:1px solid var(--borde);border-radius:10px;padding:1rem;margin:1.5rem 0;background:#fff}
+  legend{font-weight:700;padding:0 .4rem}
+  .tallas{display:flex;flex-wrap:wrap;gap:.5rem}
+  .tallas button[aria-pressed="true"]{background:var(--verde);color:#fff;text-decoration:underline}
+  .rejilla{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:1rem}
+  .producto{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+  .producto svg{width:100%;height:140px;background:#eef2e6;border-radius:8px}
+  .producto h3{margin:0;font-size:1.1rem}
+  .producto p{margin:0;color:var(--gris)}
+  .producto .precio{font-size:1.3rem;font-weight:800;color:var(--texto)}
+  select{font:inherit;width:100%;min-height:44px;border:2px solid var(--borde);border-radius:8px;padding:.3rem;background:#fff;color:var(--texto)}
+  .producto button{margin-top:auto}
+  dialog{width:min(520px,100% - 2rem);border:2px solid var(--verde);border-radius:12px;padding:1.2rem;color:var(--texto)}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  .cabecera-carrito{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  #lineas{list-style:none;padding:0}
+  #lineas li{border-bottom:1px solid var(--borde);padding:.8rem 0}
+  .controles{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.4rem}
+  .total{font-size:1.3rem;font-weight:800}
+  .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #aviso{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#161a17;color:#fff;padding:.7rem 1rem;border-radius:8px;width:max-content;max-width:calc(100% - 2rem)}
+  #aviso:empty{display:none}
+  footer{border-top:1px solid var(--borde);margin-top:2rem;padding:1.5rem 0 5rem}
+  body.contraste{--verde:#000;--fondo:#fff;--texto:#000;--gris:#000;--borde:#000;--lima:#ff0}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (forced-colors:active){.tallas button[aria-pressed="true"]{border-width:5px}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header>
+  <div class="contenedor">
+    <div class="logo">Punto de Set</div>
+    <div class="acciones">
+      <button type="button" id="btnTexto" aria-pressed="false">Texto grande</button>
+      <button type="button" id="btnContraste" aria-pressed="false">Alto contraste</button>
+      <button type="button" id="btnCarrito" aria-haspopup="dialog">Carrito (<span id="contador">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<main id="principal" tabindex="-1">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="contenedor">
+      <h1 id="titulo">Todo para tu próximo partido</h1>
+      <p>Calzado, ropa, raquetas y accesorios de tenis.</p>
+      <a href="#catalogo">Ver productos</a>
+    </div>
+  </section>
+
+  <section class="contenedor" id="catalogo" aria-labelledby="tituloCatalogo">
+    <h2 id="tituloCatalogo">Productos</h2>
+    <fieldset>
+      <legend>Filtrar por talla</legend>
+      <div class="tallas" id="filtros"></div>
+    </fieldset>
+    <p id="resultados" role="status"></p>
+    <ul class="rejilla" id="rejilla"></ul>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <p>© <span id="anio"></span> Punto de Set. Tienda de demostración: no se realizan cobros.</p>
+    <p>Puedes navegar con el teclado: Tabulador para avanzar, Intro o Espacio para activar y Escape para cerrar el carrito.</p>
+  </div>
+</footer>
+
+<dialog id="carrito" aria-labelledby="tituloCarrito">
+  <div class="cabecera-carrito">
+    <h2 id="tituloCarrito" tabindex="-1">Tu carrito</h2>
+    <button type="button" id="cerrar">Cerrar</button>
+  </div>
+  <p id="estadoCarrito" role="status" class="solo-lector"></p>
+  <ul id="lineas"></ul>
+  <p class="total" id="total"></p>
+  <button type="button" class="primario" id="pagar">Finalizar compra</button>
+</dialog>
+
+<div id="aviso" role="status"></div>
+
+<script>
+const productos = [
+  {id:1,nombre:"Zapatillas Arcilla Pro",tipo:"zapato",desc:"Suela de espiga para tierra batida.",precio:109.95,tallas:["38","39","40","41","42","43","44"]},
+  {id:2,nombre:"Zapatillas Pista Rápida",tipo:"zapato",desc:"Amortiguación y refuerzo lateral.",precio:94.50,tallas:["36","37","38","39","40","41"]},
+  {id:3,nombre:"Camiseta técnica",tipo:"camiseta",desc:"Tejido transpirable de secado rápido.",precio:29.90,tallas:["S","M","L","XL"]},
+  {id:4,nombre:"Falda pantalón Set",tipo:"falda",desc:"Con malla interior y bolsillo para pelota.",precio:34.90,tallas:["XS","S","M","L"]},
+  {id:5,nombre:"Pantalón corto Saque",tipo:"pantalon",desc:"Ligero, con cintura elástica.",precio:27.50,tallas:["M","L","XL"]},
+  {id:6,nombre:"Raqueta Control 300",tipo:"raqueta",desc:"300 g. La talla indica el grosor del mango.",precio:159.00,tallas:["L1","L2","L3","L4"]},
+  {id:7,nombre:"Bote de 4 pelotas",tipo:"pelota",desc:"Pelotas presurizadas para todas las pistas.",precio:7.95,tallas:["Única"]},
+  {id:8,nombre:"Gorra Sombra",tipo:"gorra",desc:"Visera curva y cierre ajustable.",precio:16.00,tallas:["Única"]}
+];
+
+const dibujos = {
+  zapato:'<path d="M45 90V55l30 5 25 20 50 8q10 4 8 17H45z"/>',
+  camiseta:'<path d="M75 30l-35 22 14 24 16-9v55h60V67l16 9 14-24-35-22q-25 20-50 0z"/>',
+  falda:'<path d="M70 40h60l30 75H40z"/>',
+  pantalon:'<path d="M60 35h80l10 85h-38L100 70 88 120H50z"/>',
+  raqueta:'<ellipse cx="100" cy="55" rx="35" ry="43" fill="none" stroke="#0b4d2c" stroke-width="8"/><path d="M95 97h10v40H95z"/>',
+  pelota:'<circle cx="100" cy="70" r="45"/><path d="M67 40q40 30 0 62M133 40q-40 30 0 62" fill="none" stroke="#fff" stroke-width="5"/>',
+  gorra:'<path d="M50 95q5-60 55-55t45 55h35v12H50z"/>'
+};
+
+const $ = id => document.getElementById(id);
+const euros = centimos => new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(centimos/100);
+const carrito = new Map();
+let tallaActiva = "Todas";
+let temporizador;
+
+function el(etiqueta, texto, clase){
+  const e = document.createElement(etiqueta);
+  if(texto !== undefined) e.textContent = texto;
+  if(clase) e.className = clase;
+  return e;
+}
+
+function boton(texto, nombreAccesible, accion){
+  const b = el("button", texto);
+  b.type = "button";
+  if(nombreAccesible) b.setAttribute("aria-label", nombreAccesible);
+  b.addEventListener("click", accion);
+  return b;
+}
+
+function avisar(mensaje){
+  clearTimeout(temporizador);
+  $("aviso").textContent = mensaje;
+  temporizador = setTimeout(() => $("aviso").textContent = "", 6000);
+}
+
+["Todas", ...new Set(productos.flatMap(p => p.tallas))].forEach(talla => {
+  const b = boton(talla, null, () => {
+    tallaActiva = talla;
+    [...$("filtros").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    pintarProductos();
+  });
+  b.setAttribute("aria-pressed", talla === tallaActiva);
+  $("filtros").append(b);
+});
+
+function pintarProductos(){
+  const lista = productos.filter(p => tallaActiva === "Todas" || p.tallas.includes(tallaActiva));
+  $("rejilla").replaceChildren(...lista.map(p => {
+    const li = el("li", undefined, "producto");
+    li.innerHTML = `<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false" fill="#0b4d2c">${dibujos[p.tipo]}</svg>`;
+
+    const etiqueta = el("label", "Talla");
+    etiqueta.htmlFor = "talla" + p.id;
+    const select = el("select");
+    select.id = etiqueta.htmlFor;
+    select.setAttribute("aria-label", "Talla de " + p.nombre);
+    if(p.tallas.length > 1) select.add(new Option("Elige una talla", ""));
+    p.tallas.forEach(t => select.add(new Option(t, t)));
+    if(p.tallas.includes(tallaActiva)) select.value = tallaActiva;
+
+    const error = el("p");
+    error.id = "error" + p.id;
+    select.addEventListener("change", () => {
+      error.textContent = "";
+      select.removeAttribute("aria-invalid");
+      select.removeAttribute("aria-describedby");
+    });
+
+    const agregar = boton("Añadir al carrito", "Añadir al carrito: " + p.nombre, () => {
+      if(!select.value){
+        error.textContent = "Elige una talla antes de añadir el producto.";
+        select.setAttribute("aria-invalid", "true");
+        select.setAttribute("aria-describedby", error.id);
+        select.focus();
+        return;
+      }
+      const clave = p.id + "-" + select.value;
+      const linea = carrito.get(clave) || {producto:p, talla:select.value, cantidad:0};
+      linea.cantidad++;
+      carrito.set(clave, linea);
+      pintarCarrito();
+      avisar(`${p.nombre}, talla ${select.value}, añadido al carrito.`);
+    });
+    agregar.className = "primario";
+
+    li.append(el("h3", p.nombre), el("p", p.desc), el("p", euros(Math.round(p.precio*100)), "precio"), etiqueta, select, error, agregar);
+    return li;
+  }));
+  $("resultados").textContent = `${lista.length} ${lista.length === 1 ? "producto" : "productos"}` +
+    (tallaActiva === "Todas" ? "" : ` en talla ${tallaActiva}`);
+}
+
+function pintarCarrito(){
+  let unidades = 0, total = 0;
+  const filas = [...carrito].map(([clave, l]) => {
+    unidades += l.cantidad;
+    const importe = Math.round(l.producto.precio*100) * l.cantidad;
+    total += importe;
+    const nombre = `${l.producto.nombre}, talla ${l.talla}`;
+    const li = el("li");
+    const controles = el("div", undefined, "controles");
+
+    const cambiar = (delta, accion) => {
+      l.cantidad += delta;
+      if(l.cantidad < 1) carrito.delete(clave);
+      pintarCarrito();
+      const destino = $("lineas").querySelector(`[data-foco="${clave}-${accion}"]`);
+      (destino || $("tituloCarrito")).focus();
+      $("estadoCarrito").textContent = carrito.has(clave)
+        ? `${nombre}: ${l.cantidad} unidades. ${$("total").textContent}`
+        : `${nombre} eliminado. ${$("total").textContent}`;
+    };
+
+    const menos = boton("−", "Quitar una unidad de " + nombre, () => cambiar(-1, "menos"));
+    const mas = boton("+", "Añadir una unidad de " + nombre, () => cambiar(1, "mas"));
+    const quitar = boton("Eliminar", "Eliminar " + nombre, () => cambiar(-l.cantidad, "quitar"));
+    menos.dataset.foco = clave + "-menos";
+    mas.dataset.foco = clave + "-mas";
+
+    controles.append(menos, el("span", "Cantidad: " + l.cantidad), mas, quitar);
+    li.append(el("strong", nombre), el("div", euros(importe)), controles);
+    return li;
+  });
+  $("lineas").replaceChildren(...filas);
+  $("contador").textContent = unidades;
+  $("total").textContent = carrito.size ? "Total: " + euros(total) : "El carrito está vacío.";
+  $("pagar").disabled = !carrito.size;
+}
+
+$("btnCarrito").addEventListener("click", () => {
+  $("estadoCarrito").textContent = "";
+  $("aviso").textContent = "";
+  $("carrito").showModal();
+});
+$("cerrar").addEventListener("click", () => $("carrito").close());
+$("pagar").addEventListener("click", () => {
+  $("carrito").close();
+  avisar("Esta es una demostración: el pago todavía no está disponible.");
+});
+
+$("btnContraste").addEventListener("click", e => {
+  e.currentTarget.setAttribute("aria-pressed", document.body.classList.toggle("contraste"));
+});
+$("btnTexto").addEventListener("click", e => {
+  const activo = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  document.documentElement.style.fontSize = activo ? "125%" : "";
+  e.currentTarget.setAttribute("aria-pressed", activo);
+});
+
+$("anio").textContent = new Date().getFullYear();
+pintarProductos();
+pintarCarrito();
+</script>
+</body>
+</html>

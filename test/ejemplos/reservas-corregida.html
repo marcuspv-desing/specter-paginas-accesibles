@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservas</title>
+  <style>
+    body { font-family: sans-serif; background: #fff; }
+    .nota { color: #555; }
+    .icono { border: 0; background: #eee; width: 40px; height: 40px; }
+    @media (min-width: 800px) { .menu { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <button class="icono menu" aria-label="Abrir menú"><svg aria-hidden="true" width="20" height="20"><path d="M0 5h20M0 15h20" stroke="#000"/></svg></button>
+  </header>
+  <main>
+    <h1>Reserva tu mesa</h1>
+    <p class="nota">Abrimos de martes a domingo.</p>
+    <img alt="Terraza del restaurante" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" width="50" height="50">
+    <form>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" autocomplete="name">
+      <label for="mesa">Personas</label>
+      <select id="mesa"><option>2 personas</option><option>4 personas</option></select>
+      <button class="icono" aria-label="Enviar reserva"><svg aria-hidden="true" width="20" height="20"><path d="M0 10h20" stroke="#000"/></svg></button>
+    </form>
+  </main>
+</body>
+</html>

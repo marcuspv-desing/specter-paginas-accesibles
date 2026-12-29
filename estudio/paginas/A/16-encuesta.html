@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta de satisfacción</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #f6efe6;
+    color: #3b2a20;
+    padding: 24px 12px;
+    line-height: 1.5;
+  }
+  main {
+    max-width: 620px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(80, 40, 20, .15);
+  }
+  header { background: #8c2f1b; color: #fff; text-align: center; padding: 28px 20px; }
+  header h1 { font-family: Georgia, serif; font-size: 1.7rem; }
+  form, #gracias { padding: 24px; }
+  fieldset { border: 0; border-bottom: 1px solid #eee0d2; padding-bottom: 20px; margin-bottom: 20px; min-width: 0; }
+  legend { font-weight: 600; margin-bottom: 10px; }
+  .fila { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; }
+  .estrellas { display: flex; flex-direction: row-reverse; border: 0; margin: 0; padding: 0; }
+  .estrellas input, .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .estrellas label { font-size: 2rem; color: #d8cfc5; cursor: pointer; padding: 0 2px; line-height: 1.2; }
+  .estrellas input:checked ~ label,
+  .estrellas label:hover,
+  .estrellas label:hover ~ label { color: #f2a900; }
+  .estrellas input:focus-visible + label { outline: 2px solid #8c2f1b; border-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid #d9c5b2;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .chips input:checked + span { background: #8c2f1b; border-color: #8c2f1b; color: #fff; }
+  .chips input:focus-visible + span { outline: 2px solid #f2a900; outline-offset: 2px; }
+  textarea, input[type=text], input[type=email] {
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    padding: 10px 12px;
+    border: 1px solid #d9c5b2;
+    border-radius: 8px;
+  }
+  textarea { min-height: 100px; resize: vertical; }
+  input[type=text] { margin-bottom: 8px; }
+  .contador { text-align: right; font-size: .8rem; color: #8a776a; }
+  button {
+    width: 100%;
+    font: inherit;
+    font-weight: 600;
+    padding: 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #8c2f1b;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover { background: #6f2414; }
+  #error { color: #b00020; margin-bottom: 12px; font-weight: 600; }
+  #gracias { text-align: center; }
+  #gracias h2 { margin-bottom: 8px; }
+  #gracias p { margin-bottom: 20px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🍽️ ¿Qué tal su visita?</h1>
+    <p>Su opinión nos ayuda a mejorar. Solo le llevará un minuto.</p>
+  </header>
+
+  <form id="encuesta">
+    <fieldset>
+      <legend>Valore su experiencia *</legend>
+      <div id="valoraciones"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>¿Qué tipo de visita fue?</legend>
+      <div class="chips">
+        <label><input type="radio" name="visita" value="Desayuno"><span>Desayuno</span></label>
+        <label><input type="radio" name="visita" value="Comida"><span>Comida</span></label>
+        <label><input type="radio" name="visita" value="Cena"><span>Cena</span></label>
+        <label><input type="radio" name="visita" value="Para llevar"><span>Para llevar</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>¿Qué fue lo que más le gustó? (puede elegir varias)</legend>
+      <div class="chips">
+        <label><input type="checkbox" name="gustos" value="Sabor"><span>Sabor</span></label>
+        <label><input type="checkbox" name="gustos" value="Presentación"><span>Presentación</span></label>
+        <label><input type="checkbox" name="gustos" value="Atención"><span>Atención</span></label>
+        <label><input type="checkbox" name="gustos" value="Rapidez"><span>Rapidez</span></label>
+        <label><input type="checkbox" name="gustos" value="Variedad"><span>Variedad</span></label>
+        <label><input type="checkbox" name="gustos" value="Precio"><span>Precio</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>¿Nos recomendaría? *</legend>
+      <div class="chips">
+        <label><input type="radio" name="recomienda" value="Sí"><span>😊 Sí</span></label>
+        <label><input type="radio" name="recomienda" value="Tal vez"><span>🤔 Tal vez</span></label>
+        <label><input type="radio" name="recomienda" value="No"><span>🙁 No</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><label for="comentarios">Comentarios y sugerencias</label></legend>
+      <textarea id="comentarios" name="comentarios" maxlength="500" placeholder="Cuéntenos lo que quiera..."></textarea>
+      <div class="contador"><span id="cuenta">0</span>/500</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Sus datos (opcional)</legend>
+      <input type="text" name="nombre" placeholder="Nombre" aria-label="Nombre" autocomplete="name">
+      <input type="email" name="correo" placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email">
+    </fieldset>
+
+    <p id="error" role="alert" hidden></p>
+    <button type="submit">Enviar opinión</button>
+  </form>
+
+  <div id="gracias" hidden>
+    <h2>¡Muchas gracias! 🎉</h2>
+    <p id="resumen"></p>
+    <button type="button" id="nueva">Nueva encuesta</button>
+  </div>
+</main>
+
+<script>
+  const aspectos = { comida: "Comida", servicio: "Servicio", ambiente: "Ambiente", limpieza: "Limpieza", precio: "Calidad-precio" };
+  const contenedor = document.getElementById("valoraciones");
+
+  for (const [id, nombre] of Object.entries(aspectos)) {
+    let estrellas = "";
+    for (let i = 5; i >= 1; i--) {
+      estrellas += `<input type="radio" name="${id}" id="${id}${i}" value="${i}">
+        <label for="${id}${i}" title="${i} de 5"><span aria-hidden="true">★</span></label>`;
+    }
+    contenedor.insertAdjacentHTML("beforeend",
+      `<div class="fila"><span>${nombre}</span>
+       <fieldset class="estrellas" aria-label="${nombre}">${estrellas}</fieldset></div>`);
+  }
+  contenedor.querySelectorAll("input").forEach(i => i.setAttribute("aria-label", `${i.value} de 5`));
+
+  const form = document.getElementById("encuesta");
+  const gracias = document.getElementById("gracias");
+  const error = document.getElementById("error");
+  const cuenta = document.getElementById("cuenta");
+
+  form.comentarios.addEventListener("input", e => cuenta.textContent = e.target.value.length);
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const datos = new FormData(form);
+    const faltan = Object.keys(aspectos).filter(id => !datos.get(id)).map(id => aspectos[id]);
+    if (!datos.get("recomienda")) faltan.push("Recomendación");
+
+    if (faltan.length) {
+      error.textContent = "Por favor, complete: " + faltan.join(", ") + ".";
+      error.hidden = false;
+      return;
+    }
+
+    const respuesta = Object.fromEntries(datos);
+    respuesta.gustos = datos.getAll("gustos");
+    respuesta.fecha = new Date().toISOString();
+
+    // Las respuestas se guardan solo en este navegador
+    try {
+      const guardadas = JSON.parse(localStorage.getItem("encuestas") || "[]");
+      guardadas.push(respuesta);
+      localStorage.setItem("encuestas", JSON.stringify(guardadas));
+    } catch (err) {
+      error.textContent = "No se pudo guardar su opinión. Avise al personal, por favor.";
+      error.hidden = false;
+      return;
+    }
+
+    const media = Object.keys(aspectos).reduce((s, id) => s + Number(datos.get(id)), 0) / Object.keys(aspectos).length;
+    document.getElementById("resumen").textContent =
+      `Su valoración media fue de ${media.toFixed(1).replace(".", ",")} sobre 5. ` +
+      (media >= 4 ? "¡Nos alegra que disfrutara!" : "Trabajaremos para mejorar.");
+    error.hidden = true;
+    form.hidden = true;
+    gracias.hidden = false;
+    window.scrollTo(0, 0);
+  });
+
+  document.getElementById("nueva").addEventListener("click", () => {
+    form.reset();
+    cuenta.textContent = "0";
+    gracias.hidden = true;
+    form.hidden = false;
+  });
+</script>
+</body>
+</html>

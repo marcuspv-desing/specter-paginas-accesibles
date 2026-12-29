@@ -1,0 +1,8 @@
+{
+  "name": "specter-paginas",
+  "version": "0.1.0",
+  "description": "Revisa páginas web en busca de barreras para personas con discapacidad, las corrige y vuelve a revisar. En español.",
+  "author": { "name": "Specter Control" },
+  "homepage": "https://github.com/marcuspv-desing/specter-paginas-accesibles",
+  "license": "MIT"
+}

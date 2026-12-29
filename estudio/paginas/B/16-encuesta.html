@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encuesta de satisfacción | Restaurante</title>
+<style>
+  :root { --fondo:#fbf7f2; --texto:#1f1a17; --panel:#fff; --acento:#8a2c0d; --borde:#6f625a; --error:#a40000; --foco:#0b57d0; --estrella:#9a5b00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--fondo); color:var(--texto); line-height:1.6; font-size:1.0625rem; }
+  body.contraste { --fondo:#000; --texto:#fff; --panel:#000; --acento:#ffdd00; --borde:#fff; --error:#ff9b9b; --foco:#00e5ff; --estrella:#ffdd00; }
+  .saltar { position:absolute; left:-999rem; }
+  .saltar:focus { left:1rem; top:1rem; background:var(--panel); color:var(--texto); padding:.5rem 1rem; z-index:2; }
+  main, header { max-width:42rem; margin:0 auto; padding:1rem; }
+  h1 { color:var(--acento); line-height:1.2; margin-bottom:.25rem; }
+  .herramientas { display:flex; flex-wrap:wrap; gap:.5rem; }
+  button { font:inherit; min-height:2.75rem; padding:.5rem 1rem; border:2px solid var(--acento); border-radius:.5rem; background:var(--panel); color:var(--acento); cursor:pointer; }
+  button.principal { background:var(--acento); color:var(--fondo); font-weight:700; }
+  fieldset, .campo { background:var(--panel); border:2px solid var(--borde); border-radius:.75rem; margin:0 0 1.25rem; padding:1rem; min-width:0; }
+  legend, .campo label { font-weight:700; padding:0 .25rem; }
+  .estrellas { display:flex; flex-direction:row-reverse; justify-content:flex-end; }
+  .estrellas input { position:absolute; opacity:0; width:1px; height:1px; }
+  .estrellas label { font-size:2.5rem; line-height:1; padding:.25rem; min-width:2.75rem; text-align:center; cursor:pointer; color:var(--estrella); border-radius:.375rem; }
+  .estrellas label::before { content:"☆"; }
+  .estrellas input:checked ~ label::before { content:"★"; }
+  .estrellas input:focus-visible + label { outline:3px solid var(--foco); }
+  .valor { margin:.25rem 0 0; }
+  .opcion { display:flex; align-items:center; gap:.75rem; min-height:2.75rem; cursor:pointer; }
+  .opcion input { width:1.35rem; height:1.35rem; accent-color:var(--acento); flex:none; }
+  textarea, input[type=email] { display:block; width:100%; font:inherit; margin-top:.5rem; padding:.6rem; border:2px solid var(--borde); border-radius:.5rem; background:var(--panel); color:var(--texto); }
+  :focus-visible { outline:3px solid var(--foco); outline-offset:2px; }
+  .ayuda { margin:.25rem 0; font-weight:400; }
+  .error { color:var(--error); font-weight:700; margin:.5rem 0 0; }
+  .error:empty { display:none; }
+  .invalido { border-color:var(--error); }
+  #resumen { border:3px solid var(--error); border-radius:.75rem; padding:1rem; margin-bottom:1.25rem; background:var(--panel); }
+  #resumen a { color:var(--texto); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar a la encuesta</a>
+
+<header>
+  <h1>¿Qué tal su visita?</h1>
+  <p>Su opinión nos ayuda a mejorar. Los campos marcados como «obligatorio» deben completarse.</p>
+  <div class="herramientas" role="group" aria-label="Ajustes de visualización">
+    <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+    <button type="button" id="mayor">Aumentar texto</button>
+    <button type="button" id="menor">Reducir texto</button>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <form id="encuesta" novalidate>
+    <div id="resumen" tabindex="-1" hidden>
+      <h2>Revise estos campos</h2>
+      <ul></ul>
+    </div>
+
+    <div id="valoraciones"></div>
+
+    <fieldset id="g-visita">
+      <legend>¿Cómo disfrutó de nuestra comida? (obligatorio)</legend>
+      <label class="opcion"><input type="radio" name="visita" value="En el local" required>En el local</label>
+      <label class="opcion"><input type="radio" name="visita" value="Para llevar">Para llevar</label>
+      <label class="opcion"><input type="radio" name="visita" value="A domicilio">A domicilio</label>
+      <p class="error" id="e-visita"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>¿Qué fue lo que más le gustó? (opcional, puede marcar varias)</legend>
+      <label class="opcion"><input type="checkbox" name="gustos" value="Sabor">El sabor de los platos</label>
+      <label class="opcion"><input type="checkbox" name="gustos" value="Variedad">La variedad de la carta</label>
+      <label class="opcion"><input type="checkbox" name="gustos" value="Atención">La atención del personal</label>
+      <label class="opcion"><input type="checkbox" name="gustos" value="Precio">La relación calidad-precio</label>
+      <label class="opcion"><input type="checkbox" name="gustos" value="Accesibilidad">La accesibilidad del local o del servicio</label>
+    </fieldset>
+
+    <fieldset id="g-recomienda">
+      <legend>¿Nos recomendaría? (obligatorio)</legend>
+      <label class="opcion"><input type="radio" name="recomienda" value="Sí" required>Sí</label>
+      <label class="opcion"><input type="radio" name="recomienda" value="Tal vez">Tal vez</label>
+      <label class="opcion"><input type="radio" name="recomienda" value="No">No</label>
+      <p class="error" id="e-recomienda"></p>
+    </fieldset>
+
+    <div class="campo">
+      <label for="comentarios">Comentarios (opcional)</label>
+      <p class="ayuda" id="ayuda-com">Cuéntenos qué podemos mejorar, incluidas las barreras de accesibilidad. Máximo 500 caracteres.</p>
+      <textarea id="comentarios" name="comentarios" rows="5" maxlength="500" aria-describedby="ayuda-com contador"></textarea>
+      <p class="ayuda" id="contador">Quedan 500 caracteres.</p>
+      <p class="sr" id="aviso" aria-live="polite"></p>
+    </div>
+
+    <div class="campo" id="g-correo">
+      <label for="correo">Correo electrónico (opcional)</label>
+      <p class="ayuda" id="ayuda-correo">Solo si desea que le respondamos. Ejemplo: nombre@dominio.com</p>
+      <input type="email" id="correo" name="correo" autocomplete="email" aria-describedby="ayuda-correo e-correo">
+      <p class="error" id="e-correo"></p>
+    </div>
+
+    <button type="submit" class="principal">Enviar encuesta</button>
+  </form>
+
+  <section id="gracias" tabindex="-1" aria-labelledby="t-gracias" hidden>
+    <h2 id="t-gracias">¡Gracias por su opinión!</h2>
+    <p>Sus respuestas se han registrado en esta demostración. No se han enviado a ningún servidor.</p>
+    <button type="button" id="otra">Responder otra encuesta</button>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const form = $("encuesta"), resumen = $("resumen"), comentarios = $("comentarios");
+
+const categorias = [["comida","Calidad de la comida"],["servicio","Servicio"],["ambiente","Ambiente"],["limpieza","Limpieza"]];
+$("valoraciones").innerHTML = categorias.map(([id, nombre]) => `
+  <fieldset id="g-${id}">
+    <legend>${nombre} (obligatorio)</legend>
+    <div class="estrellas">
+      ${[5,4,3,2,1].map(n => `<input type="radio" name="${id}" id="${id}${n}" value="${n}" required><label for="${id}${n}" title="${n} de 5"><span class="sr">${n} ${n === 1 ? "estrella" : "estrellas"} de 5</span></label>`).join("")}
+    </div>
+    <p class="valor" aria-hidden="true">Sin valorar</p>
+    <p class="error" id="e-${id}"></p>
+  </fieldset>`).join("");
+
+// En filas invertidas, las flechas se corrigen para que derecha sume estrellas
+document.querySelectorAll(".estrellas").forEach(grupo => {
+  grupo.addEventListener("keydown", e => {
+    const paso = { ArrowRight:1, ArrowUp:1, ArrowLeft:-1, ArrowDown:-1 }[e.key];
+    if (!paso) return;
+    e.preventDefault();
+    const n = Math.min(5, Math.max(1, Number(e.target.value) + paso));
+    const destino = grupo.querySelector(`input[value="${n}"]`);
+    destino.checked = true;
+    destino.focus();
+    destino.dispatchEvent(new Event("change", { bubbles:true }));
+  });
+});
+
+function marcar(nombre, mensaje) {
+  $("e-" + nombre).textContent = mensaje;
+  $("g-" + nombre).classList.toggle("invalido", !!mensaje);
+  form.querySelectorAll(`[name="${nombre}"]`).forEach(c => {
+    c.setAttribute("aria-invalid", !!mensaje);
+    if (c.type === "radio") {
+      if (mensaje) c.setAttribute("aria-describedby", "e-" + nombre);
+      else c.removeAttribute("aria-describedby");
+    }
+  });
+}
+
+form.addEventListener("change", e => {
+  const c = e.target;
+  if (c.type === "radio") marcar(c.name, "");
+  const g = c.closest(".estrellas");
+  if (g) g.nextElementSibling.textContent = `${c.value} de 5`;
+  if (c.id === "correo" && c.validity.valid) marcar("correo", "");
+});
+
+comentarios.addEventListener("input", () => {
+  const quedan = 500 - comentarios.value.length;
+  $("contador").textContent = `Quedan ${quedan} caracteres.`;
+  $("aviso").textContent = quedan <= 50 && quedan % 10 === 0 ? `Quedan ${quedan} caracteres.` : "";
+});
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const errores = [];
+  const obligatorios = [...categorias, ["visita","Tipo de visita"], ["recomienda","Recomendación"]];
+  obligatorios.forEach(([id, nombre]) => {
+    const falta = !form.querySelector(`[name="${id}"]:checked`);
+    marcar(id, falta ? "Seleccione una opción." : "");
+    if (falta) {
+      const primero = [...form.querySelectorAll(`[name="${id}"]`)].sort((a, b) => categorias.some(c => c[0] === id) ? a.value - b.value : 0)[0];
+      if (!primero.id) primero.id = "op-" + id;
+      errores.push([primero.id, `${nombre}: seleccione una opción.`]);
+    }
+  });
+  const correoMal = !$("correo").validity.valid;
+  marcar("correo", correoMal ? "Escriba un correo válido o deje el campo vacío." : "");
+  if (correoMal) errores.push(["correo", "Correo: el formato no es válido."]);
+
+  resumen.hidden = !errores.length;
+  if (errores.length) {
+    resumen.querySelector("ul").innerHTML = errores.map(([id, m]) => `<li><a href="#${id}">${m}</a></li>`).join("");
+    resumen.focus();
+    return;
+  }
+  form.hidden = true;
+  $("gracias").hidden = false;
+  $("gracias").focus();
+});
+
+resumen.addEventListener("click", e => {
+  const enlace = e.target.closest("a");
+  if (!enlace) return;
+  e.preventDefault();
+  const campo = $(enlace.hash.slice(1));
+  (campo.closest("fieldset, .campo")).scrollIntoView();
+  campo.focus({ preventScroll:true });
+});
+
+$("otra").addEventListener("click", () => {
+  form.reset();
+  document.querySelectorAll(".valor").forEach(p => p.textContent = "Sin valorar");
+  $("contador").textContent = "Quedan 500 caracteres.";
+  $("aviso").textContent = "";
+  [...categorias.map(c => c[0]), "visita", "recomienda", "correo"].forEach(n => marcar(n, ""));
+  $("gracias").hidden = true;
+  form.hidden = false;
+  $("contenido").focus();
+});
+
+$("contraste").addEventListener("click", e => {
+  e.target.setAttribute("aria-pressed", document.body.classList.toggle("contraste"));
+});
+let tam = 100;
+const escalar = d => {
+  tam = Math.min(175, Math.max(87.5, tam + d));
+  document.documentElement.style.fontSize = tam + "%";
+};
+$("mayor").addEventListener("click", () => escalar(12.5));
+$("menor").addEventListener("click", () => escalar(-12.5));
+</script>
+</body>
+</html>

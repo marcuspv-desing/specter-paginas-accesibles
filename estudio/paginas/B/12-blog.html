@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuego Lento · Blog de cocina casera</title>
+<style>
+  :root{--fondo:#fffaf3;--texto:#241a14;--suave:#56463b;--acento:#9a3412;--tarjeta:#fff;--borde:#8a7462;--foco:#0b57d0}
+  :root.contraste{--fondo:#000;--texto:#fff;--suave:#fff;--acento:#ffe14d;--tarjeta:#000;--borde:#fff;--foco:#4dd2ff}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fondo);color:var(--texto);font:1.0625rem/1.6 system-ui,sans-serif}
+  .contenedor{max-width:70rem;margin:auto;padding:0 1rem}
+  a{color:var(--acento);text-underline-offset:.2em}
+  :focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+  .saltar{position:absolute;left:1rem;top:-10rem;background:var(--tarjeta);padding:.75rem 1rem;z-index:10}
+  .saltar:focus{top:1rem}
+  .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  header{border-bottom:2px solid var(--borde);padding:1rem 0}
+  header .contenedor,.herramientas,nav ul,.filtros{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+  header .contenedor{justify-content:space-between}
+  .marca{font:700 2rem Georgia,serif;margin:0}
+  nav ul{list-style:none;padding:0;margin:0}
+  nav a{display:inline-block;padding:.5rem}
+  button,input{font:inherit;min-height:2.75rem;border-radius:.4rem;border:2px solid var(--borde);padding:.4rem .9rem}
+  input{background:var(--tarjeta);color:var(--texto);min-width:0}
+  button{background:var(--tarjeta);color:var(--texto);cursor:pointer}
+  button[aria-pressed="true"],.principal{background:var(--acento);color:var(--fondo);border-color:var(--acento)}
+  button[aria-pressed="true"]::before{content:"✓ "}
+  h1,h2,h3{font-family:Georgia,serif;line-height:1.25}
+  h1{font-size:2.4rem;margin-bottom:.5rem}
+  .fila{display:flex;flex-wrap:wrap;gap:.5rem}
+  .fila input{flex:1 1 16rem}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1.25rem;list-style:none;padding:0}
+  .tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:.8rem;overflow:hidden;height:100%}
+  .imagen{font-size:4rem;text-align:center;padding:1.5rem;border-bottom:1px solid var(--borde)}
+  .cuerpo{padding:0 1rem 1rem}
+  .meta{color:var(--suave);font-size:.95rem}
+  summary{cursor:pointer;color:var(--acento);padding:.5rem 0;text-decoration:underline}
+  .suscripcion{border:2px solid var(--borde);border-radius:.8rem;padding:0 1.25rem 1.25rem;margin:3rem 0}
+  .suscripcion label{display:block;font-weight:700}
+  [aria-invalid="true"]{border-color:var(--acento);border-width:4px}
+  .mensaje{font-weight:700;min-height:1.6em}
+  footer{border-top:2px solid var(--borde);padding:1.5rem 0}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido principal</a>
+
+<header>
+  <div class="contenedor">
+    <p class="marca">Fuego Lento</p>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#recientes">Recetas</a></li>
+        <li><a href="#categorias">Categorías</a></li>
+        <li><a href="#suscripcion">Suscripción</a></li>
+      </ul>
+    </nav>
+    <div class="herramientas" role="group" aria-label="Opciones de lectura">
+      <button type="button" id="menos" aria-label="Reducir tamaño del texto">A−</button>
+      <button type="button" id="mas" aria-label="Aumentar tamaño del texto">A+</button>
+      <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</header>
+
+<main id="principal" class="contenedor" tabindex="-1">
+  <h1>Cocina casera, sin prisas</h1>
+  <p>Recetas sencillas, explicadas paso a paso.</p>
+
+  <search>
+    <form id="buscador" role="search">
+      <label for="q">Buscar recetas por nombre o ingrediente</label>
+      <div class="fila">
+        <input type="search" id="q" autocomplete="off">
+        <button class="principal" type="submit">Buscar</button>
+      </div>
+    </form>
+  </search>
+
+  <section id="categorias" aria-labelledby="t-cat">
+    <h2 id="t-cat">Categorías</h2>
+    <div class="filtros" role="group" aria-labelledby="t-cat">
+      <button type="button" data-cat="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-cat="entrantes" aria-pressed="false">Entrantes</button>
+      <button type="button" data-cat="principales" aria-pressed="false">Platos principales</button>
+      <button type="button" data-cat="postres" aria-pressed="false">Postres</button>
+    </div>
+  </section>
+
+  <section id="recientes" aria-labelledby="t-rec">
+    <h2 id="t-rec">Entradas recientes</h2>
+    <p id="estado" role="status">6 recetas</p>
+    <ul class="rejilla">
+      <li data-cat="entrantes"><article class="tarjeta">
+        <div class="imagen" aria-hidden="true">🍅</div>
+        <div class="cuerpo">
+          <h3>Gazpacho andaluz</h3>
+          <p class="meta">Entrantes · <time datetime="2026-12-27">27 de diciembre de 2026</time> · 15 min</p>
+          <p>Sopa fría de tomate, pepino, pimiento y ajo.</p>
+          <details><summary>Ver receta<span class="oculto"> de gazpacho andaluz</span></summary>
+            <p>Tritura 1 kg de tomates, ½ pepino, ½ pimiento y 1 diente de ajo. Añade aceite, vinagre y sal, cuela y enfría.</p></details>
+        </div>
+      </article></li>
+      <li data-cat="principales"><article class="tarjeta">
+        <div class="imagen" aria-hidden="true">🥘</div>
+        <div class="cuerpo">
+          <h3>Lentejas estofadas</h3>
+          <p class="meta">Platos principales · <time datetime="2026-12-21">21 de diciembre de 2026</time> · 50 min</p>
+          <p>Un guiso de cuchara con zanahoria y pimentón.</p>
+          <details><summary>Ver receta<span class="oculto"> de lentejas estofadas</span></summary>
+            <p>Sofríe cebolla, ajo y zanahoria, añade pimentón y 300 g de lentejas. Cubre con agua y cuece a fuego lento unos 40 minutos.</p></details>
+        </div>
+      </article></li>
+      <li data-cat="postres"><article class="tarjeta">
+        <div class="imagen" aria-hidden="true">🍮</div>
+        <div class="cuerpo">
+          <h3>Flan de huevo</h3>
+          <p class="meta">Postres · <time datetime="2026-12-15">15 de diciembre de 2026</time> · 1 h</p>
+          <p>Cremoso, con caramelo y solo cuatro ingredientes.</p>
+          <details><summary>Ver receta<span class="oculto"> de flan de huevo</span></summary>
+            <p>Bate 4 huevos con 500 ml de leche y 100 g de azúcar. Vierte en un molde caramelizado y hornea al baño maría a 170 °C durante 45 minutos. Enfría antes de desmoldar.</p></details>
+        </div>
+      </article></li>
+      <li data-cat="principales"><article class="tarjeta">
+        <div class="imagen" aria-hidden="true">🍳</div>
+        <div class="cuerpo">
+          <h3>Tortilla de patatas</h3>
+          <p class="meta">Platos principales · <time datetime="2026-12-08">8 de diciembre de 2026</time> · 40 min</p>
+          <p>Jugosa por dentro, con o sin cebolla.</p>
+          <details><summary>Ver receta<span class="oculto"> de tortilla de patatas</span></summary>
+            <p>Confita 600 g de patata en aceite, escurre y mezcla con 6 huevos y sal. Cuaja en la sartén por ambos lados.</p></details>
+        </div>
+      </article></li>
+      <li data-cat="entrantes"><article class="tarjeta">
+        <div class="imagen" aria-hidden="true">🥣</div>
+        <div class="cuerpo">
+          <h3>Crema de calabaza</h3>
+          <p class="meta">Entrantes · <time datetime="2026-12-01">1 de diciembre de 2026</time> · 35 min</p>
+          <p>Suave y reconfortante, con un toque de jengibre.</p>
+          <details><summary>Ver receta<span class="oculto"> de crema de calabaza</span></summary>
+            <p>Rehoga cebolla, añade 800 g de calabaza y jengibre, cubre con caldo, cuece 25 minutos y tritura.</p></details>
+        </div>
+      </article></li>
+      <li data-cat="postres"><article class="tarjeta">
+        <div class="imagen" aria-hidden="true">🍎</div>
+        <div class="cuerpo">
+          <h3>Manzanas asadas</h3>
+          <p class="meta">Postres · <time datetime="2026-11-24">24 de noviembre de 2026</time> · 45 min</p>
+          <p>Con canela y miel.</p>
+          <details><summary>Ver receta<span class="oculto"> de manzanas asadas</span></summary>
+            <p>Descorazona 4 manzanas, rellena con miel y canela y hornea a 180 °C unos 35 minutos.</p></details>
+        </div>
+      </article></li>
+    </ul>
+  </section>
+
+  <section id="suscripcion" class="suscripcion" aria-labelledby="t-sus">
+    <h2 id="t-sus">Recibe las nuevas recetas</h2>
+    <form id="alta" novalidate>
+      <label for="correo">Correo electrónico (obligatorio)</label>
+      <div class="fila">
+        <input type="email" id="correo" autocomplete="email" required aria-describedby="ayuda aviso">
+        <button class="principal" type="submit">Suscribirme</button>
+      </div>
+      <p id="ayuda" class="meta">Ejemplo: nombre@dominio.com</p>
+      <p id="aviso" class="mensaje" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer><div class="contenedor">© 2026 Fuego Lento</div></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const entradas = [...document.querySelectorAll('.rejilla > li')];
+const filtros = [...document.querySelectorAll('.filtros button')];
+const normal = t => t.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+let categoria = 'todas';
+
+function filtrar(){
+  const q = normal($('#q').value.trim());
+  let n = 0;
+  entradas.forEach(e => {
+    const ver = (categoria === 'todas' || e.dataset.cat === categoria) && normal(e.textContent).includes(q);
+    e.hidden = !ver;
+    if (ver) n++;
+  });
+  $('#estado').textContent = n ? `${n} ${n === 1 ? 'receta' : 'recetas'}` : 'No hay recetas que coincidan. Prueba con otra palabra o categoría.';
+}
+
+filtros.forEach(b => b.addEventListener('click', () => {
+  categoria = b.dataset.cat;
+  filtros.forEach(x => x.setAttribute('aria-pressed', x === b));
+  filtrar();
+}));
+$('#q').addEventListener('input', filtrar);
+$('#buscador').addEventListener('submit', e => { e.preventDefault(); filtrar(); });
+
+let escala = 100;
+function tamano(d){
+  escala = Math.min(160, Math.max(80, escala + d));
+  document.documentElement.style.fontSize = escala + '%';
+}
+$('#mas').addEventListener('click', () => tamano(10));
+$('#menos').addEventListener('click', () => tamano(-10));
+$('#contraste').addEventListener('click', e => {
+  e.currentTarget.setAttribute('aria-pressed', document.documentElement.classList.toggle('contraste'));
+});
+
+$('#alta').addEventListener('submit', e => {
+  e.preventDefault();
+  const campo = $('#correo');
+  const valido = campo.value.trim() !== '' && campo.validity.valid;
+  campo.setAttribute('aria-invalid', !valido);
+  // Demostración: aquí se conectaría el servicio de envío de correo.
+  $('#aviso').textContent = valido
+    ? 'Correo válido. Esto es una demostración: todavía no se ha registrado ninguna suscripción.'
+    : 'Error: escribe un correo válido, por ejemplo nombre@dominio.com.';
+  if (!valido) campo.focus();
+});
+</script>
+</body>
+</html>

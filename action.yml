@@ -1,0 +1,46 @@
+name: specter-paginas
+description: Encuentra barreras de accesibilidad en páginas HTML o direcciones web y explica en español cómo se arreglan.
+author: Specter Control
+branding:
+  icon: eye
+  color: gray-dark
+inputs:
+  paginas:
+    description: Archivos, carpetas o direcciones, uno por línea.
+    default: '.'
+  vista:
+    description: movil, escritorio o ambas.
+    default: ambas
+  buenas-practicas:
+    description: Con "true", añade recomendaciones que no son obligatorias en WCAG.
+    default: 'false'
+  sin-red:
+    description: Con "true", no carga nada de internet. Solo sirve con archivos.
+    default: 'false'
+  chrome:
+    description: Ruta del navegador. Vacío, usa el que trae el runner.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Instalar dependencias
+      shell: bash
+      run: cd "$GITHUB_ACTION_PATH" && npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+    - name: Revisar las páginas
+      shell: bash
+      env:
+        PAGINAS: ${{ inputs.paginas }}
+        VISTA: ${{ inputs.vista }}
+        BUENAS_PRACTICAS: ${{ inputs.buenas-practicas }}
+        SIN_RED: ${{ inputs.sin-red }}
+        CHROME: ${{ inputs.chrome }}
+      run: |
+        opciones=(--github "--vista=$VISTA")
+        if [ "$BUENAS_PRACTICAS" = true ]; then opciones+=(--buenas-practicas); fi
+        if [ "$SIN_RED" = true ]; then opciones+=(--sin-red); fi
+        if [ -n "$CHROME" ]; then opciones+=("--chrome=$CHROME"); fi
+        lista=()
+        while IFS= read -r pagina; do
+          if [ -n "$pagina" ]; then lista+=("$pagina"); fi
+        done <<< "$PAGINAS"
+        node "$GITHUB_ACTION_PATH/bin/specter-paginas.js" "${opciones[@]}" -- "${lista[@]}"

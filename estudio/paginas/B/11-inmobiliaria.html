@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inmobiliaria Hogar Abierto | Buscador de casas</title>
+<style>
+  :root { --azul:#0b4f8a; --oscuro:#1b1f24; --fondo:#f4f6f8; --blanco:#fff; --borde:#6b7280; --foco:#b45309; }
+  * { box-sizing: border-box; }
+  html { font-size: 100%; }
+  body { margin:0; font-family: system-ui, Arial, sans-serif; background:var(--fondo); color:var(--oscuro); line-height:1.6; }
+  .saltar { position:absolute; left:-999rem; background:var(--blanco); color:var(--azul); padding:.75rem 1rem; z-index:10; }
+  .saltar:focus { left:1rem; top:1rem; }
+  :focus-visible { outline:3px solid var(--foco); outline-offset:3px; }
+  header { background:var(--azul); color:var(--blanco); padding:1.5rem 1rem; }
+  .contenedor { max-width:70rem; margin:0 auto; }
+  header h1 { margin:0; font-size:1.8rem; }
+  header p { margin:.25rem 0 0; }
+  main { padding:1.5rem 1rem; }
+  form { background:var(--blanco); padding:1.25rem; border-radius:.5rem; border:1px solid #d1d5db; }
+  fieldset { border:0; margin:0; padding:0; display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); }
+  legend { font-size:1.3rem; font-weight:700; margin-bottom:.75rem; }
+  label { display:block; font-weight:600; margin-bottom:.25rem; }
+  input, select { width:100%; min-height:2.75rem; font:inherit; padding:.4rem .6rem; border:2px solid var(--borde); border-radius:.35rem; background:var(--blanco); color:inherit; }
+  button { min-height:2.75rem; font:inherit; font-weight:600; padding:.5rem 1.1rem; border-radius:.35rem; border:2px solid var(--azul); background:var(--azul); color:var(--blanco); cursor:pointer; }
+  button.secundario { background:var(--blanco); color:var(--azul); }
+  .acciones { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem; }
+  #estado { font-weight:700; margin:1.25rem 0; }
+  #resultados { list-style:none; margin:0; padding:0; display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr)); }
+  .tarjeta { background:var(--blanco); border:1px solid #d1d5db; border-radius:.5rem; overflow:hidden; display:flex; flex-direction:column; height:100%; }
+  svg.foto { display:block; width:100%; height:auto; }
+  .cuerpo { padding:1rem; display:flex; flex-direction:column; flex:1; }
+  .cuerpo h3 { margin:0; font-size:1.15rem; }
+  .precio { font-size:1.35rem; font-weight:700; color:var(--azul); margin:.25rem 0; }
+  .cuerpo button { margin-top:auto; }
+  dialog { width:min(40rem, calc(100% - 2rem)); max-height:90vh; padding:0; border:2px solid var(--oscuro); border-radius:.6rem; color:inherit; }
+  dialog::backdrop { background:rgba(0,0,0,.65); }
+  .detalle { padding:1.25rem; }
+  .detalle h2 { margin-top:0; }
+  .cerrar { display:block; margin:.75rem .75rem .75rem auto; }
+  footer { text-align:center; padding:1.5rem 1rem; }
+  @media (forced-colors: active) { .tarjeta, form { border:1px solid CanvasText; } }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header>
+  <div class="contenedor">
+    <h1>Inmobiliaria Hogar Abierto</h1>
+    <p>Encuentra tu próxima casa. Los inmuebles mostrados son de ejemplo.</p>
+  </div>
+</header>
+
+<main id="contenido" class="contenedor" tabindex="-1">
+  <form id="buscador" role="search" aria-label="Buscador de casas">
+    <fieldset>
+      <legend>Buscar casas</legend>
+      <div>
+        <label for="texto">Ciudad o barrio</label>
+        <input id="texto" type="search" autocomplete="off">
+      </div>
+      <div>
+        <label for="tipo">Tipo de inmueble</label>
+        <select id="tipo">
+          <option value="">Todos</option>
+          <option>Casa</option>
+          <option>Piso</option>
+          <option>Ático</option>
+        </select>
+      </div>
+      <div>
+        <label for="precio">Precio máximo</label>
+        <select id="precio">
+          <option value="">Sin límite</option>
+          <option value="200000">200.000 €</option>
+          <option value="300000">300.000 €</option>
+          <option value="450000">450.000 €</option>
+        </select>
+      </div>
+      <div>
+        <label for="hab">Habitaciones mínimas</label>
+        <select id="hab">
+          <option value="0">Cualquiera</option>
+          <option value="2">2 o más</option>
+          <option value="3">3 o más</option>
+          <option value="4">4 o más</option>
+        </select>
+      </div>
+      <div>
+        <label for="acceso">Accesibilidad de la vivienda</label>
+        <select id="acceso">
+          <option value="">Todas</option>
+          <option value="si">Solo sin barreras</option>
+        </select>
+      </div>
+    </fieldset>
+    <div class="acciones">
+      <button type="submit">Buscar</button>
+      <button type="reset" class="secundario">Limpiar filtros</button>
+    </div>
+  </form>
+
+  <section aria-labelledby="titulo-resultados">
+    <h2 id="titulo-resultados">Resultados</h2>
+    <p id="estado" role="status"></p>
+    <ul id="resultados" role="list"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Inmobiliaria Hogar Abierto. Si necesitas ayuda para usar esta página, pregunta en nuestra oficina.</p>
+</footer>
+
+<dialog id="modal" aria-labelledby="modal-titulo">
+  <button type="button" class="secundario cerrar" id="cerrar">Cerrar</button>
+  <div class="detalle" id="detalle"></div>
+</dialog>
+
+<script>
+const casas = [
+  {titulo:"Casa con jardín", tipo:"Casa", ciudad:"Valencia", barrio:"Benimaclet", precio:385000, hab:4, banos:2, m2:160, acceso:true, color:"#c2410c", desc:"Casa de una sola planta con jardín. Entrada a nivel, puertas anchas y baño adaptado."},
+  {titulo:"Piso luminoso en el centro", tipo:"Piso", ciudad:"Madrid", barrio:"Chamberí", precio:420000, hab:3, banos:2, m2:95, acceso:true, color:"#1d4ed8", desc:"Piso exterior con ascensor a cota cero y plato de ducha sin escalón."},
+  {titulo:"Ático con terraza", tipo:"Ático", ciudad:"Sevilla", barrio:"Triana", precio:295000, hab:2, banos:1, m2:80, acceso:false, color:"#7e22ce", desc:"Ático con terraza amplia. El último tramo se sube por escalera."},
+  {titulo:"Piso reformado", tipo:"Piso", ciudad:"Zaragoza", barrio:"Delicias", precio:165000, hab:2, banos:1, m2:72, acceso:false, color:"#047857", desc:"Piso recién reformado, segunda planta sin ascensor."},
+  {titulo:"Casa familiar", tipo:"Casa", ciudad:"Málaga", barrio:"El Palo", precio:445000, hab:5, banos:3, m2:210, acceso:false, color:"#be123c", desc:"Casa de dos plantas cerca de la playa, con garaje."},
+  {titulo:"Piso junto al parque", tipo:"Piso", ciudad:"Bilbao", barrio:"Deusto", precio:275000, hab:3, banos:1, m2:88, acceso:true, color:"#0f766e", desc:"Portal con rampa, ascensor amplio y pasillos que permiten el giro de una silla de ruedas."}
+];
+
+const $ = id => document.getElementById(id);
+const euros = n => n.toLocaleString("es-ES", {style:"currency", currency:"EUR", maximumFractionDigits:0, useGrouping:"always"});
+const normalizar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+// Ilustración decorativa: se oculta a los lectores de pantalla
+const foto = c => `<svg class="foto" viewBox="0 0 320 160" aria-hidden="true" focusable="false">
+  <rect width="320" height="160" fill="#dbeafe"/><rect y="130" width="320" height="30" fill="#86a86b"/>
+  <path d="M90 75 160 25l70 50z" fill="#374151"/><rect x="100" y="75" width="120" height="60" fill="${c.color}"/>
+  <rect x="145" y="95" width="30" height="40" fill="#fff"/><rect x="112" y="87" width="22" height="20" fill="#fde68a"/><rect x="186" y="87" width="22" height="20" fill="#fde68a"/>
+</svg>`;
+
+function buscar() {
+  const t = normalizar($("texto").value);
+  const tipo = $("tipo").value;
+  const max = Number($("precio").value) || Infinity;
+  const hab = Number($("hab").value);
+  const acceso = $("acceso").value === "si";
+
+  const lista = casas.filter(c =>
+    normalizar(c.ciudad + " " + c.barrio).includes(t) &&
+    (!tipo || c.tipo === tipo) &&
+    c.precio <= max && c.hab >= hab && (!acceso || c.acceso));
+
+  $("estado").textContent = lista.length === 0
+    ? "No hay resultados. Prueba a cambiar los filtros."
+    : lista.length === 1 ? "1 inmueble encontrado." : `${lista.length} inmuebles encontrados.`;
+
+  $("resultados").innerHTML = lista.map(c => {
+    const i = casas.indexOf(c);
+    return `<li><article class="tarjeta" aria-labelledby="t${i}">
+      ${foto(c)}
+      <div class="cuerpo">
+        <h3 id="t${i}">${c.titulo}</h3>
+        <p>${c.barrio}, ${c.ciudad}</p>
+        <p class="precio">${euros(c.precio)}</p>
+        <p>${c.hab} habitaciones · ${c.banos} ${c.banos === 1 ? "baño" : "baños"} · ${c.m2} m²</p>
+        <p><strong>${c.acceso ? "Sin barreras" : "Con barreras arquitectónicas"}</strong></p>
+        <button type="button" data-id="${i}" aria-haspopup="dialog" aria-describedby="t${i}">Ver detalle</button>
+      </div>
+    </article></li>`;
+  }).join("");
+}
+
+let origen = null;
+
+$("resultados").addEventListener("click", e => {
+  const boton = e.target.closest("button[data-id]");
+  if (!boton) return;
+  const c = casas[boton.dataset.id];
+  origen = boton;
+  $("detalle").innerHTML = `
+    <h2 id="modal-titulo">${c.titulo}</h2>
+    ${foto(c)}
+    <p class="precio">${euros(c.precio)}</p>
+    <p>${c.desc}</p>
+    <ul>
+      <li>Ubicación: ${c.barrio}, ${c.ciudad}</li>
+      <li>Tipo: ${c.tipo}</li>
+      <li>Habitaciones: ${c.hab}</li>
+      <li>Baños: ${c.banos}</li>
+      <li>Superficie: ${c.m2} metros cuadrados</li>
+      <li>Accesibilidad: ${c.acceso ? "sin barreras" : "con barreras arquitectónicas"}</li>
+    </ul>`;
+  $("modal").showModal();
+  $("cerrar").focus();
+});
+
+$("cerrar").addEventListener("click", () => $("modal").close());
+$("modal").addEventListener("click", e => { if (e.target === $("modal")) $("modal").close(); });
+$("modal").addEventListener("close", () => origen && origen.focus());
+$("buscador").addEventListener("submit", e => { e.preventDefault(); buscar(); });
+$("buscador").addEventListener("reset", () => setTimeout(buscar));
+
+buscar();
+</script>
+</body>
+</html>

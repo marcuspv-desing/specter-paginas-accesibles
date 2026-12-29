@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Veterinaria Huellitas | Servicios y urgencias</title>
+<meta name="description" content="Clínica veterinaria con consultas, vacunas, cirugía y urgencias. Información accesible.">
+<style>
+:root{
+  --fondo:#fbfaf7;--sup:#ffffff;--texto:#1c2321;--suave:#46534f;
+  --marca:#0b5c4a;--marca-texto:#ffffff;--alerta:#9b1c1c;--borde:#6b7a75;--foco:#b45309;
+}
+html.contraste{
+  --fondo:#000;--sup:#000;--texto:#fff;--suave:#fff;
+  --marca:#ffe600;--marca-texto:#000;--alerta:#ffe600;--borde:#fff;--foco:#00e5ff;
+}
+*{box-sizing:border-box}
+html{font-size:100%;scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.125rem;line-height:1.65;background:var(--fondo);color:var(--texto)}
+a{color:var(--marca);text-underline-offset:.2em}
+:focus-visible{outline:4px solid var(--foco);outline-offset:3px}
+.contenedor{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.saltar{position:absolute;left:.5rem;top:-10rem;background:var(--marca);color:var(--marca-texto);padding:.75rem 1rem;z-index:10;border-radius:.4rem}
+.saltar:focus{top:.5rem}
+header{background:var(--sup);border-bottom:2px solid var(--borde)}
+.cabecera{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding-top:1rem;padding-bottom:1rem}
+.logo{font-size:1.4rem;font-weight:800;color:var(--marca);margin:0}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;list-style:none;margin:0;padding:0}
+nav a{display:inline-block;padding:.5rem 0;font-weight:600}
+.ajustes{display:flex;flex-wrap:wrap;gap:.5rem}
+button,.boton{font:inherit;cursor:pointer;min-height:2.75rem;min-width:2.75rem;padding:.5rem 1rem;border-radius:.5rem;border:2px solid var(--marca);background:var(--sup);color:var(--marca)}
+button[aria-pressed="true"],.boton{background:var(--marca);color:var(--marca-texto)}
+.boton{display:inline-block;font-weight:700;text-decoration:none}
+section{padding:3rem 0;scroll-margin-top:1rem}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:0 0 1rem}
+h2{font-size:1.9rem;line-height:1.25;margin:0 0 1.25rem}
+.rejilla{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));list-style:none;padding:0;margin:0}
+.tarjeta{background:var(--sup);border:2px solid var(--borde);border-radius:.75rem;padding:1.5rem}
+.tarjeta h3{margin:0 0 .5rem}
+.tarjeta p{margin:0;color:var(--suave)}
+.urgencias{border:4px solid var(--alerta);border-radius:.75rem;background:var(--sup);padding:1.5rem}
+.urgencias h2{color:var(--alerta)}
+.telefono{font-size:1.3rem}
+.acordeon h3{margin:0 0 .75rem;font-size:1.125rem}
+.acordeon button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:1rem;font-weight:700}
+.panel{padding:.25rem 1rem 1rem}
+.mapa{width:100%;height:auto;border:2px solid var(--borde);border-radius:.75rem;background:var(--sup)}
+.mapa text{fill:var(--texto);font:600 18px system-ui,sans-serif}
+.calle{stroke:var(--borde);stroke-width:26;opacity:.45;fill:none}
+address{font-style:normal}
+footer{border-top:2px solid var(--borde);padding:1.5rem 0;background:var(--sup)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<header>
+  <div class="contenedor cabecera">
+    <p class="logo"><span aria-hidden="true">🐾</span> Huellitas</p>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#urgencias">Urgencias</a></li>
+        <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+    <div class="ajustes" role="group" aria-label="Ajustes de lectura">
+      <button type="button" id="menos" aria-label="Reducir tamaño del texto">A−</button>
+      <button type="button" id="mas" aria-label="Aumentar tamaño del texto">A+</button>
+      <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+  <p id="aviso" role="status" class="contenedor"></p>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <section class="contenedor" aria-labelledby="titulo">
+    <h1 id="titulo">Cuidamos a quien te acompaña</h1>
+    <p>Atención veterinaria para perros, gatos y animales pequeños. Los animales de asistencia y sus personas son siempre bienvenidos.</p>
+    <a class="boton" href="tel:+520000000000">Llamar para agendar cita</a>
+  </section>
+
+  <section id="servicios" class="contenedor" aria-labelledby="t-servicios">
+    <h2 id="t-servicios">Servicios</h2>
+    <ul class="rejilla">
+      <li class="tarjeta"><h3>Consulta general</h3><p>Revisión completa, diagnóstico y plan de cuidado explicado con claridad.</p></li>
+      <li class="tarjeta"><h3>Vacunación y desparasitación</h3><p>Calendario personalizado según la edad y el estilo de vida.</p></li>
+      <li class="tarjeta"><h3>Cirugía</h3><p>Esterilizaciones y cirugías de tejidos blandos con monitoreo anestésico.</p></li>
+      <li class="tarjeta"><h3>Laboratorio e imagen</h3><p>Análisis de sangre, rayos X y ultrasonido.</p></li>
+      <li class="tarjeta"><h3>Salud dental</h3><p>Limpieza y revisión de dientes y encías.</p></li>
+      <li class="tarjeta"><h3>Estética y baño</h3><p>Baño, corte de pelo y uñas con trato tranquilo.</p></li>
+    </ul>
+  </section>
+
+  <section id="urgencias" class="contenedor" aria-labelledby="t-urgencias">
+    <div class="urgencias">
+      <h2 id="t-urgencias"><span aria-hidden="true">🚨</span> Urgencias las 24 horas</h2>
+      <p class="telefono"><strong>Teléfono: <a href="tel:+520000000000">+52 00 0000 0000</a></strong></p>
+      <p>Si no puedes hablar o escuchar, escríbenos por <a href="sms:+520000000000">mensaje de texto (SMS)</a>.</p>
+      <h3>Acude de inmediato si tu mascota:</h3>
+      <ul>
+        <li>Tiene dificultad para respirar.</li>
+        <li>Sufre convulsiones o pierde el conocimiento.</li>
+        <li>Tiene un sangrado que no se detiene.</li>
+        <li>Comió algo tóxico o un objeto.</li>
+        <li>Sufrió un atropello o una caída fuerte.</li>
+        <li>No puede orinar o tiene el abdomen muy inflamado.</li>
+      </ul>
+      <p><strong>Llama antes de salir</strong> para que preparemos su llegada.</p>
+    </div>
+  </section>
+
+  <section id="preguntas" class="contenedor acordeon" aria-labelledby="t-preguntas">
+    <h2 id="t-preguntas">Preguntas frecuentes</h2>
+
+    <h3><button type="button" id="b1" aria-expanded="false" aria-controls="p1">¿Necesito cita previa?<span aria-hidden="true">+</span></button></h3>
+    <div class="panel" id="p1" role="region" aria-labelledby="b1" hidden><p>Se recomienda para consultas y estética. Las urgencias se atienden sin cita.</p></div>
+
+    <h3><button type="button" id="b2" aria-expanded="false" aria-controls="p2">¿Cuándo debo vacunar a mi cachorro?<span aria-hidden="true">+</span></button></h3>
+    <div class="panel" id="p2" role="region" aria-labelledby="b2" hidden><p>Por lo general desde las 6 a 8 semanas de edad, con refuerzos. El veterinario definirá su calendario.</p></div>
+
+    <h3><button type="button" id="b3" aria-expanded="false" aria-controls="p3">¿Puedo entrar con mi perro guía o de asistencia?<span aria-hidden="true">+</span></button></h3>
+    <div class="panel" id="p3" role="region" aria-labelledby="b3" hidden><p>Sí. Avísanos al llegar para ofrecerte un lugar de espera separado de otros pacientes.</p></div>
+
+    <h3><button type="button" id="b4" aria-expanded="false" aria-controls="p4">¿Qué formas de pago aceptan?<span aria-hidden="true">+</span></button></h3>
+    <div class="panel" id="p4" role="region" aria-labelledby="b4" hidden><p>Efectivo, tarjeta de débito o crédito y transferencia.</p></div>
+  </section>
+
+  <section id="ubicacion" class="contenedor" aria-labelledby="t-ubicacion">
+    <h2 id="t-ubicacion">Ubicación</h2>
+    <address><strong>Av. de los Álamos 123, Col. Centro</strong><br>Esquina con Calle Roble, frente al Parque Central.</address>
+    <p>Horario de consulta: lunes a sábado de 9:00 a 19:00. Urgencias: todos los días, 24 horas.</p>
+    <svg class="mapa" viewBox="0 0 600 320" role="img" aria-labelledby="m-titulo m-desc">
+      <title id="m-titulo">Mapa de ubicación de la clínica</title>
+      <desc id="m-desc">Croquis: la clínica está en la esquina de Avenida de los Álamos y Calle Roble, frente al Parque Central.</desc>
+      <path class="calle" d="M0 180H600"/>
+      <path class="calle" d="M220 0V320"/>
+      <rect x="260" y="30" width="270" height="110" rx="12" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 6"/>
+      <text x="335" y="92">Parque Central</text>
+      <circle cx="260" cy="225" r="16" fill="var(--alerta)"/>
+      <text x="290" y="231">Veterinaria Huellitas</text>
+      <text x="340" y="186">Av. de los Álamos</text>
+      <text transform="translate(226 140) rotate(-90)">Calle Roble</text>
+    </svg>
+    <h3>Cómo llegar</h3>
+    <p>Desde el Parque Central, cruza la Avenida de los Álamos. La clínica está en la esquina con Calle Roble.</p>
+    <p><a href="https://www.openstreetmap.org/search?query=Av.%20de%20los%20%C3%81lamos%20123" target="_blank" rel="noopener">Abrir en OpenStreetMap (se abre en una pestaña nueva)</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">Clínica Veterinaria Huellitas. Si encuentras una barrera de accesibilidad, llámanos al <a href="tel:+520000000000">+52 00 0000 0000</a>.</div>
+</footer>
+
+<script>
+(function(){
+  var raiz=document.documentElement, escala=100;
+  var aviso=document.getElementById('aviso');
+  function tamano(cambio){
+    escala=Math.min(200,Math.max(90,escala+cambio));
+    raiz.style.fontSize=escala+'%';
+    aviso.textContent='Tamaño del texto: '+escala+' %';
+  }
+  document.getElementById('mas').addEventListener('click',function(){tamano(10)});
+  document.getElementById('menos').addEventListener('click',function(){tamano(-10)});
+
+  var bc=document.getElementById('contraste');
+  bc.addEventListener('click',function(){
+    var activo=raiz.classList.toggle('contraste');
+    bc.setAttribute('aria-pressed',activo);
+  });
+
+  document.querySelectorAll('.acordeon button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var abrir=b.getAttribute('aria-expanded')!=='true';
+      b.setAttribute('aria-expanded',abrir);
+      document.getElementById(b.getAttribute('aria-controls')).hidden=!abrir;
+      b.querySelector('span').textContent=abrir?'−':'+';
+    });
+  });
+})();
+</script>
+</body>
+</html>

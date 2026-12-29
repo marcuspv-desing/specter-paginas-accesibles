@@ -1,0 +1,8 @@
+{
+  "name": "specter-paginas-accesibles",
+  "owner": { "name": "Specter Control" },
+  "description": "Revisión de accesibilidad de páginas web, en español.",
+  "plugins": [
+    { "name": "specter-paginas", "source": "./", "description": "Revisa, corrige y vuelve a revisar páginas web." }
+  ]
+}

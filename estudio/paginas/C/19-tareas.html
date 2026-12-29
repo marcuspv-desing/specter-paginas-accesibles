@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de tareas</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #eef1f6; color: #1f2933; padding: 32px 16px; }
+  main { max-width: 480px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  h1 { font-size: 1.6rem; margin-bottom: 16px; }
+  form { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #cbd2d9; border-radius: 8px; font-size: 1rem; }
+  button { cursor: pointer; border: 0; border-radius: 8px; padding: 8px 12px; font-size: .9rem; background: #e4e7eb; color: inherit; }
+  form button, .filtros button[aria-pressed=true] { background: #2563eb; color: #fff; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+  ul { list-style: none; }
+  li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #e4e7eb; }
+  li label { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: center; cursor: pointer; overflow-wrap: anywhere; }
+  li input { width: 18px; height: 18px; flex-shrink: 0; }
+  li.hecha span { text-decoration: line-through; color: #9aa5b1; }
+  .borrar { background: transparent; color: #c0392b; font-size: 1.1rem; }
+  .borrar:hover { background: #fdecea; }
+  #vacio { text-align: center; color: #616e7c; padding: 20px 0; }
+  footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; font-size: .9rem; color: #616e7c; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lista de tareas</h1>
+
+  <form id="formulario">
+    <input type="text" id="nueva" placeholder="¿Qué hay que hacer?" aria-label="Nueva tarea" autocomplete="off" maxlength="200">
+    <button type="submit">Agregar</button>
+  </form>
+
+  <div class="filtros" id="filtros">
+    <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
+    <button type="button" data-filtro="completadas" aria-pressed="false">Completadas</button>
+  </div>
+
+  <ul id="lista"></ul>
+  <p id="vacio"></p>
+
+  <footer>
+    <span id="contador"></span>
+    <button type="button" id="limpiar">Borrar completadas</button>
+  </footer>
+</main>
+
+<script>
+  const CLAVE = 'tareas';
+  const $ = id => document.getElementById(id);
+  let filtro = 'todas';
+  let tareas = [];
+
+  try {
+    const datos = JSON.parse(localStorage.getItem(CLAVE));
+    if (Array.isArray(datos)) tareas = datos;
+  } catch (e) {}
+
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(tareas)); } catch (e) {}
+  }
+
+  function pintar() {
+    const visibles = tareas.filter(t =>
+      filtro === 'todas' || (filtro === 'completadas') === t.hecha
+    );
+
+    $('lista').replaceChildren(...visibles.map(t => {
+      const li = document.createElement('li');
+      li.className = t.hecha ? 'hecha' : '';
+
+      const label = document.createElement('label');
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = t.hecha;
+      check.onchange = () => { t.hecha = check.checked; actualizar(); };
+      const texto = document.createElement('span');
+      texto.textContent = t.texto;
+      label.append(check, texto);
+
+      const borrar = document.createElement('button');
+      borrar.type = 'button';
+      borrar.className = 'borrar';
+      borrar.textContent = '✕';
+      borrar.setAttribute('aria-label', 'Borrar tarea: ' + t.texto);
+      borrar.onclick = () => { tareas = tareas.filter(x => x !== t); actualizar(); };
+
+      li.append(label, borrar);
+      return li;
+    }));
+
+    const pendientes = tareas.filter(t => !t.hecha).length;
+    $('contador').textContent = pendientes + (pendientes === 1 ? ' tarea pendiente' : ' tareas pendientes');
+    $('vacio').textContent = visibles.length ? '' : 'No hay tareas para mostrar.';
+    $('limpiar').hidden = pendientes === tareas.length;
+  }
+
+  function actualizar() {
+    guardar();
+    pintar();
+  }
+
+  $('formulario').onsubmit = e => {
+    e.preventDefault();
+    const texto = $('nueva').value.trim();
+    if (!texto) return;
+    tareas.push({ texto, hecha: false });
+    $('nueva').value = '';
+    if (filtro === 'completadas') elegirFiltro('todas');
+    actualizar();
+  };
+
+  function elegirFiltro(nombre) {
+    filtro = nombre;
+    for (const b of $('filtros').children) {
+      b.setAttribute('aria-pressed', b.dataset.filtro === nombre);
+    }
+    pintar();
+  }
+
+  $('filtros').onclick = e => {
+    if (e.target.dataset.filtro) elegirFiltro(e.target.dataset.filtro);
+  };
+
+  $('limpiar').onclick = () => {
+    tareas = tareas.filter(t => !t.hecha);
+    actualizar();
+  };
+
+  pintar();
+</script>
+</body>
+</html>

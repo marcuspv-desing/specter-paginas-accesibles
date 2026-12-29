@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hogar Norte | Inmobiliaria</title>
+<style>
+:root{--verde:#1f4d3f;--arena:#f6f3ee;--acento:#c8643c;--texto:#23282b;--gris:#6b7378}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--arena);color:var(--texto);line-height:1.5}
+header{background:linear-gradient(135deg,#1f4d3f,#35705d);color:#fff;padding:24px 20px 90px}
+.cont{max-width:1100px;margin:0 auto}
+.logo{font-weight:700;font-size:1.2rem}
+h1{font-size:clamp(1.8rem,5vw,3rem);margin-top:40px;line-height:1.15}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;background:#fff;padding:20px;border-radius:14px;box-shadow:0 10px 30px #0002;margin-top:-55px}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--gris);margin-bottom:4px}
+input,select{width:100%;padding:10px;border:1px solid #d5d0c8;border-radius:8px;font:inherit;background:#fff}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 16px;background:var(--acento);color:#fff;font-weight:600}
+button.sec{background:#e9e5de;color:var(--texto)}
+.acciones{display:flex;align-items:flex-end}
+.acciones button{width:100%}
+main{padding:30px 20px 60px}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.barra select{width:auto}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.tarjeta{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0001;text-align:left;padding:0;color:var(--texto);font-weight:400;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.tarjeta:hover{transform:translateY(-4px);box-shadow:0 10px 24px #0002}
+.foto{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.info{padding:16px;display:block}
+.precio{display:block;font-size:1.35rem;font-weight:700;color:var(--verde)}
+.titulo{display:block;font-weight:600}
+.zona,.datos{display:block;color:var(--gris);font-size:.9rem}
+.datos{margin-top:8px}
+.vacio{text-align:center;padding:50px 20px;color:var(--gris)}
+dialog{margin:auto;width:min(720px,94vw);max-height:92vh;border:0;border-radius:16px;padding:0;color:var(--texto)}
+dialog::backdrop{background:#000a}
+.detalle{padding:22px}
+.cerrar{position:absolute;top:10px;right:10px;background:#fff;color:var(--texto);width:38px;height:38px;border-radius:50%;padding:0;font-size:1.3rem;box-shadow:0 2px 8px #0004}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;list-style:none}
+.chips li{background:var(--arena);padding:5px 12px;border-radius:20px;font-size:.85rem}
+.contacto{display:grid;gap:10px;margin-top:20px;border-top:1px solid #e5e0d8;padding-top:18px}
+#aviso{color:var(--verde);font-weight:600}
+footer{text-align:center;padding:24px;color:var(--gris);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="cont">
+    <div class="logo">⌂ Hogar Norte</div>
+    <h1>Encuentra la casa<br>donde quieres vivir</h1>
+  </div>
+</header>
+
+<div class="cont" style="padding:0 20px">
+  <form id="buscador">
+    <div><label for="texto">Buscar</label><input id="texto" type="search" placeholder="Ej. jardín, centro…"></div>
+    <div><label for="operacion">Operación</label><select id="operacion"><option value="">Todas</option><option>Venta</option><option>Alquiler</option></select></div>
+    <div><label for="tipo">Tipo</label><select id="tipo"><option value="">Todos</option><option>Casa</option><option>Piso</option><option>Ático</option><option>Chalet</option></select></div>
+    <div><label for="ciudad">Ciudad</label><select id="ciudad"><option value="">Todas</option></select></div>
+    <div><label for="habitaciones">Habitaciones</label><select id="habitaciones"><option value="0">Cualquiera</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+    <div><label for="maximo">Precio máximo (€)</label><input id="maximo" type="number" min="0" step="50" placeholder="Sin límite"></div>
+    <div class="acciones"><button type="reset" class="sec">Limpiar filtros</button></div>
+  </form>
+</div>
+
+<main class="cont">
+  <div class="barra">
+    <h2 id="contador" aria-live="polite"></h2>
+    <select id="orden" aria-label="Ordenar">
+      <option value="">Destacados</option>
+      <option value="asc">Precio: menor a mayor</option>
+      <option value="desc">Precio: mayor a menor</option>
+      <option value="m2">Superficie: mayor a menor</option>
+    </select>
+  </div>
+  <div class="rejilla" id="resultados"></div>
+</main>
+
+<footer>Hogar Norte · Inmuebles y precios de ejemplo</footer>
+
+<dialog id="modal" aria-labelledby="mTitulo">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <div id="mContenido"></div>
+</dialog>
+
+<script>
+const casas = [
+ ["Casa con jardín y porche","Casa","Venta","Valencia","Benimaclet",345000,4,2,180,["Jardín","Porche","Garaje"],"Casa luminosa con jardín privado, ideal para familias y a pocos minutos de colegios."],
+ ["Piso reformado en el centro","Piso","Venta","Madrid","Chamberí",485000,3,2,105,["Ascensor","Balcón","Reformado"],"Piso recién reformado, con techos altos, cocina abierta y excelente transporte."],
+ ["Ático con gran terraza","Ático","Alquiler","Barcelona","Gràcia",1850,2,1,80,["Terraza","Ascensor","Amueblado"],"Ático tranquilo con terraza soleada y vistas despejadas sobre el barrio."],
+ ["Chalet con piscina","Chalet","Venta","Málaga","El Limonar",790000,5,4,320,["Piscina","Jardín","Garaje"],"Chalet independiente con piscina, amplias estancias y vistas al mar."],
+ ["Estudio junto a la universidad","Piso","Alquiler","Valencia","Algirós",650,1,1,38,["Amueblado","Aire acondicionado"],"Estudio funcional y bien comunicado, listo para entrar a vivir."],
+ ["Piso familiar con trastero","Piso","Alquiler","Madrid","Retiro",1600,3,2,98,["Trastero","Ascensor","Calefacción"],"Vivienda exterior cerca del parque, con distribución cómoda y mucho almacenaje."],
+ ["Casa adosada moderna","Casa","Venta","Málaga","Teatinos",298000,3,3,145,["Patio","Garaje","Placas solares"],"Adosado eficiente, con patio interior y acabados actuales."],
+ ["Ático dúplex de diseño","Ático","Venta","Barcelona","Poblenou",620000,3,2,130,["Terraza","Ascensor","Parking"],"Dúplex a pocas calles de la playa, con salón de doble altura."],
+ ["Casa de pueblo restaurada","Casa","Alquiler","Valencia","Godella",1200,3,2,160,["Patio","Chimenea"],"Casa con encanto que conserva vigas de madera y suelos originales."]
+].map((c,id)=>Object.fromEntries(["titulo","tipo","operacion","ciudad","barrio","precio","hab","banos","m2","extras","desc"].map((k,i)=>[k,c[i]]).concat([["id",id]])));
+
+const $ = id => document.getElementById(id);
+const precio = c => c.precio.toLocaleString("es-ES",{useGrouping:"always"}) + " €" + (c.operacion==="Alquiler" ? "/mes" : "");
+const datos = c => `🛏 ${c.hab} hab. · 🛁 ${c.banos} ${c.banos>1?"baños":"baño"} · 📐 ${c.m2} m²`;
+const sinTildes = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+function dibujo(c){
+  const h = [200,25,265,150,340][c.id%5];
+  const alto = c.tipo==="Piso" || c.tipo==="Ático";
+  const ventana = (x,y)=>`<rect x="${x}" y="${y}" width="24" height="22" rx="2" fill="#ffe9a8"/>`;
+  const edificio = alto
+    ? `<rect x="100" y="45" width="120" height="125" fill="hsl(${h},30%,45%)"/>${[60,95,130].map(y=>ventana(115,y)+ventana(181,y)).join("")}`
+    : `<path d="M75 100L160 45L245 100Z" fill="hsl(${h},45%,35%)"/><rect x="90" y="98" width="140" height="72" fill="#fff"/>${ventana(105,115)}${ventana(191,115)}<rect x="147" y="125" width="26" height="45" fill="hsl(${h},45%,35%)"/>`;
+  return `<svg class="foto" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="hsl(${h},60%,83%)"/><circle cx="270" cy="40" r="20" fill="#fff8"/>${edificio}<rect y="170" width="320" height="30" fill="#7ea172"/></svg>`;
+}
+
+[...new Set(casas.map(c=>c.ciudad))].sort().forEach(n=>$("ciudad").add(new Option(n)));
+
+function filtrar(){
+  const q = sinTildes($("texto").value.trim());
+  const max = Number($("maximo").value) || Infinity;
+  const lista = casas.filter(c =>
+    (!q || sinTildes([c.titulo,c.barrio,c.ciudad,c.desc,...c.extras].join(" ")).includes(q)) &&
+    ["operacion","tipo","ciudad"].every(k=>!$(k).value || c[k]===$(k).value) &&
+    c.hab >= Number($("habitaciones").value) && c.precio <= max);
+  const orden = $("orden").value;
+  if(orden==="asc") lista.sort((a,b)=>a.precio-b.precio);
+  if(orden==="desc") lista.sort((a,b)=>b.precio-a.precio);
+  if(orden==="m2") lista.sort((a,b)=>b.m2-a.m2);
+  $("contador").textContent = `${lista.length} ${lista.length===1?"inmueble":"inmuebles"}`;
+  $("resultados").innerHTML = lista.map(c=>`
+    <button type="button" class="tarjeta" data-id="${c.id}">
+      ${dibujo(c)}
+      <span class="info">
+        <span class="precio">${precio(c)}</span>
+        <span class="titulo">${c.titulo}</span>
+        <span class="zona">${c.operacion} · ${c.barrio}, ${c.ciudad}</span>
+        <span class="datos">${datos(c)}</span>
+      </span>
+    </button>`).join("") || '<p class="vacio">No hay inmuebles con esos criterios. Prueba a cambiar los filtros.</p>';
+}
+
+function abrir(c){
+  $("mContenido").innerHTML = `${dibujo(c)}
+  <div class="detalle">
+    <span class="precio">${precio(c)}</span>
+    <h2 id="mTitulo">${c.titulo}</h2>
+    <p class="zona">${c.tipo} en ${c.operacion.toLowerCase()} · ${c.barrio}, ${c.ciudad}</p>
+    <p class="datos">${datos(c)}</p>
+    <ul class="chips">${c.extras.map(e=>`<li>${e}</li>`).join("")}</ul>
+    <p>${c.desc}</p>
+    <form class="contacto" style="margin-bottom:0;box-shadow:none;border-radius:0;padding:18px 0 0;grid-template-columns:1fr">
+      <h3>Solicitar visita</h3>
+      <input required placeholder="Nombre" aria-label="Nombre">
+      <input required type="email" placeholder="Correo electrónico" aria-label="Correo electrónico">
+      <button>Enviar solicitud</button>
+      <p id="aviso" role="status"></p>
+    </form>
+  </div>`;
+  $("modal").showModal();
+  $("modal").scrollTop = 0;
+}
+
+$("buscador").addEventListener("input",filtrar);
+$("buscador").addEventListener("submit",e=>e.preventDefault());
+$("buscador").addEventListener("reset",()=>setTimeout(filtrar));
+$("orden").addEventListener("change",filtrar);
+$("resultados").addEventListener("click",e=>{
+  const t = e.target.closest(".tarjeta");
+  if(t) abrir(casas[t.dataset.id]);
+});
+$("modal").addEventListener("click",e=>{
+  if(e.target===$("modal") || e.target.closest(".cerrar")) $("modal").close();
+});
+$("mContenido").addEventListener("submit",e=>{
+  e.preventDefault();
+  e.target.reset();
+  $("aviso").textContent = "Demostración: la solicitud no se envía. Conecta el formulario a tu servidor.";
+});
+filtrar();
+</script>
+</body>
+</html>

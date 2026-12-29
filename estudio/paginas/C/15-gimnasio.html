@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forja Gym | Entrena fuerte</title>
+<style>
+  :root{--bg:#0f1115;--card:#191d24;--text:#eef0f3;--muted:#9aa3af;--accent:#ff5a1f;--line:#2a303a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  header{position:sticky;top:0;z-index:10;background:rgba(15,17,21,.95);border-bottom:1px solid var(--line)}
+  nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .logo{font-weight:900;font-size:1.4rem;letter-spacing:2px}
+  .logo span,h1 span{color:var(--accent)}
+  nav ul{display:flex;list-style:none;gap:22px;flex-wrap:wrap}
+  nav ul a:hover{color:var(--accent)}
+  .hero{text-align:center;padding:110px 20px;background:radial-gradient(circle at 50% 0,#3a1c10,var(--bg) 70%)}
+  h1{font-size:clamp(2.3rem,7vw,4.5rem);line-height:1.1;text-transform:uppercase}
+  .hero p{color:var(--muted);margin:20px auto 30px;max-width:520px}
+  .btn{display:inline-block;background:var(--accent);color:#111;border:0;border-radius:6px;padding:12px 28px;font:inherit;font-weight:700;cursor:pointer}
+  .btn:hover{filter:brightness(1.15)}
+  section{max-width:1100px;margin:auto;padding:70px 20px}
+  h2{text-align:center;font-size:2rem;text-transform:uppercase;margin-bottom:30px}
+  .filtros{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .filtros button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:7px 18px;cursor:pointer;font:inherit}
+  .filtros button.activo{background:var(--accent);border-color:var(--accent);color:#111;font-weight:700}
+  .tabla{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;min-width:720px;border-collapse:collapse;text-align:center}
+  th,td{padding:13px 8px;border:1px solid var(--line)}
+  thead th{background:var(--accent);color:#111}
+  tbody th{background:var(--card)}
+  td small{display:block;color:var(--muted)}
+  td[data-tipo]{transition:opacity .2s}
+  td.apagada{opacity:.15}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;text-align:center}
+  .avatar{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;font-weight:800;color:#111;background:linear-gradient(135deg,var(--accent),#ffc247)}
+  .card p{color:var(--muted)}
+  .plan{display:flex;flex-direction:column}
+  .plan.destacado{border:2px solid var(--accent)}
+  .etiqueta{color:var(--accent)!important;font-weight:700;font-size:.85rem;min-height:1.4em}
+  .precio{font-size:2.6rem;font-weight:900;margin:8px 0}
+  .precio small{font-size:1rem;color:var(--muted);font-weight:400}
+  .plan ul{list-style:none;margin:10px 0 24px;flex:1}
+  .plan li{padding:6px 0;border-bottom:1px solid var(--line)}
+  form{max-width:440px;margin:auto;display:grid;gap:12px}
+  input,select{width:100%;padding:12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+  #mensaje{text-align:center;color:var(--accent);min-height:1.6em}
+  footer{text-align:center;padding:30px 20px;border-top:1px solid var(--line);color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#inicio" class="logo">FORJA<span>GYM</span></a>
+    <ul>
+      <li><a href="#horario">Horario</a></li>
+      <li><a href="#entrenadores">Entrenadores</a></li>
+      <li><a href="#membresias">Membresías</a></li>
+      <li><a href="#inscripcion">Inscríbete</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero" id="inicio">
+  <h1>Forja tu<br><span>mejor versión</span></h1>
+  <p>Fuerza, cardio y bienestar con entrenadores que te acompañan en cada repetición.</p>
+  <a href="#membresias" class="btn">Ver membresías</a>
+</div>
+
+<section id="horario">
+  <h2>Horario semanal</h2>
+  <div class="filtros">
+    <button type="button" class="activo" data-filtro="todas">Todas</button>
+    <button type="button" data-filtro="fuerza">Fuerza</button>
+    <button type="button" data-filtro="cardio">Cardio</button>
+    <button type="button" data-filtro="mente">Cuerpo y mente</button>
+  </div>
+  <div class="tabla" tabindex="0" role="region" aria-label="Tabla del horario semanal">
+    <table>
+      <thead>
+        <tr><th>Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th><th>Sábado</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>07:00</th>
+          <td data-tipo="fuerza">CrossFit<small>Diego</small></td>
+          <td data-tipo="cardio">Spinning<small>Lucía</small></td>
+          <td data-tipo="fuerza">CrossFit<small>Diego</small></td>
+          <td data-tipo="cardio">Spinning<small>Lucía</small></td>
+          <td data-tipo="fuerza">CrossFit<small>Diego</small></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <th>09:00</th>
+          <td data-tipo="mente">Yoga<small>Valeria</small></td>
+          <td data-tipo="fuerza">Pesas<small>Marcos</small></td>
+          <td data-tipo="mente">Pilates<small>Valeria</small></td>
+          <td data-tipo="fuerza">Pesas<small>Marcos</small></td>
+          <td data-tipo="mente">Yoga<small>Valeria</small></td>
+          <td data-tipo="cardio">Spinning<small>Lucía</small></td>
+        </tr>
+        <tr>
+          <th>11:00</th>
+          <td data-tipo="cardio">Zumba<small>Lucía</small></td>
+          <td data-tipo="mente">Pilates<small>Valeria</small></td>
+          <td data-tipo="cardio">Zumba<small>Lucía</small></td>
+          <td data-tipo="mente">Yoga<small>Valeria</small></td>
+          <td data-tipo="cardio">Zumba<small>Lucía</small></td>
+          <td data-tipo="fuerza">CrossFit<small>Diego</small></td>
+        </tr>
+        <tr>
+          <th>18:00</th>
+          <td data-tipo="fuerza">Pesas<small>Marcos</small></td>
+          <td data-tipo="cardio">HIIT<small>Diego</small></td>
+          <td data-tipo="fuerza">Pesas<small>Marcos</small></td>
+          <td data-tipo="cardio">HIIT<small>Diego</small></td>
+          <td data-tipo="fuerza">Pesas<small>Marcos</small></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <th>20:00</th>
+          <td data-tipo="cardio">Boxeo<small>Marcos</small></td>
+          <td data-tipo="mente">Yoga<small>Valeria</small></td>
+          <td data-tipo="cardio">Boxeo<small>Marcos</small></td>
+          <td data-tipo="mente">Pilates<small>Valeria</small></td>
+          <td data-tipo="cardio">Zumba<small>Lucía</small></td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="entrenadores">
+  <h2>Entrenadores</h2>
+  <div class="grid">
+    <article class="card"><div class="avatar">DR</div><h3>Diego Ramírez</h3><p>CrossFit y HIIT. Te lleva al límite con buena técnica.</p></article>
+    <article class="card"><div class="avatar">LF</div><h3>Lucía Fernández</h3><p>Spinning y Zumba. Energía y ritmo en cada sesión.</p></article>
+    <article class="card"><div class="avatar">MT</div><h3>Marcos Torres</h3><p>Musculación y boxeo. Especialista en fuerza.</p></article>
+    <article class="card"><div class="avatar">VS</div><h3>Valeria Soto</h3><p>Yoga y Pilates. Movilidad, postura y calma.</p></article>
+  </div>
+</section>
+
+<section id="membresias">
+  <h2>Membresías</h2>
+  <div class="grid">
+    <article class="card plan">
+      <p class="etiqueta"></p><h3>Básica</h3>
+      <div class="precio">$25<small>/mes</small></div>
+      <ul><li>Sala de pesas y cardio</li><li>Vestidores</li><li>Horario de 7:00 a 16:00</li></ul>
+      <button type="button" class="btn" data-plan="Básica">Elegir</button>
+    </article>
+    <article class="card plan destacado">
+      <p class="etiqueta">MÁS POPULAR</p><h3>Plus</h3>
+      <div class="precio">$40<small>/mes</small></div>
+      <ul><li>Acceso en todo el horario</li><li>Todas las clases grupales</li><li>Evaluación física mensual</li></ul>
+      <button type="button" class="btn" data-plan="Plus">Elegir</button>
+    </article>
+    <article class="card plan">
+      <p class="etiqueta"></p><h3>Premium</h3>
+      <div class="precio">$65<small>/mes</small></div>
+      <ul><li>Todo lo del plan Plus</li><li>4 sesiones personales al mes</li><li>Plan de nutrición</li></ul>
+      <button type="button" class="btn" data-plan="Premium">Elegir</button>
+    </article>
+  </div>
+</section>
+
+<section id="inscripcion">
+  <h2>Inscríbete</h2>
+  <form id="form">
+    <input type="text" id="nombre" placeholder="Tu nombre" aria-label="Nombre" required>
+    <input type="email" placeholder="Tu correo" aria-label="Correo" required>
+    <select id="plan" aria-label="Membresía">
+      <option>Básica</option>
+      <option selected>Plus</option>
+      <option>Premium</option>
+    </select>
+    <button type="submit" class="btn">Enviar solicitud</button>
+    <p id="mensaje" role="status"></p>
+  </form>
+</section>
+
+<footer>
+  <p>Forja Gym · Av. Principal 123 · Lunes a viernes 6:00–22:00, sábados 8:00–14:00</p>
+  <p>© <span id="anio"></span> Forja Gym</p>
+</footer>
+
+<script>
+  const botones = document.querySelectorAll('[data-filtro]');
+  botones.forEach(b => b.addEventListener('click', () => {
+    botones.forEach(x => x.classList.toggle('activo', x === b));
+    const f = b.dataset.filtro;
+    document.querySelectorAll('td[data-tipo]').forEach(td =>
+      td.classList.toggle('apagada', f !== 'todas' && td.dataset.tipo !== f));
+  }));
+
+  document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('plan').value = b.dataset.plan;
+    document.getElementById('inscripcion').scrollIntoView();
+    document.getElementById('nombre').focus({preventScroll: true});
+  }));
+
+  // Demostración: el formulario no envía datos a ningún servidor
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value.trim();
+    const plan = document.getElementById('plan').value;
+    document.getElementById('mensaje').textContent =
+      `¡Gracias, ${nombre}! Elegiste el plan ${plan}. (Demostración: no se envió ningún dato.)`;
+    e.target.reset();
+  });
+
+  document.getElementById('anio').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

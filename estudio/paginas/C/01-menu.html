@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taquería El Comal - Menú</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #fff7ea; color: #3a2416; padding-bottom: 110px; }
+  header { background: #b8321f; color: #fff; text-align: center; padding: 36px 16px; border-bottom: 8px solid #2e7d4f; }
+  header h1 { font-size: 2.4rem; }
+  main { max-width: 700px; margin: auto; padding: 16px; }
+  h2 { color: #b8321f; margin: 24px 0 10px; border-bottom: 3px dashed #e8a317; padding-bottom: 6px; }
+  .item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; box-shadow: 0 2px 6px #0001; }
+  .nombre { flex: 1; }
+  .precio { font-weight: bold; white-space: nowrap; }
+  .control { display: flex; align-items: center; gap: 8px; }
+  .control button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #2e7d4f; color: #fff; font-size: 1.2rem; cursor: pointer; }
+  .control span { min-width: 22px; text-align: center; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #3a2416; color: #fff; padding: 16px; display: flex; justify-content: center; align-items: center; gap: 24px; }
+  #pedir { background: #e8a317; color: #3a2416; border: 0; border-radius: 30px; padding: 12px 32px; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+  #pedir:disabled { opacity: .5; cursor: not-allowed; }
+  dialog { margin: auto; border: 0; border-radius: 16px; padding: 24px; width: min(90%, 400px); color: #3a2416; }
+  dialog::backdrop { background: #0008; }
+  dialog ul { list-style: none; margin: 14px 0; }
+  dialog li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+  dialog p { margin-bottom: 14px; }
+  dialog button { border: 0; border-radius: 20px; padding: 10px 20px; background: #b8321f; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌮 Taquería El Comal</h1>
+  <p>Tortillas hechas a mano y salsas de la casa</p>
+</header>
+
+<main id="menu"></main>
+
+<footer>
+  <strong id="total">Total: $0</strong>
+  <button id="pedir" disabled>Pedir</button>
+</footer>
+
+<dialog id="resumen">
+  <h3>Resumen de tu pedido</h3>
+  <ul id="lista"></ul>
+  <p id="suma"></p>
+  <p>Muestra este resumen en el mostrador para ordenar.</p>
+  <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+
+<script>
+const menu = {
+  "Tacos": [["Al pastor", 22], ["Bistec", 25], ["Carnitas", 24], ["Suadero", 24], ["Chorizo", 22], ["Nopal con queso", 20]],
+  "Bebidas": [["Agua de horchata", 30], ["Agua de jamaica", 30], ["Refresco", 28], ["Cerveza", 45]],
+  "Postres": [["Flan napolitano", 40], ["Churros (3 piezas)", 35], ["Arroz con leche", 35]]
+};
+const productos = [];
+const contenedor = document.getElementById("menu");
+
+for (const [categoria, lista] of Object.entries(menu)) {
+  contenedor.insertAdjacentHTML("beforeend", `<h2>${categoria}</h2>`);
+  for (const [nombre, precio] of lista) {
+    const p = { nombre, precio, cantidad: 0 };
+    productos.push(p);
+    const fila = document.createElement("div");
+    fila.className = "item";
+    fila.innerHTML = `<span class="nombre">${nombre}</span><span class="precio">$${precio}</span>
+      <div class="control">
+        <button aria-label="Quitar ${nombre}" data-d="-1">−</button>
+        <span>0</span>
+        <button aria-label="Agregar ${nombre}" data-d="1">+</button>
+      </div>`;
+    fila.addEventListener("click", e => {
+      if (!e.target.dataset.d) return;
+      p.cantidad = Math.max(0, p.cantidad + Number(e.target.dataset.d));
+      fila.querySelector(".control span").textContent = p.cantidad;
+      actualizar();
+    });
+    contenedor.appendChild(fila);
+  }
+}
+
+const total = () => productos.reduce((s, p) => s + p.precio * p.cantidad, 0);
+
+function actualizar() {
+  document.getElementById("total").textContent = `Total: $${total()}`;
+  document.getElementById("pedir").disabled = total() === 0;
+}
+
+document.getElementById("pedir").addEventListener("click", () => {
+  document.getElementById("lista").innerHTML = productos
+    .filter(p => p.cantidad)
+    .map(p => `<li><span>${p.cantidad} × ${p.nombre}</span><span>$${p.cantidad * p.precio}</span></li>`)
+    .join("");
+  document.getElementById("suma").innerHTML = `<strong>Total: $${total()}</strong>`;
+  document.getElementById("resumen").showModal();
+});
+</script>
+</body>
+</html>

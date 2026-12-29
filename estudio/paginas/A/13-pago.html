@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finalizar compra</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f5f7;color:#1c1f26;line-height:1.45;padding:24px 16px}
+  .contenedor{max-width:1040px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:8px}
+  header h1{font-size:1.5rem}
+  header span{color:#5d6472;font-size:.9rem}
+  .rejilla{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+  .panel{background:#fff;border:1px solid #e3e5ea;border-radius:12px;padding:24px;margin-bottom:20px}
+  h2{font-size:1.1rem;margin-bottom:16px}
+  .campos{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .campo{grid-column:span 6;min-width:0}
+  .c2{grid-column:span 2}.c3{grid-column:span 3}
+  label{display:block;font-size:.85rem;font-weight:600;margin-bottom:5px}
+  input,select{width:100%;padding:11px 12px;border:1px solid #c5c9d2;border-radius:8px;font:inherit;background:#fff;color:inherit}
+  input:focus,select:focus{outline:3px solid #b9c8ff;border-color:#3552d6}
+  [aria-invalid="true"]{border-color:#c62828;background:#fff6f6}
+  .error{display:block;color:#c62828;font-size:.78rem;min-height:1.1em;margin-top:3px}
+  .tarjeta{position:relative}
+  .marca{position:absolute;right:12px;top:12px;font-size:.8rem;font-weight:700;color:#3552d6}
+  .resumen{position:sticky;top:24px}
+  .producto{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;margin-bottom:16px}
+  .icono{width:56px;height:56px;border-radius:8px;background:#eef1fb;display:grid;place-items:center;font-size:1.7rem}
+  .producto strong{display:block;font-size:.92rem}
+  .cantidad{display:flex;align-items:center;gap:8px;margin-top:4px}
+  .cantidad button{width:26px;height:26px;border:1px solid #c5c9d2;background:#fff;border-radius:6px;cursor:pointer;font-size:1rem}
+  .cantidad button:disabled{opacity:.35;cursor:default}
+  .linea{display:flex;justify-content:space-between;margin:8px 0;font-size:.95rem}
+  .total{border-top:1px solid #e3e5ea;padding-top:14px;margin-top:14px;font-size:1.2rem;font-weight:700}
+  .nota{font-size:.8rem;color:#5d6472}
+  .pagar{width:100%;padding:15px;margin-top:16px;border:0;border-radius:8px;background:#3552d6;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .pagar:hover{background:#2a42b0}
+  .pagar:disabled{opacity:.65;cursor:wait}
+  #exito{text-align:center;max-width:480px;margin:60px auto;padding:40px 24px}
+  #exito div{font-size:3rem;color:#1d8a4a}
+  [hidden]{display:none!important}
+  @media(max-width:820px){
+    .rejilla{grid-template-columns:1fr}
+    .resumen{position:static;order:-1}
+  }
+  @media(max-width:480px){
+    .panel{padding:18px}
+    .c2,.c3{grid-column:span 6}
+  }
+</style>
+</head>
+<body>
+<div class="contenedor">
+  <header>
+    <h1>Finalizar compra</h1>
+    <span>Demostración: no se realiza ningún cobro</span>
+  </header>
+
+  <form id="formulario" class="rejilla" novalidate>
+    <div>
+      <section class="panel">
+        <h2>Dirección de envío</h2>
+        <div class="campos">
+          <div class="campo"><label for="nombre">Nombre y apellidos</label><input id="nombre" autocomplete="shipping name" required></div>
+          <div class="campo c3"><label for="correo">Correo electrónico</label><input id="correo" type="email" autocomplete="email" required></div>
+          <div class="campo c3"><label for="telefono">Teléfono</label><input id="telefono" type="tel" autocomplete="tel" required></div>
+          <div class="campo"><label for="direccion">Calle, número y piso</label><input id="direccion" autocomplete="shipping street-address" required></div>
+          <div class="campo c2"><label for="cp">Código postal</label><input id="cp" autocomplete="shipping postal-code" required></div>
+          <div class="campo c2"><label for="ciudad">Ciudad</label><input id="ciudad" autocomplete="shipping address-level2" required></div>
+          <div class="campo c2"><label for="pais">País</label>
+            <select id="pais" autocomplete="shipping country" required>
+              <option value="ES">España</option>
+              <option value="MX">México</option>
+              <option value="AR">Argentina</option>
+              <option value="CO">Colombia</option>
+              <option value="CL">Chile</option>
+              <option value="PE">Perú</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Método de envío</h2>
+        <label for="envio">Elige una opción</label>
+        <select id="envio">
+          <option value="4.95">Estándar, 3 a 5 días (4,95 €; gratis desde 100 €)</option>
+          <option value="9.95">Exprés, 24 a 48 horas (9,95 €)</option>
+        </select>
+      </section>
+
+      <section class="panel">
+        <h2>Datos de la tarjeta</h2>
+        <div class="campos">
+          <div class="campo"><label for="titular">Titular de la tarjeta</label><input id="titular" autocomplete="cc-name" required></div>
+          <div class="campo"><label for="numero">Número de tarjeta</label>
+            <div class="tarjeta">
+              <input id="numero" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" required>
+              <span class="marca" id="marca"></span>
+            </div>
+          </div>
+          <div class="campo c3"><label for="caducidad">Caducidad</label><input id="caducidad" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5" required></div>
+          <div class="campo c3"><label for="cvc">CVC</label><input id="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" required></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="panel resumen">
+      <h2>Resumen de la compra</h2>
+      <div id="productos"></div>
+      <div class="linea"><span>Subtotal</span><span id="subtotal"></span></div>
+      <div class="linea"><span>Envío</span><span id="gastos"></span></div>
+      <div class="linea total"><span>Total</span><span id="total" aria-live="polite"></span></div>
+      <p class="nota">IVA incluido</p>
+      <button class="pagar" id="pagar" type="submit"></button>
+    </aside>
+  </form>
+
+  <section class="panel" id="exito" hidden tabindex="-1">
+    <div>✓</div>
+    <h2>Pedido simulado correctamente</h2>
+    <p id="mensaje"></p>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const euros = c => (c / 100).toLocaleString('es-ES', {style:'currency', currency:'EUR'});
+
+// Precios en céntimos
+const productos = [
+  {icono:'🎧', nombre:'Auriculares inalámbricos', precio:5990, cantidad:1},
+  {icono:'⌨️', nombre:'Teclado mecánico', precio:7450, cantidad:1},
+  {icono:'☕', nombre:'Taza térmica', precio:1495, cantidad:2}
+];
+
+function pintarProductos() {
+  $('productos').innerHTML = productos.map((p, i) => `
+    <div class="producto">
+      <div class="icono" aria-hidden="true">${p.icono}</div>
+      <div>
+        <strong>${p.nombre}</strong>
+        <div class="cantidad">
+          <button type="button" data-i="${i}" data-d="-1" aria-label="Quitar una unidad de ${p.nombre}" ${p.cantidad <= 1 ? 'disabled' : ''}>−</button>
+          <span>${p.cantidad}</span>
+          <button type="button" data-i="${i}" data-d="1" aria-label="Añadir una unidad de ${p.nombre}" ${p.cantidad >= 10 ? 'disabled' : ''}>+</button>
+        </div>
+      </div>
+      <span>${euros(p.precio * p.cantidad)}</span>
+    </div>`).join('');
+}
+
+function calcular() {
+  const subtotal = productos.reduce((s, p) => s + p.precio * p.cantidad, 0);
+  let envio = Math.round(Number($('envio').value) * 100);
+  if (envio === 495 && subtotal >= 10000) envio = 0;
+  $('subtotal').textContent = euros(subtotal);
+  $('gastos').textContent = envio ? euros(envio) : 'Gratis';
+  $('total').textContent = euros(subtotal + envio);
+  $('pagar').textContent = 'Pagar ' + euros(subtotal + envio);
+}
+
+$('productos').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const {i, d} = b.dataset;
+  productos[i].cantidad += Number(d);
+  pintarProductos();
+  calcular();
+});
+$('envio').addEventListener('change', calcular);
+
+const soloDigitos = v => v.replace(/\D/g, '');
+
+$('numero').addEventListener('input', e => {
+  let n = soloDigitos(e.target.value);
+  const amex = /^3[47]/.test(n);
+  n = n.slice(0, amex ? 15 : 19);
+  e.target.value = amex
+    ? [n.slice(0,4), n.slice(4,10), n.slice(10)].filter(Boolean).join(' ')
+    : n.replace(/(.{4})(?=.)/g, '$1 ');
+  $('marca').textContent = amex ? 'AMEX' : /^4/.test(n) ? 'VISA' : /^(5[1-5]|2[2-7])/.test(n) ? 'Mastercard' : '';
+});
+
+$('caducidad').addEventListener('input', e => {
+  let n = soloDigitos(e.target.value).slice(0, 4);
+  if (n.length === 1 && n > '1') n = '0' + n;
+  e.target.value = n.length > 2 ? n.slice(0,2) + '/' + n.slice(2) : n;
+});
+
+$('cvc').addEventListener('input', e => e.target.value = soloDigitos(e.target.value));
+
+function luhn(n) {
+  let suma = 0;
+  [...n].reverse().forEach((c, i) => {
+    let d = Number(c);
+    if (i % 2) { d *= 2; if (d > 9) d -= 9; }
+    suma += d;
+  });
+  return suma % 10 === 0;
+}
+
+const reglas = {
+  correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'Escribe un correo válido',
+  telefono: v => /^\+?[\d\s-]{7,18}$/.test(v) || 'Escribe un teléfono válido',
+  cp: v => /^[A-Za-z0-9 -]{4,10}$/.test(v) || 'Código postal no válido',
+  numero: v => {
+    const n = soloDigitos(v);
+    return (n.length >= 13 && luhn(n)) || 'Número de tarjeta no válido';
+  },
+  caducidad: v => {
+    const m = v.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+    if (!m) return 'Usa el formato MM/AA';
+    // La tarjeta vale hasta el último día del mes indicado
+    return new Date(2000 + Number(m[2]), Number(m[1]), 1) > new Date() || 'La tarjeta ha caducado';
+  },
+  cvc: v => {
+    const largo = /^3[47]/.test(soloDigitos($('numero').value)) ? 4 : 3;
+    return v.length === largo || `El CVC debe tener ${largo} cifras`;
+  }
+};
+
+const campos = [...document.querySelectorAll('input[required]')];
+campos.forEach(c => {
+  const aviso = document.createElement('span');
+  aviso.className = 'error';
+  aviso.id = c.id + '-error';
+  c.closest('.campo').appendChild(aviso);
+  c.setAttribute('aria-describedby', aviso.id);
+  c.addEventListener('blur', () => validar(c));
+  c.addEventListener('input', () => { if (c.getAttribute('aria-invalid') === 'true') validar(c); });
+});
+
+function validar(c) {
+  const v = c.value.trim();
+  const r = !v ? 'Este campo es obligatorio' : reglas[c.id] ? reglas[c.id](v) : true;
+  c.setAttribute('aria-invalid', r !== true);
+  $(c.id + '-error').textContent = r === true ? '' : r;
+  return r === true;
+}
+
+$('formulario').addEventListener('submit', e => {
+  e.preventDefault();
+  const fallos = campos.filter(c => !validar(c));
+  if (fallos.length) { fallos[0].focus(); return; }
+
+  const total = $('total').textContent;
+  $('pagar').disabled = true;
+  $('pagar').textContent = 'Procesando…';
+
+  // Aquí iría la pasarela de pago. No se envían ni guardan datos.
+  setTimeout(() => {
+    $('mensaje').textContent = `Total: ${total}. Confirmación para ${$('correo').value.trim()}. No se ha cobrado nada ni enviado ningún correo.`;
+    $('formulario').reset();
+    $('formulario').hidden = true;
+    $('exito').hidden = false;
+    $('exito').focus();
+  }, 1200);
+});
+
+pintarProductos();
+calcular();
+</script>
+</body>
+</html>

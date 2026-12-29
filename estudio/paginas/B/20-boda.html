@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boda de Lucía y Mateo · 12 de junio de 2027</title>
+<!--
+  PARA PERSONALIZAR:
+  1. Cambia nombres, fechas, historia, programa y lugar (son datos de ejemplo).
+  2. Comprueba con el lugar cada dato de accesibilidad antes de publicarlo.
+  3. En el script, cambia CORREO_NOVIOS y los datos del evento de calendario.
+-->
+<style>
+  :root{--fondo:#fffaf5;--tarjeta:#fff;--texto:#2b2226;--acento:#7a2942;--borde:#8a747c;--foco:#1d4ed8;--error:#a40000}
+  html.contraste{--fondo:#000;--tarjeta:#000;--texto:#fff;--acento:#ffe45c;--borde:#fff;--foco:#5ce1ff;--error:#ff9c9c}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:1rem}
+  body{margin:0;background:var(--fondo);color:var(--texto);font:1.125rem/1.65 system-ui,sans-serif}
+  h1,h2,h3{font-family:Georgia,serif;line-height:1.25;color:var(--acento)}
+  h1{font-size:clamp(2.2rem,8vw,4rem);margin:.3em 0}
+  a{color:var(--acento);text-underline-offset:.2em}
+  :focus-visible{outline:4px solid var(--foco);outline-offset:3px}
+  .saltar{position:absolute;left:-999rem}
+  .saltar:focus{left:1rem;top:1rem;background:var(--tarjeta);padding:.75rem;z-index:2}
+  .barra,nav ul{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:.75rem;margin:0;list-style:none}
+  nav a{display:inline-block;padding:.5rem .75rem}
+  header{text-align:center;padding:2rem 1rem}
+  main{max-width:46rem;margin:auto;padding:0 1rem}
+  section{background:var(--tarjeta);border:1px solid var(--borde);border-radius:1rem;padding:1.5rem;margin:1.5rem 0}
+  button,.boton{font:inherit;min-height:3rem;padding:.5rem 1.1rem;border:2px solid var(--acento);border-radius:.5rem;background:var(--tarjeta);color:var(--acento);cursor:pointer;display:inline-block;text-decoration:none}
+  button[aria-pressed="true"],.principal{background:var(--acento);color:var(--fondo)}
+  .programa{padding-left:1.25rem}
+  .programa li{margin-bottom:1rem}
+  label,legend{font-weight:600}
+  input:not([type=radio]),textarea{display:block;width:100%;font:inherit;padding:.65rem;border:2px solid var(--borde);border-radius:.4rem;background:var(--tarjeta);color:var(--texto)}
+  .campo{margin-bottom:1.25rem}
+  fieldset{border:2px solid var(--borde);border-radius:.5rem}
+  .opcion{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:400}
+  .opcion input{width:1.4rem;height:1.4rem;accent-color:var(--acento)}
+  .ayuda{font-size:1rem;margin:.1rem 0 .4rem}
+  .error{color:var(--error);font-weight:700;margin:.25rem 0}
+  [aria-invalid="true"]{border-color:var(--error)!important}
+  #resumen-errores{border:3px solid var(--error);padding:1rem;margin-bottom:1rem}
+  svg{width:100%;height:auto;color:var(--texto)}
+  footer{text-align:center;padding:2rem 1rem}
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<div class="barra" role="group" aria-label="Opciones de lectura">
+  <button type="button" id="menos">Reducir letra</button>
+  <button type="button" id="mas">Aumentar letra</button>
+  <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+  <button type="button" id="leer" aria-pressed="false" hidden>Escuchar invitación</button>
+</div>
+
+<header>
+  <p>Nos casamos y queremos celebrarlo contigo</p>
+  <h1>Lucía y Mateo</h1>
+  <p><time datetime="2027-06-12T17:00:00+02:00">Sábado 12 de junio de 2027, a las 17:00 (hora peninsular de España)</time></p>
+  <p id="cuenta"></p>
+  <a class="boton principal" href="#confirmar">Confirmar asistencia</a>
+</header>
+
+<nav aria-label="Secciones de la invitación">
+  <ul>
+    <li><a href="#historia">Nuestra historia</a></li>
+    <li><a href="#programa">Programa</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#accesibilidad">Accesibilidad</a></li>
+    <li><a href="#confirmar">Confirmación</a></li>
+  </ul>
+</nav>
+
+<main id="contenido" tabindex="-1">
+  <section id="historia" aria-labelledby="t-historia">
+    <h2 id="t-historia">Nuestra historia</h2>
+    <h3>2019: un paraguas para dos</h3>
+    <p>Nos conocimos una tarde de lluvia a la salida de una librería. Mateo tenía paraguas; Lucía, la mejor conversación.</p>
+    <h3>2022: nuestra primera casa</h3>
+    <p>Nos mudamos juntos con muchas cajas, pocas sillas y una planta que, contra todo pronóstico, sigue viva.</p>
+    <h3>2026: el «sí»</h3>
+    <p>Mateo preparó un discurso frente al mar. Lucía dijo que sí antes de que pudiera terminarlo.</p>
+  </section>
+
+  <section id="programa" aria-labelledby="t-programa">
+    <h2 id="t-programa">Programa</h2>
+    <ol class="programa">
+      <li><strong><time datetime="17:00">17:00</time> · Ceremonia</strong><br>En el jardín principal.</li>
+      <li><strong><time datetime="18:00">18:00</time> · Cóctel</strong><br>En la terraza, con asientos disponibles.</li>
+      <li><strong><time datetime="20:00">20:00</time> · Cena</strong><br>En el salón. Indícanos tus alergias o necesidades.</li>
+      <li><strong><time datetime="22:30">22:30</time> · Baile</strong><br>Habrá una sala tranquila para descansar del ruido.</li>
+    </ol>
+    <button type="button" id="calendario">Guardar en mi calendario</button>
+  </section>
+
+  <section id="ubicacion" aria-labelledby="t-ubicacion">
+    <h2 id="t-ubicacion">Ubicación</h2>
+    <address><strong>Finca Los Olivos</strong> (lugar de ejemplo)<br>Camino de los Olivos, 12<br>45000 Toledo, España</address>
+    <svg viewBox="0 0 400 180" role="img" aria-labelledby="mapa-t mapa-d">
+      <title id="mapa-t">Croquis de llegada</title>
+      <desc id="mapa-d">Desde la carretera se toma el Camino de los Olivos. El aparcamiento queda a la izquierda, antes de la finca.</desc>
+      <g fill="none" stroke="currentColor" stroke-width="5"><path d="M20 150H380M180 150V55"/><rect x="145" y="15" width="70" height="40"/><rect x="70" y="80" width="60" height="40"/><path d="M130 100H180"/></g>
+      <g fill="currentColor" font-size="16"><text x="225" y="40">Finca</text><text x="72" y="72">Aparcamiento</text><text x="270" y="172">Carretera</text></g>
+    </svg>
+    <p>Cómo llegar: desde la carretera, toma el Camino de los Olivos. El aparcamiento está a la izquierda, antes de la entrada.</p>
+    <a href="https://www.openstreetmap.org/search?query=Toledo%2C%20Espa%C3%B1a">Ver la zona en OpenStreetMap (sale de esta página)</a>
+  </section>
+
+  <section id="accesibilidad" aria-labelledby="t-acceso">
+    <h2 id="t-acceso">Accesibilidad en la celebración</h2>
+    <ul>
+      <li>Entrada sin escalones y recorridos aptos para silla de ruedas.</li>
+      <li>Baño adaptado junto al salón.</li>
+      <li>Plazas de aparcamiento reservadas cerca de la entrada.</li>
+      <li>Se admiten perros guía y de asistencia.</li>
+      <li>Si necesitas intérprete de lengua de signos, bucle magnético, menú en braille u otro apoyo, pídelo en el formulario y lo consultaremos contigo.</li>
+    </ul>
+  </section>
+
+  <section id="confirmar" aria-labelledby="t-confirmar">
+    <h2 id="t-confirmar">Confirma tu asistencia</h2>
+    <p>Responde antes del 30 de abril de 2027. Los campos marcados como obligatorios deben completarse.</p>
+    <div id="resumen-errores" tabindex="-1" hidden></div>
+    <form id="formulario" novalidate>
+      <div class="campo">
+        <label for="nombre">Nombre y apellidos (obligatorio)</label>
+        <input id="nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre">
+        <p class="error" id="e-nombre" hidden></p>
+      </div>
+      <fieldset class="campo" id="grupo" aria-describedby="e-asiste">
+        <legend>¿Asistirás? (obligatorio)</legend>
+        <label class="opcion"><input type="radio" name="asiste" id="si" value="Sí, asistiré" required> Sí, asistiré</label>
+        <label class="opcion"><input type="radio" name="asiste" value="No podré asistir"> No podré asistir</label>
+        <p class="error" id="e-asiste" hidden></p>
+      </fieldset>
+      <div id="detalles">
+        <div class="campo">
+          <label for="personas">Número de personas, incluyéndote</label>
+          <input type="number" id="personas" name="personas" min="1" max="6" value="1" inputmode="numeric" aria-describedby="a-personas e-personas">
+          <p class="ayuda" id="a-personas">Entre 1 y 6.</p>
+          <p class="error" id="e-personas" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="necesidades">Alergias, menú o apoyos de accesibilidad (opcional)</label>
+          <textarea id="necesidades" name="necesidades" rows="4"></textarea>
+        </div>
+      </div>
+      <button class="principal" type="submit">Preparar mi respuesta</button>
+    </form>
+    <div id="resultado" tabindex="-1" hidden>
+      <h3>Falta un paso: envía tu respuesta</h3>
+      <p>Todavía no la hemos recibido. Ábrela en tu correo y pulsa «Enviar». Si no se abre, copia el texto y mándalo a <span id="destino"></span>.</p>
+      <label for="texto">Texto de tu respuesta</label>
+      <textarea id="texto" rows="6" readonly></textarea>
+      <p><a class="boton principal" id="enviar">Abrir en mi correo</a> <button type="button" id="copiar">Copiar texto</button></p>
+      <p id="estado" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer><p>Con cariño, Lucía y Mateo</p></footer>
+
+<script>
+const CORREO_NOVIOS = "novios@example.com";
+const $ = id => document.getElementById(id);
+const formulario = $("formulario");
+
+let letra = 100;
+function cambiarLetra(paso){
+  letra = Math.min(200, Math.max(90, letra + paso));
+  document.documentElement.style.fontSize = letra + "%";
+}
+$("mas").onclick = () => cambiarLetra(15);
+$("menos").onclick = () => cambiarLetra(-15);
+$("contraste").onclick = e => {
+  const activo = document.documentElement.classList.toggle("contraste");
+  e.currentTarget.setAttribute("aria-pressed", activo);
+};
+
+if ("speechSynthesis" in window) {
+  const boton = $("leer");
+  boton.hidden = false;
+  const parar = () => {
+    boton.textContent = "Escuchar invitación";
+    boton.setAttribute("aria-pressed", "false");
+  };
+  boton.onclick = () => {
+    if (boton.getAttribute("aria-pressed") === "true") { speechSynthesis.cancel(); parar(); return; }
+    const texto = [document.querySelector("header"), $("historia"), $("programa"), $("ubicacion"), $("accesibilidad")]
+      .map(n => n.innerText).join(". ");
+    const voz = new SpeechSynthesisUtterance(texto);
+    voz.lang = "es-ES";
+    voz.onend = voz.onerror = parar;
+    boton.textContent = "Detener lectura";
+    boton.setAttribute("aria-pressed", "true");
+    speechSynthesis.speak(voz);
+  };
+}
+
+const dias = Math.ceil((new Date("2027-06-12T17:00:00+02:00") - new Date()) / 86400000);
+if (dias > 1) $("cuenta").textContent = "Faltan " + dias + " días.";
+
+$("calendario").onclick = () => {
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Boda//ES","BEGIN:VEVENT",
+    "UID:boda-lucia-mateo-20270612@example.com","DTSTAMP:20270101T000000Z",
+    "DTSTART:20270612T150000Z","DTEND:20270612T235900Z",
+    "SUMMARY:Boda de Lucía y Mateo",
+    "LOCATION:Finca Los Olivos\\, Camino de los Olivos 12\\, Toledo",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const enlace = document.createElement("a");
+  enlace.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"}));
+  enlace.download = "boda-lucia-mateo.ics";
+  enlace.click();
+  setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
+};
+
+formulario.addEventListener("change", e => {
+  if (e.target.name === "asiste") $("detalles").hidden = !$("si").checked;
+});
+formulario.addEventListener("input", () => $("resultado").hidden = true);
+
+function marcar(id, control, mensaje){
+  $("e-" + id).textContent = mensaje;
+  $("e-" + id).hidden = !mensaje;
+  control.setAttribute("aria-invalid", Boolean(mensaje));
+}
+
+formulario.addEventListener("submit", e => {
+  e.preventDefault();
+  const datos = new FormData(formulario);
+  const nombre = datos.get("nombre").trim();
+  const asiste = datos.get("asiste");
+  const personas = Number(datos.get("personas"));
+  const va = $("si").checked;
+  const revisiones = [
+    ["nombre", $("nombre"), nombre ? "" : "Escribe tu nombre y apellidos.", "nombre"],
+    ["asiste", $("si"), asiste ? "" : "Indica si asistirás.", "si"],
+    ["personas", $("personas"), !va || (Number.isInteger(personas) && personas >= 1 && personas <= 6) ? "" : "Escribe un número entero entre 1 y 6.", "personas"]
+  ];
+  revisiones.forEach(([id, control, mensaje]) => marcar(id, control, mensaje));
+  const errores = revisiones.filter(r => r[2]);
+  const resumen = $("resumen-errores");
+  resumen.hidden = !errores.length;
+  if (errores.length) {
+    resumen.innerHTML = "<h3>Revisa estos campos</h3><ul>" +
+      errores.map(r => `<li><a href="#${r[3]}">${r[2]}</a></li>`).join("") + "</ul>";
+    $("resultado").hidden = true;
+    resumen.focus();
+    return;
+  }
+  let texto = `Nombre: ${nombre}\nRespuesta: ${asiste}`;
+  if (va) texto += `\nPersonas: ${personas}\nNecesidades: ${datos.get("necesidades").trim() || "Ninguna indicada"}`;
+  $("texto").value = texto;
+  $("destino").textContent = CORREO_NOVIOS;
+  $("enviar").href = `mailto:${CORREO_NOVIOS}?subject=${encodeURIComponent("Confirmación de boda: " + nombre)}&body=${encodeURIComponent(texto)}`;
+  $("estado").textContent = "";
+  $("resultado").hidden = false;
+  $("resultado").focus();
+});
+
+$("copiar").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("texto").value);
+    $("estado").textContent = "Texto copiado.";
+  } catch {
+    $("texto").select();
+    $("estado").textContent = "Texto seleccionado. Cópialo con el teclado o el menú.";
+  }
+};
+</script>
+</body>
+</html>

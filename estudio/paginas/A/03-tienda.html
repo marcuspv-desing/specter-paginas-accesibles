@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saque & Volea | Tienda de tenis</title>
+<style>
+  :root{--verde:#14452f;--lima:#d4f23a;--arcilla:#c8643b;--fondo:#f5f4ef;--texto:#1b1f1c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.4}
+  button,select{font:inherit;cursor:pointer}
+  header{position:sticky;top:0;z-index:5;background:var(--verde);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
+  .logo{font-weight:800;font-size:1.3rem}
+  .logo span{color:var(--lima)}
+  .btn{background:var(--lima);color:var(--verde);border:0;border-radius:30px;padding:10px 20px;font-weight:700;text-decoration:none;display:inline-block}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .hero{background:linear-gradient(120deg,var(--arcilla),#9d4526);color:#fff;padding:70px 5%;position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(2rem,6vw,3.8rem);max-width:650px;line-height:1.05;margin-bottom:14px}
+  .hero p{margin-bottom:24px;max-width:480px}
+  .hero svg{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:230px;opacity:.9}
+  @media(max-width:750px){.hero svg{display:none}}
+  main{padding:40px 5%;max-width:1300px;margin:auto}
+  .filtros{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin:18px 0 28px}
+  .grupo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{border:1px solid #bbb;background:#fff;border-radius:20px;padding:6px 14px}
+  .chip.activo{background:var(--verde);color:#fff;border-color:var(--verde)}
+  select{padding:7px 10px;border-radius:8px;border:1px solid #bbb;background:#fff}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+  .producto{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 14px #0001}
+  .imagen{height:190px;display:grid;place-items:center}
+  .imagen svg{width:140px;height:140px}
+  .info{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .info h3{font-size:1.05rem}
+  .precio{font-size:1.3rem;font-weight:800;color:var(--verde)}
+  .info select,.info .btn{width:100%}
+  .info .btn{margin-top:auto}
+  .velo{position:fixed;inset:0;background:#0007;z-index:8;opacity:0;visibility:hidden;transition:.25s}
+  aside{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:#fff;z-index:9;display:flex;flex-direction:column;padding:20px;transform:translateX(100%);visibility:hidden;transition:.25s}
+  body.abierto aside{transform:none;visibility:visible}
+  body.abierto .velo{opacity:1;visibility:visible}
+  .cab,.linea,.total{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .x{background:none;border:0;font-size:1.6rem}
+  #lista{flex:1;overflow:auto;margin:15px 0}
+  .linea{border-bottom:1px solid #eee;padding:12px 0}
+  .cant button{width:28px;height:28px;border:1px solid #ccc;background:#fff;border-radius:6px}
+  .cant span{display:inline-block;width:26px;text-align:center}
+  .total{font-size:1.25rem;font-weight:800;margin-bottom:6px}
+  #envio{font-size:.9rem;color:#666;margin-bottom:14px}
+  #aviso{margin-top:10px;font-size:.9rem;color:var(--arcilla)}
+  footer{background:var(--verde);color:#fff;text-align:center;padding:25px;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Saque<span>&amp;</span>Volea</div>
+  <button class="btn" id="abrir">Carrito (<span id="contador">0</span>)</button>
+</header>
+
+<section class="hero">
+  <h1>Tu mejor partido empieza aquí</h1>
+  <p>Zapatillas, ropa, raquetas y pelotas. Envío gratis a partir de 80 €.</p>
+  <a href="#tienda" class="btn">Ver productos</a>
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="46" fill="#d4f23a"/>
+    <path d="M17 18C45 35 45 65 17 82M83 18C55 35 55 65 83 82" fill="none" stroke="#fff" stroke-width="4"/>
+  </svg>
+</section>
+
+<main id="tienda">
+  <h2>Nuestros productos</h2>
+  <div class="filtros">
+    <div class="grupo" id="categorias"></div>
+    <div class="grupo">
+      <label for="talla">Talla:</label>
+      <select id="talla"></select>
+      <label for="orden">Ordenar:</label>
+      <select id="orden">
+        <option value="">Destacados</option>
+        <option value="asc">Precio: menor a mayor</option>
+        <option value="desc">Precio: mayor a menor</option>
+      </select>
+    </div>
+  </div>
+  <p id="resultado" aria-live="polite"></p>
+  <div class="rejilla" id="productos"></div>
+</main>
+
+<div class="velo" id="velo"></div>
+<aside aria-label="Carrito">
+  <div class="cab"><h2>Tu carrito</h2><button class="x" id="cerrar" aria-label="Cerrar">×</button></div>
+  <div id="lista"></div>
+  <div class="total"><span>Total</span><span id="total"></span></div>
+  <p id="envio"></p>
+  <button class="btn" id="pagar">Finalizar compra</button>
+  <p id="aviso" aria-live="polite"></p>
+</aside>
+
+<footer>© 2026 Saque &amp; Volea · Tienda de demostración</footer>
+
+<script>
+const calzado = ["39","40","41","42","43","44","45"];
+const ropa = ["XS","S","M","L","XL"];
+const productos = [
+  {id:1,n:"Zapatillas Arcilla Pro",c:"Zapatillas",p:119.95,t:calzado,i:"zapa",color:"#c8643b"},
+  {id:2,n:"Zapatillas Pista Rápida",c:"Zapatillas",p:94.90,t:calzado.slice(0,5),i:"zapa",color:"#2863a8"},
+  {id:3,n:"Camiseta Match",c:"Ropa",p:29.95,t:ropa,i:"camiseta",color:"#14452f"},
+  {id:4,n:"Polo Clásico",c:"Ropa",p:39.95,t:ropa.slice(1),i:"camiseta",color:"#7a3e8e"},
+  {id:5,n:"Pantalón corto Ace",c:"Ropa",p:32.50,t:ropa,i:"short",color:"#263445"},
+  {id:6,n:"Raqueta Control 300",c:"Raquetas",p:189.00,t:["Grip 1","Grip 2","Grip 3","Grip 4"],i:"raqueta",color:"#b3261e"},
+  {id:7,n:"Raqueta Junior 25",c:"Raquetas",p:49.90,t:["Grip 0"],i:"raqueta",color:"#d97a00"},
+  {id:8,n:"Bote de 4 pelotas",c:"Accesorios",p:8.95,t:["Única"],i:"pelota",color:"#8aa800"}
+];
+const iconos = {
+  zapa:'<path d="M10 62V38l18 3 10 12 40 10q14 4 12 13H10z"/><path d="M10 80h80" stroke-width="6"/><path d="M42 54l6-9M52 57l6-9" stroke="#fff" stroke-width="3"/>',
+  camiseta:'<path d="M32 15L10 30l10 18 10-5v43h40V43l10 5 10-18-22-15q-18 16-36 0z"/>',
+  short:'<path d="M25 20h50l9 60H57l-7-30-7 30H16z"/>',
+  raqueta:'<g fill="none" stroke-width="6"><ellipse cx="50" cy="34" rx="24" ry="29"/><path d="M50 63v32"/><path d="M38 12v44M50 6v56M62 12v44M28 24h44M27 36h46M30 48h40" stroke-width="1.5"/></g>',
+  pelota:'<circle cx="50" cy="50" r="35"/><path d="M25 26q28 24 0 48M75 26q-28 24 0 48" fill="none" stroke="#fff" stroke-width="4"/>'
+};
+
+const $ = s => document.querySelector(s);
+const euros = v => v.toLocaleString("es-ES",{style:"currency",currency:"EUR"});
+let categoria = "Todo";
+let carrito = [];
+
+$("#categorias").innerHTML = ["Todo",...new Set(productos.map(p=>p.c))]
+  .map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join("");
+
+function llenarTallas(){
+  const visibles = productos.filter(p=>categoria==="Todo"||p.c===categoria);
+  const tallas = [...new Set(visibles.flatMap(p=>p.t))];
+  $("#talla").innerHTML = '<option value="">Todas</option>' + tallas.map(t=>`<option>${t}</option>`).join("");
+}
+
+function pintar(){
+  const talla = $("#talla").value, orden = $("#orden").value;
+  const lista = productos.filter(p=>(categoria==="Todo"||p.c===categoria)&&(!talla||p.t.includes(talla)));
+  if(orden) lista.sort((a,b)=>orden==="asc"?a.p-b.p:b.p-a.p);
+  document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("activo",b.dataset.c===categoria));
+  $("#resultado").textContent = lista.length + (lista.length===1?" producto":" productos");
+  $("#productos").innerHTML = lista.map(p=>`
+    <article class="producto">
+      <div class="imagen" style="background:${p.color}18">
+        <svg viewBox="0 0 100 100" fill="${p.color}" stroke="${p.color}" aria-hidden="true">${iconos[p.i]}</svg>
+      </div>
+      <div class="info">
+        <h3>${p.n}</h3>
+        <div class="precio">${euros(p.p)}</div>
+        <select id="t${p.id}" aria-label="Talla de ${p.n}">
+          ${p.t.length>1?'<option value="">Elige talla</option>':""}
+          ${p.t.map(t=>`<option ${t===talla?"selected":""}>${t}</option>`).join("")}
+        </select>
+        <button class="btn" data-add="${p.id}">Añadir al carrito</button>
+      </div>
+    </article>`).join("");
+}
+
+function pintarCarrito(){
+  $("#lista").innerHTML = carrito.length ? carrito.map((l,i)=>`
+    <div class="linea">
+      <div><strong>${l.p.n}</strong><br><small>Talla: ${l.talla} · ${euros(l.p.p)}</small></div>
+      <div class="cant">
+        <button data-i="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${l.q}</span><button data-i="${i}" data-d="1" aria-label="Añadir uno">+</button>
+      </div>
+    </div>`).join("") : "<p>Tu carrito está vacío.</p>";
+  const total = carrito.reduce((s,l)=>s+Math.round(l.p.p*100)*l.q,0)/100;
+  $("#contador").textContent = carrito.reduce((s,l)=>s+l.q,0);
+  $("#total").textContent = euros(total);
+  $("#envio").textContent = !total ? "" : total>=80 ? "¡Tienes envío gratis!" : `Te faltan ${euros(80-total)} para el envío gratis (gastos de envío no incluidos).`;
+  $("#pagar").disabled = !carrito.length;
+}
+
+const abrir = v => document.body.classList.toggle("abierto",v);
+
+$("#categorias").onclick = e => {
+  if(!e.target.dataset.c) return;
+  categoria = e.target.dataset.c;
+  llenarTallas(); pintar();
+};
+$("#talla").onchange = $("#orden").onchange = pintar;
+
+$("#productos").onclick = e => {
+  const id = +e.target.dataset.add;
+  if(!id) return;
+  const sel = $("#t"+id);
+  if(!sel.value){ sel.setCustomValidity("Elige una talla"); sel.reportValidity(); sel.onchange=()=>sel.setCustomValidity(""); return; }
+  const linea = carrito.find(l=>l.p.id===id && l.talla===sel.value);
+  if(linea) linea.q++;
+  else carrito.push({p:productos.find(p=>p.id===id),talla:sel.value,q:1});
+  $("#aviso").textContent = "";
+  pintarCarrito(); abrir(true);
+};
+
+$("#lista").onclick = e => {
+  const {i,d} = e.target.dataset;
+  if(i===undefined) return;
+  carrito[i].q += +d;
+  if(!carrito[i].q) carrito.splice(i,1);
+  pintarCarrito();
+};
+
+$("#abrir").onclick = () => abrir(true);
+$("#cerrar").onclick = $("#velo").onclick = () => abrir(false);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") abrir(false); });
+$("#pagar").onclick = () => $("#aviso").textContent = "Esto es una demostración: aquí se conectaría la pasarela de pago.";
+
+llenarTallas();
+pintar();
+pintarCarrito();
+</script>
+</body>
+</html>

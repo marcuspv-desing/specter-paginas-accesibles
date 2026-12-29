@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto | Despacho de abogados [Nombre del despacho]</title>
+<style>
+  :root { --azul:#14304f; --texto:#1b1b1b; --fondo:#f6f5f2; --error:#a4101c; --ok:#14603a; --foco:#b35c00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:1.0625rem; line-height:1.6; color:var(--texto); background:var(--fondo); }
+  a { color:var(--azul); }
+  :focus-visible { outline:3px solid var(--foco); outline-offset:3px; }
+  .saltar { position:absolute; left:-999rem; background:#fff; padding:.75rem 1rem; }
+  .saltar:focus { left:1rem; top:1rem; z-index:1; }
+  header { background:var(--azul); color:#fff; padding:1.5rem 1rem; }
+  header p, main, footer { max-width:64rem; margin:0 auto; }
+  header p { font-size:1.4rem; font-family:Georgia,serif; }
+  main { padding:2rem 1rem; }
+  h1, h2 { font-family:Georgia,serif; color:var(--azul); line-height:1.25; }
+  .columnas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:2rem; align-items:start; }
+  section { background:#fff; border:1px solid #c9c6bd; border-radius:.5rem; padding:1.5rem; }
+  .campo { margin-bottom:1.25rem; }
+  label { display:block; font-weight:600; }
+  input, select, textarea { width:100%; font:inherit; padding:.65rem; border:2px solid #626262; border-radius:.3rem; background:#fff; color:inherit; }
+  textarea { min-height:9rem; resize:vertical; }
+  .casilla { display:flex; gap:.75rem; align-items:flex-start; }
+  .casilla input { width:1.5rem; height:1.5rem; flex:none; }
+  .casilla label { font-weight:400; }
+  [aria-invalid="true"] { border-color:var(--error); }
+  .error { display:block; color:var(--error); font-weight:600; }
+  .ayuda { display:block; font-size:.95rem; color:#4a4a4a; }
+  button { font:inherit; font-weight:700; background:var(--azul); color:#fff; border:2px solid var(--azul); border-radius:.3rem; padding:.75rem 1.5rem; min-height:2.75rem; cursor:pointer; }
+  button:hover { background:#0b1d31; }
+  #estado:not(:empty) { margin-top:1rem; padding:1rem; border:2px solid var(--ok); color:var(--ok); border-radius:.3rem; }
+  address { font-style:normal; }
+  dt { font-weight:700; }
+  dd { margin:0 0 1rem; }
+  footer { padding:1rem; }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+<header><p>[Nombre del despacho] · Abogados</p></header>
+
+<main id="contenido" tabindex="-1">
+  <h1>Contacto</h1>
+  <p>Cuéntenos su caso mediante el formulario, llámenos o visítenos.</p>
+
+  <div class="columnas">
+    <section aria-labelledby="t-form">
+      <h2 id="t-form">Envíenos su consulta</h2>
+      <p>Los campos son obligatorios salvo que se indique que son opcionales. No incluya datos especialmente sensibles.</p>
+
+      <noscript><p>Para contactarnos sin JavaScript, escriba a contacto@example.com.</p></noscript>
+
+      <form id="formulario" novalidate hidden>
+        <div class="campo">
+          <label for="nombre">Nombre y apellidos</label>
+          <input id="nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre">
+          <span class="error" id="e-nombre"></span>
+        </div>
+        <div class="campo">
+          <label for="email">Correo electrónico</label>
+          <span class="ayuda" id="a-email">Ejemplo: nombre@dominio.es</span>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="a-email e-email">
+          <span class="error" id="e-email"></span>
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono (opcional)</label>
+          <input id="telefono" name="telefono" type="tel" autocomplete="tel">
+        </div>
+        <div class="campo">
+          <label for="area">Área de consulta</label>
+          <select id="area" name="area" required aria-describedby="e-area">
+            <option value="">Seleccione una opción</option>
+            <option>Civil</option>
+            <option>Penal</option>
+            <option>Laboral</option>
+            <option>Familia</option>
+            <option>Mercantil</option>
+            <option>Otra</option>
+          </select>
+          <span class="error" id="e-area"></span>
+        </div>
+        <div class="campo">
+          <label for="mensaje">Su consulta</label>
+          <textarea id="mensaje" name="mensaje" required aria-describedby="e-mensaje"></textarea>
+          <span class="error" id="e-mensaje"></span>
+        </div>
+        <div class="campo">
+          <div class="casilla">
+            <input id="privacidad" name="privacidad" type="checkbox" required aria-describedby="a-priv e-privacidad">
+            <label for="privacidad">He leído la información sobre protección de datos y acepto el tratamiento de mis datos.</label>
+          </div>
+          <span class="ayuda" id="a-priv">Responsable: [Nombre del despacho]. Finalidad: atender su consulta. Puede ejercer sus derechos escribiendo a contacto@example.com.</span>
+          <span class="error" id="e-privacidad"></span>
+        </div>
+        <button type="submit">Preparar correo</button>
+        <p class="ayuda">Se abrirá su programa de correo con el mensaje preparado. Deberá pulsar «Enviar» allí.</p>
+      </form>
+      <div id="estado" role="status"></div>
+    </section>
+
+    <section aria-labelledby="t-oficina">
+      <h2 id="t-oficina">Nuestra oficina</h2>
+      <dl>
+        <dt>Dirección</dt>
+        <dd><address>[Calle y número, planta]<br>[Código postal y ciudad]</address></dd>
+        <dt>Teléfono</dt>
+        <dd><a href="tel:+34900000000">900 000 000</a></dd>
+        <dt>Correo electrónico</dt>
+        <dd><a href="mailto:contacto@example.com">contacto@example.com</a></dd>
+        <dt>Horario</dt>
+        <dd>Lunes a jueves: de 9:00 a 18:00<br>Viernes: de 9:00 a 14:00</dd>
+        <dt>Accesibilidad de la oficina</dt>
+        <dd>[Indique acceso sin escalones, ascensor, aseo adaptado y otros apoyos disponibles]</dd>
+      </dl>
+      <p>Si necesita alguna adaptación para su visita, avísenos con antelación.</p>
+    </section>
+  </div>
+</main>
+
+<footer><small>[Nombre del despacho]</small></footer>
+
+<script>
+  const form = document.getElementById('formulario');
+  const estado = document.getElementById('estado');
+  const mensajes = {
+    nombre: 'Escriba su nombre y apellidos.',
+    email: 'Escriba un correo válido, como nombre@dominio.es.',
+    area: 'Seleccione un área de consulta.',
+    mensaje: 'Escriba su consulta.',
+    privacidad: 'Debe aceptar el tratamiento de datos.'
+  };
+  form.hidden = false;
+
+  function validar(campo) {
+    const vacio = campo.type !== 'checkbox' && !campo.value.trim();
+    const valido = campo.checkValidity() && !vacio;
+    campo.setAttribute('aria-invalid', String(!valido));
+    document.getElementById('e-' + campo.id).textContent = valido ? '' : 'Error: ' + mensajes[campo.id];
+    return valido;
+  }
+
+  form.addEventListener('input', e => {
+    estado.textContent = '';
+    if (e.target.getAttribute('aria-invalid') === 'true') validar(e.target);
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const erroneos = [...form.querySelectorAll('[required]')].filter(c => !validar(c));
+    if (erroneos.length) { erroneos[0].focus(); return; }
+    const d = new FormData(form);
+    const cuerpo = `Nombre: ${d.get('nombre')}\nCorreo: ${d.get('email')}\nTeléfono: ${d.get('telefono')}\n\n${d.get('mensaje')}`;
+    location.href = 'mailto:contacto@example.com?subject=' +
+      encodeURIComponent('Consulta: ' + d.get('area')) + '&body=' + encodeURIComponent(cuerpo);
+    estado.textContent = 'Correo preparado, todavía no enviado. Envíelo desde su programa de correo. Si no se ha abierto, escriba a contacto@example.com.';
+  });
+</script>
+</body>
+</html>

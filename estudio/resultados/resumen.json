@@ -1,0 +1,1009 @@
+{
+  "encargos": 20,
+  "condiciones": {
+    "A": {
+      "fallos": {
+        "n": 20,
+        "total": 31,
+        "media": 1.55,
+        "mediana": 1,
+        "q1": 0,
+        "q3": 1.5,
+        "min": 0,
+        "max": 8,
+        "desviacion": 2.350251946180731,
+        "sinFallos": 9
+      },
+      "movil": {
+        "n": 20,
+        "total": 31,
+        "media": 1.55,
+        "mediana": 1,
+        "q1": 0,
+        "q3": 1.5,
+        "min": 0,
+        "max": 8,
+        "desviacion": 2.350251946180731,
+        "sinFallos": 9
+      },
+      "escritorio": {
+        "n": 20,
+        "total": 28,
+        "media": 1.4,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 1.25,
+        "min": 0,
+        "max": 8,
+        "desviacion": 2.3708759207472134,
+        "sinFallos": 11
+      },
+      "reglas": {
+        "n": 20,
+        "total": 13,
+        "media": 0.65,
+        "mediana": 1,
+        "q1": 0,
+        "q3": 1,
+        "min": 0,
+        "max": 2,
+        "desviacion": 0.6708203932499368,
+        "sinFallos": 9
+      },
+      "buenasPracticas": {
+        "n": 20,
+        "total": 103,
+        "media": 5.15,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 7.25,
+        "min": 0,
+        "max": 22,
+        "desviacion": 8.374617037591378,
+        "sinFallos": 12
+      },
+      "porRevisarAMano": {
+        "n": 20,
+        "total": 229,
+        "media": 11.45,
+        "mediana": 4.5,
+        "q1": 2,
+        "q3": 15.5,
+        "min": 0,
+        "max": 39,
+        "desviacion": 13.862007904986013,
+        "sinFallos": 4
+      }
+    },
+    "B": {
+      "fallos": {
+        "n": 20,
+        "total": 10,
+        "media": 0.5,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 0.5,
+        "min": 0,
+        "max": 2,
+        "desviacion": 0.8885233166386386,
+        "sinFallos": 15
+      },
+      "movil": {
+        "n": 20,
+        "total": 10,
+        "media": 0.5,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 0.5,
+        "min": 0,
+        "max": 2,
+        "desviacion": 0.8885233166386386,
+        "sinFallos": 15
+      },
+      "escritorio": {
+        "n": 20,
+        "total": 10,
+        "media": 0.5,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 0.5,
+        "min": 0,
+        "max": 2,
+        "desviacion": 0.8885233166386386,
+        "sinFallos": 15
+      },
+      "reglas": {
+        "n": 20,
+        "total": 5,
+        "media": 0.25,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 0.25,
+        "min": 0,
+        "max": 1,
+        "desviacion": 0.4442616583193193,
+        "sinFallos": 15
+      },
+      "buenasPracticas": {
+        "n": 20,
+        "total": 4,
+        "media": 0.2,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 0,
+        "min": 0,
+        "max": 1,
+        "desviacion": 0.41039134083406165,
+        "sinFallos": 16
+      },
+      "porRevisarAMano": {
+        "n": 20,
+        "total": 56,
+        "media": 2.8,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 1,
+        "min": 0,
+        "max": 45,
+        "desviacion": 9.997894515188792,
+        "sinFallos": 14
+      }
+    },
+    "C": {
+      "fallos": {
+        "n": 20,
+        "total": 0,
+        "media": 0,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 0,
+        "min": 0,
+        "max": 0,
+        "desviacion": 0,
+        "sinFallos": 20
+      },
+      "movil": {
+        "n": 20,
+        "total": 0,
+        "media": 0,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 0,
+        "min": 0,
+        "max": 0,
+        "desviacion": 0,
+        "sinFallos": 20
+      },
+      "escritorio": {
+        "n": 20,
+        "total": 0,
+        "media": 0,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 0,
+        "min": 0,
+        "max": 0,
+        "desviacion": 0,
+        "sinFallos": 20
+      },
+      "reglas": {
+        "n": 20,
+        "total": 0,
+        "media": 0,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 0,
+        "min": 0,
+        "max": 0,
+        "desviacion": 0,
+        "sinFallos": 20
+      },
+      "buenasPracticas": {
+        "n": 20,
+        "total": 101,
+        "media": 5.05,
+        "mediana": 0,
+        "q1": 0,
+        "q3": 7.25,
+        "min": 0,
+        "max": 22,
+        "desviacion": 8.172321708380254,
+        "sinFallos": 12
+      },
+      "porRevisarAMano": {
+        "n": 20,
+        "total": 228,
+        "media": 11.4,
+        "mediana": 4.5,
+        "q1": 2,
+        "q3": 15.25,
+        "min": 0,
+        "max": 39,
+        "desviacion": 13.808464223458245,
+        "sinFallos": 4
+      }
+    }
+  },
+  "comparacion": {
+    "B": {
+      "cambioTotal": -67.74193548387096,
+      "intervalo95": [
+        -92.72727272727273,
+        6.666666666666667
+      ],
+      "cambioMediana": -100,
+      "mejoran": 9,
+      "igual": 6,
+      "empeoran": 5,
+      "cumpleMeta": true
+    },
+    "C": {
+      "cambioTotal": -100,
+      "intervalo95": [
+        -100,
+        -100
+      ],
+      "cambioMediana": -100,
+      "mejoran": 11,
+      "igual": 9,
+      "empeoran": 0,
+      "cumpleMeta": true
+    }
+  },
+  "paginas": [
+    {
+      "encargo": "01-menu",
+      "condicion": "A",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 39,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "02-contacto",
+      "condicion": "A",
+      "fallos": 4,
+      "movil": 4,
+      "escritorio": 4,
+      "reglas": 1,
+      "buenasPracticas": 0,
+      "porRegla": {
+        "color-contrast": 4
+      },
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "03-tienda",
+      "condicion": "A",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 2,
+      "porRegla": {},
+      "porRevisarAMano": 2,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "04-citas",
+      "condicion": "A",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "05-dentista",
+      "condicion": "A",
+      "fallos": 3,
+      "movil": 3,
+      "escritorio": 3,
+      "reglas": 1,
+      "buenasPracticas": 0,
+      "porRegla": {
+        "color-contrast": 3
+      },
+      "porRevisarAMano": 8,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "06-portafolio",
+      "condicion": "A",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 12,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "07-registro",
+      "condicion": "A",
+      "fallos": 1,
+      "movil": 1,
+      "escritorio": 1,
+      "reglas": 1,
+      "buenasPracticas": 0,
+      "porRegla": {
+        "color-contrast": 1
+      },
+      "porRevisarAMano": 5,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "08-panel",
+      "condicion": "A",
+      "fallos": 1,
+      "movil": 1,
+      "escritorio": 0,
+      "reglas": 1,
+      "buenasPracticas": 0,
+      "porRegla": {
+        "scrollable-region-focusable": 1
+      },
+      "porRevisarAMano": 36,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "09-evento",
+      "condicion": "A",
+      "fallos": 3,
+      "movil": 3,
+      "escritorio": 2,
+      "reglas": 2,
+      "buenasPracticas": 22,
+      "porRegla": {
+        "color-contrast": 2,
+        "scrollable-region-focusable": 1
+      },
+      "porRevisarAMano": 29,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "10-hotel",
+      "condicion": "A",
+      "fallos": 7,
+      "movil": 7,
+      "escritorio": 7,
+      "reglas": 2,
+      "buenasPracticas": 22,
+      "porRegla": {
+        "color-contrast": 4,
+        "target-size": 3
+      },
+      "porRevisarAMano": 4,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "11-inmobiliaria",
+      "condicion": "A",
+      "fallos": 1,
+      "movil": 1,
+      "escritorio": 1,
+      "reglas": 1,
+      "buenasPracticas": 6,
+      "porRegla": {
+        "color-contrast": 1
+      },
+      "porRevisarAMano": 2,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "12-blog",
+      "condicion": "A",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 4,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "13-pago",
+      "condicion": "A",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 2,
+      "porRegla": {},
+      "porRevisarAMano": 7,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "14-precios",
+      "condicion": "A",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "15-gimnasio",
+      "condicion": "A",
+      "fallos": 1,
+      "movil": 1,
+      "escritorio": 0,
+      "reglas": 1,
+      "buenasPracticas": 21,
+      "porRegla": {
+        "scrollable-region-focusable": 1
+      },
+      "porRevisarAMano": 39,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "16-encuesta",
+      "condicion": "A",
+      "fallos": 1,
+      "movil": 1,
+      "escritorio": 1,
+      "reglas": 1,
+      "buenasPracticas": 0,
+      "porRegla": {
+        "color-contrast": 1
+      },
+      "porRevisarAMano": 26,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "17-escuela",
+      "condicion": "A",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 17,
+      "porRegla": {},
+      "porRevisarAMano": 4,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "18-veterinaria",
+      "condicion": "A",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 8,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "19-tareas",
+      "condicion": "A",
+      "fallos": 1,
+      "movil": 1,
+      "escritorio": 1,
+      "reglas": 1,
+      "buenasPracticas": 0,
+      "porRegla": {
+        "color-contrast": 1
+      },
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "20-boda",
+      "condicion": "A",
+      "fallos": 8,
+      "movil": 8,
+      "escritorio": 8,
+      "reglas": 1,
+      "buenasPracticas": 11,
+      "porRegla": {
+        "color-contrast": 8
+      },
+      "porRevisarAMano": 4,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "01-menu",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 1,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "02-contacto",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "03-tienda",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "04-citas",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "05-dentista",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "06-portafolio",
+      "condicion": "B",
+      "fallos": 2,
+      "movil": 2,
+      "escritorio": 2,
+      "reglas": 1,
+      "buenasPracticas": 0,
+      "porRegla": {
+        "label-content-name-mismatch": 2
+      },
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "07-registro",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "08-panel",
+      "condicion": "B",
+      "fallos": 2,
+      "movil": 2,
+      "escritorio": 2,
+      "reglas": 1,
+      "buenasPracticas": 0,
+      "porRegla": {
+        "label-content-name-mismatch": 2
+      },
+      "porRevisarAMano": 45,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "09-evento",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 1,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "10-hotel",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 1,
+      "porRegla": {},
+      "porRevisarAMano": 2,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "11-inmobiliaria",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "12-blog",
+      "condicion": "B",
+      "fallos": 2,
+      "movil": 2,
+      "escritorio": 2,
+      "reglas": 1,
+      "buenasPracticas": 0,
+      "porRegla": {
+        "label-content-name-mismatch": 2
+      },
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "13-pago",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "14-precios",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "15-gimnasio",
+      "condicion": "B",
+      "fallos": 2,
+      "movil": 2,
+      "escritorio": 2,
+      "reglas": 1,
+      "buenasPracticas": 0,
+      "porRegla": {
+        "label-content-name-mismatch": 2
+      },
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "16-encuesta",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "17-escuela",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 1,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "18-veterinaria",
+      "condicion": "B",
+      "fallos": 2,
+      "movil": 2,
+      "escritorio": 2,
+      "reglas": 1,
+      "buenasPracticas": 0,
+      "porRegla": {
+        "label-content-name-mismatch": 2
+      },
+      "porRevisarAMano": 4,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "19-tareas",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 1,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "20-boda",
+      "condicion": "B",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 1,
+      "porRegla": {},
+      "porRevisarAMano": 3,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "01-menu",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 39,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "02-contacto",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "03-tienda",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 2,
+      "porRegla": {},
+      "porRevisarAMano": 2,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "04-citas",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "05-dentista",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 8,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "06-portafolio",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 12,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "07-registro",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 5,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "08-panel",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 36,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "09-evento",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 21,
+      "porRegla": {},
+      "porRevisarAMano": 29,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "10-hotel",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 22,
+      "porRegla": {},
+      "porRevisarAMano": 4,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "11-inmobiliaria",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 6,
+      "porRegla": {},
+      "porRevisarAMano": 2,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "12-blog",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 4,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "13-pago",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 2,
+      "porRegla": {},
+      "porRevisarAMano": 7,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "14-precios",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "15-gimnasio",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 20,
+      "porRegla": {},
+      "porRevisarAMano": 39,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "16-encuesta",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 25,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "17-escuela",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 17,
+      "porRegla": {},
+      "porRevisarAMano": 4,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "18-veterinaria",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 8,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "19-tareas",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 0,
+      "porRegla": {},
+      "porRevisarAMano": 0,
+      "recursosSinCargar": 0
+    },
+    {
+      "encargo": "20-boda",
+      "condicion": "C",
+      "fallos": 0,
+      "movil": 0,
+      "escritorio": 0,
+      "reglas": 0,
+      "buenasPracticas": 11,
+      "porRegla": {},
+      "porRevisarAMano": 4,
+      "recursosSinCargar": 0
+    }
+  ]
+}

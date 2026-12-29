@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Dental Sonrisa Clara | Agenda tu cita</title>
+<meta name="description" content="Consultorio dental con atención accesible: servicios, equipo, opiniones y citas en línea.">
+<style>
+  :root{--bg:#fff;--fg:#16232e;--muted:#43535f;--pri:#005f73;--pri-fg:#fff;--soft:#eef7f8;--card:#fff;--line:#6b7f8c;--focus:#b45309;--err:#a3000b}
+  :root.contraste{--bg:#000;--fg:#fff;--muted:#fff;--pri:#ffe600;--pri-fg:#000;--soft:#000;--card:#000;--line:#fff;--focus:#00e5ff;--err:#ff9d9d}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:1rem}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.125rem;line-height:1.6;background:var(--bg);color:var(--fg)}
+  a{color:var(--pri)}
+  :focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+  .saltar{position:absolute;left:1rem;top:-10rem;background:var(--pri);color:var(--pri-fg);padding:.75rem 1rem;z-index:10}
+  .saltar:focus{top:1rem}
+  .wrap{width:min(70rem,100% - 2rem);margin-inline:auto}
+  header{border-bottom:2px solid var(--line);padding:1rem 0}
+  header .wrap{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+  .logo{font-weight:800;font-size:1.4rem}
+  nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;list-style:none;margin:0;padding:0}
+  nav a{display:inline-block;padding:.6rem 0}
+  .herramientas{display:flex;flex-wrap:wrap;gap:.5rem}
+  button,.btn{font:inherit;font-weight:700;min-height:48px;padding:.6rem 1.2rem;border:2px solid var(--pri);border-radius:.5rem;background:var(--card);color:var(--pri);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+  .primario{background:var(--pri);color:var(--pri-fg)}
+  section{padding:3.5rem 0}
+  .alt{background:var(--soft)}
+  h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:0 0 1rem}
+  h2{font-size:2rem;line-height:1.2;margin-top:0}
+  .rejilla{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));list-style:none;padding:0;margin:0}
+  .tarjeta{background:var(--card);border:2px solid var(--line);border-radius:.75rem;padding:1.5rem}
+  .tarjeta h3{margin:.25rem 0}
+  .avatar{width:5rem;height:5rem;border-radius:50%;background:var(--pri);color:var(--pri-fg);display:grid;place-items:center;font-weight:800;font-size:1.5rem}
+  blockquote{margin:0}
+  figure{margin:0}
+  figcaption{margin-top:.75rem;font-weight:700}
+  dialog{width:min(34rem,100% - 2rem);border:3px solid var(--pri);border-radius:.75rem;padding:1.5rem;background:var(--bg);color:var(--fg)}
+  dialog::backdrop{background:rgba(0,0,0,.65)}
+  label{display:block;font-weight:700;margin-top:1rem}
+  input:not([type=checkbox]),select,textarea{width:100%;font:inherit;padding:.6rem;min-height:48px;border:2px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg)}
+  [aria-invalid=true]{border-color:var(--err)!important;border-width:4px!important}
+  .error{color:var(--err);font-weight:700;margin:.25rem 0 0}
+  .casilla{display:flex;gap:.75rem;align-items:center;min-height:48px}
+  .casilla input{width:1.5rem;height:1.5rem;flex:none}
+  .acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+  footer{border-top:2px solid var(--line);padding:2rem 0}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<header>
+  <div class="wrap">
+    <div class="logo"><span aria-hidden="true">🦷</span> Sonrisa Clara</div>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#accesibilidad">Accesibilidad</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="herramientas" role="group" aria-label="Opciones de lectura">
+      <button type="button" id="menor" aria-label="A− reducir tamaño del texto">A−</button>
+      <button type="button" id="mayor" aria-label="A+ aumentar tamaño del texto">A+</button>
+      <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <section class="alt" aria-labelledby="t-inicio">
+    <div class="wrap">
+      <h1 id="t-inicio">Cuidamos tu sonrisa, a tu ritmo</h1>
+      <p>Atención dental para toda la familia, con explicaciones claras y apoyo para personas con discapacidad.</p>
+      <button type="button" class="primario" data-agendar aria-haspopup="dialog">Agendar cita</button>
+    </div>
+  </section>
+
+  <section id="servicios" aria-labelledby="t-serv">
+    <div class="wrap">
+      <h2 id="t-serv">Servicios</h2>
+      <ul class="rejilla">
+        <li class="tarjeta"><h3>Limpieza dental</h3><p>Retiramos sarro y placa, y te enseñamos a cuidar tus encías.</p></li>
+        <li class="tarjeta"><h3>Resinas</h3><p>Reparamos caries y fracturas con material del color de tu diente.</p></li>
+        <li class="tarjeta"><h3>Ortodoncia</h3><p>Brackets y alineadores para acomodar tus dientes.</p></li>
+        <li class="tarjeta"><h3>Endodoncia</h3><p>Tratamiento del nervio para conservar el diente y quitar el dolor.</p></li>
+        <li class="tarjeta"><h3>Implantes</h3><p>Reemplazo fijo de dientes perdidos.</p></li>
+        <li class="tarjeta"><h3>Odontopediatría</h3><p>Atención paciente y amable para niñas y niños.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="equipo" class="alt" aria-labelledby="t-equipo">
+    <div class="wrap">
+      <h2 id="t-equipo">Nuestro equipo</h2>
+      <ul class="rejilla">
+        <li class="tarjeta"><div class="avatar" aria-hidden="true">LM</div><h3>Dra. Laura Méndez</h3><p>Odontología general y atención a pacientes con discapacidad.</p></li>
+        <li class="tarjeta"><div class="avatar" aria-hidden="true">CR</div><h3>Dr. Carlos Ruiz</h3><p>Especialista en ortodoncia.</p></li>
+        <li class="tarjeta"><div class="avatar" aria-hidden="true">AT</div><h3>Dra. Ana Torres</h3><p>Especialista en odontopediatría.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="opiniones" aria-labelledby="t-op">
+    <div class="wrap">
+      <h2 id="t-op">Opiniones de pacientes</h2>
+      <p><em>Opiniones de ejemplo.</em></p>
+      <ul class="rejilla">
+        <li class="tarjeta"><figure><blockquote><p>«Me explicaron cada paso antes de hacerlo. Me sentí tranquila.»</p></blockquote><figcaption>María G.</figcaption></figure></li>
+        <li class="tarjeta"><figure><blockquote><p>«Entré con mi silla de ruedas sin ningún problema.»</p></blockquote><figcaption>Jorge P.</figcaption></figure></li>
+        <li class="tarjeta"><figure><blockquote><p>«Tuvieron mucha paciencia con mi hijo.»</p></blockquote><figcaption>Sofía L.</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="accesibilidad" class="alt" aria-labelledby="t-acc">
+    <div class="wrap">
+      <h2 id="t-acc">Accesibilidad en el consultorio</h2>
+      <ul>
+        <li>Entrada sin escalones y baño adaptado.</li>
+        <li>Intérprete de Lengua de Señas Mexicana con cita previa.</li>
+        <li>Perros guía y de servicio bienvenidos.</li>
+        <li>Citas en horarios tranquilos para personas con sensibilidad sensorial.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contacto" aria-labelledby="t-con">
+    <div class="wrap">
+      <h2 id="t-con">Contacto y horario</h2>
+      <address>
+        Av. Ejemplo 123, Col. Centro, Ciudad de México<br>
+        Teléfono: <a href="tel:+525500000000">55 0000 0000</a><br>
+        Correo: <a href="mailto:citas@sonrisaclara.example">citas@sonrisaclara.example</a>
+      </address>
+      <p>Lunes a viernes de 9:00 a 19:00. Sábados de 9:00 a 14:00.</p>
+      <button type="button" class="primario" data-agendar aria-haspopup="dialog">Agendar cita</button>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="anio"></span> Clínica Dental Sonrisa Clara</div></footer>
+
+<dialog id="dialogo" aria-labelledby="t-dlg">
+  <h2 id="t-dlg">Agendar cita</h2>
+  <form id="form" novalidate>
+    <p>Los campos con «obligatorio» deben llenarse.</p>
+
+    <label for="nombre">Nombre completo (obligatorio)</label>
+    <input id="nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre">
+    <p class="error" id="e-nombre"></p>
+
+    <label for="tel">Teléfono, 10 dígitos (obligatorio)</label>
+    <input id="tel" name="tel" type="tel" autocomplete="tel" required aria-describedby="e-tel">
+    <p class="error" id="e-tel"></p>
+
+    <label for="servicio">Servicio</label>
+    <select id="servicio" name="servicio">
+      <option>Revisión general</option><option>Limpieza dental</option><option>Resinas</option><option>Ortodoncia</option><option>Endodoncia</option><option>Implantes</option><option>Odontopediatría</option>
+    </select>
+
+    <label for="fecha">Fecha preferida (obligatorio)</label>
+    <input id="fecha" name="fecha" type="date" required aria-describedby="e-fecha">
+    <p class="error" id="e-fecha"></p>
+
+    <label for="apoyo">¿Necesitas algún apoyo? (opcional)</label>
+    <textarea id="apoyo" name="apoyo" rows="3"></textarea>
+
+    <label class="casilla"><input type="checkbox" name="mensaje"> Prefiero que me contacten por mensaje escrito</label>
+
+    <div class="acciones">
+      <button type="submit" class="primario">Preparar solicitud</button>
+      <button type="button" id="cerrar">Cerrar</button>
+    </div>
+  </form>
+  <div id="resultado" hidden>
+    <p id="resumen" tabindex="-1"></p>
+    <p><strong>La solicitud todavía no se ha enviado.</strong> Envíala por correo para que confirmemos tu cita.</p>
+    <div class="acciones">
+      <a class="btn primario" id="enviar">Abrir mi correo</a>
+      <button type="button" id="cerrar2">Cerrar</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const raiz = document.documentElement;
+const dlg = $('dialogo'), form = $('form'), resultado = $('resultado');
+let escala = 100, origen = null;
+
+$('anio').textContent = new Date().getFullYear();
+
+function cambiarTexto(paso){
+  escala = Math.min(200, Math.max(80, escala + paso));
+  raiz.style.fontSize = escala + '%';
+}
+$('mayor').onclick = () => cambiarTexto(20);
+$('menor').onclick = () => cambiarTexto(-20);
+
+$('contraste').onclick = e => {
+  const activo = raiz.classList.toggle('contraste');
+  e.currentTarget.setAttribute('aria-pressed', activo);
+};
+
+const hoy = new Date();
+$('fecha').min = new Date(hoy - hoy.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+
+document.querySelectorAll('[data-agendar]').forEach(b => b.onclick = () => {
+  origen = b;
+  form.hidden = false;
+  resultado.hidden = true;
+  dlg.showModal();
+  $('nombre').focus();
+});
+$('cerrar').onclick = $('cerrar2').onclick = () => dlg.close();
+dlg.addEventListener('close', () => origen && origen.focus());
+
+const reglas = {
+  nombre: v => v.trim() ? '' : 'Escribe tu nombre.',
+  tel: v => v.replace(/\D/g,'').length >= 10 ? '' : 'Escribe un teléfono de al menos 10 dígitos.',
+  fecha: v => !v ? 'Elige una fecha.' : v < $('fecha').min ? 'La fecha no puede ser anterior a hoy.' : new Date(v + 'T12:00').getDay() === 0 ? 'Los domingos está cerrado. Elige otro día.' : ''
+};
+
+form.onsubmit = e => {
+  e.preventDefault();
+  let primero = null;
+  for (const [id, regla] of Object.entries(reglas)){
+    const campo = $(id), msg = regla(campo.value);
+    $('e-' + id).textContent = msg;
+    campo.setAttribute('aria-invalid', !!msg);
+    if (msg && !primero) primero = campo;
+  }
+  if (primero) return primero.focus();
+
+  const d = new FormData(form);
+  const texto = `Nombre: ${d.get('nombre')}\nTeléfono: ${d.get('tel')}\nServicio: ${d.get('servicio')}\nFecha: ${d.get('fecha')}\nApoyo: ${d.get('apoyo') || 'Ninguno'}\nContacto por escrito: ${d.get('mensaje') ? 'Sí' : 'No'}`;
+  $('enviar').href = 'mailto:citas@sonrisaclara.example?subject=' + encodeURIComponent('Solicitud de cita') + '&body=' + encodeURIComponent(texto);
+  $('resumen').textContent = `Solicitud lista: ${d.get('servicio')}, fecha ${d.get('fecha')}.`;
+  form.hidden = true;
+  resultado.hidden = false;
+  $('resumen').focus();
+};
+</script>
+</body>
+</html>

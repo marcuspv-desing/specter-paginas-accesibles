@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel La Caracola · Junto al mar</title>
+<style>
+:root{--mar:#0f5e73;--arena:#f4ead9;--coral:#e06a4e;--tinta:#1f2d33}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,sans-serif;color:var(--tinta);background:var(--arena);line-height:1.6}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.2}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px 5%;background:var(--mar)}
+nav a{color:#fff;text-decoration:none;margin-right:18px}
+nav strong{color:#fff;font-family:Georgia,serif;font-size:1.2rem}
+section{max-width:1050px;margin:auto;padding:56px 20px;scroll-margin-top:60px}
+h2{color:var(--mar);font-size:2rem;margin-bottom:22px}
+.carrusel{position:relative;height:min(70vh,520px);overflow:hidden}
+.pista{display:flex;height:100%;transition:transform .6s}
+.foto{min-width:100%;position:relative}
+.foto svg{width:100%;height:100%;display:block}
+.foto span{position:absolute;left:5%;bottom:48px;background:#0009;color:#fff;padding:8px 16px;border-radius:6px}
+.flecha{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:#fffd;font-size:1.5rem;cursor:pointer}
+#ant{left:14px}#sig{right:14px}
+.puntos{position:absolute;bottom:8px;width:100%;display:flex;justify-content:center}
+.puntos button{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;border:0;background:transparent;cursor:pointer}
+.puntos button::before{content:"";box-sizing:border-box;width:12px;height:12px;border-radius:50%;border:2px solid #fff}
+.puntos button.activo::before{background:#fff}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end;background:#fff;padding:22px;border-radius:14px;box-shadow:0 8px 24px #0002}
+label{font-size:.85rem;font-weight:600;display:block}
+input,select,.btn{width:100%;padding:11px;border:1px solid #bbb;border-radius:8px;font:inherit;margin-top:4px}
+.btn{background:#b8482e;color:#fff;border:0;font-weight:700;cursor:pointer}
+#aviso{margin:18px 0;font-weight:600}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.tarjeta{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px #0001}
+.tarjeta svg{width:100%;height:170px}
+.cuerpo{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.precio{font-size:1.6rem;font-weight:700;color:var(--mar);margin-top:auto}
+.precio small{font-size:.85rem;font-weight:400}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+th{background:var(--mar);color:#fff}
+footer{background:var(--mar);color:#fff;text-align:center;padding:28px}
+</style>
+</head>
+<body>
+<nav>
+  <strong>🐚 Hotel La Caracola</strong>
+  <div><a href="#buscar">Reservar</a><a href="#habitaciones">Habitaciones</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></div>
+</nav>
+
+<div class="carrusel" aria-label="Fotos del hotel">
+  <div class="pista" id="pista"></div>
+  <button class="flecha" id="ant" aria-label="Foto anterior">‹</button>
+  <button class="flecha" id="sig" aria-label="Foto siguiente">›</button>
+  <div class="puntos" id="puntos"></div>
+</div>
+
+<section id="buscar">
+  <h2>Busca tus fechas</h2>
+  <form id="form">
+    <label>Entrada<input type="date" id="entrada" required></label>
+    <label>Salida<input type="date" id="salida" required></label>
+    <label>Huéspedes<select id="personas"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+    <button class="btn">Ver precios</button>
+  </form>
+  <p id="aviso" role="status"></p>
+</section>
+
+<section id="habitaciones">
+  <h2>Habitaciones</h2>
+  <div class="rejilla" id="lista"></div>
+</section>
+
+<section id="precios">
+  <h2>Precios por noche</h2>
+  <table>
+    <thead><tr><th>Habitación</th><th>Temporada baja</th><th>Temporada alta*</th></tr></thead>
+    <tbody id="tabla"></tbody>
+  </table>
+  <p><small>*Julio y agosto. Desayuno e IVA incluidos.</small></p>
+</section>
+
+<section id="contacto">
+  <h2>Dónde estamos</h2>
+  <p>Paseo del Faro, 12 · Playa Serena<br>Teléfono: 900 000 000 · hola@hotellacaracola.example<br>Entrada a partir de las 15:00 · Salida hasta las 11:00</p>
+</section>
+
+<footer>© <span id="anio"></span> Hotel La Caracola</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const cielo = (a,b,extra) => `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="${a}"/><rect y="260" width="800" height="190" fill="${b}"/>${extra}</svg>`;
+
+const fotos = [
+  ["La playa, a un paso", cielo("#9fd8ea","#2289a5",'<circle cx="620" cy="100" r="55" fill="#ffd75e"/><path d="M0 350Q250 310 450 370T800 350V450H0Z" fill="#ecd3a0"/>')],
+  ["Atardeceres desde la terraza", cielo("#f6a072","#5b4a7a",'<circle cx="400" cy="260" r="80" fill="#ffd36b"/><rect y="260" width="800" height="190" fill="#5b4a7a"/><path d="M330 290h140M350 320h100M370 350h60" stroke="#ffd36b" stroke-width="7"/><rect y="390" width="800" height="60" fill="#3b2b35"/>')],
+  ["Nuestra casa blanca", cielo("#bfe6f2","#ecd3a0",'<rect x="220" y="140" width="360" height="200" fill="#fff"/><path d="M200 145L400 50l200 95z" fill="#e06a4e"/><g fill="#0f5e73"><rect x="255" y="180" width="60" height="60"/><rect x="370" y="180" width="60" height="60"/><rect x="485" y="180" width="60" height="60"/><rect x="370" y="265" width="60" height="75"/></g>')]
+];
+
+$("pista").innerHTML = fotos.map(([t,s]) => `<div class="foto">${s}<span>${t}</span></div>`).join("");
+$("puntos").innerHTML = fotos.map((f,i) => `<button aria-label="Foto ${i+1}" data-i="${i}"></button>`).join("");
+
+let actual = 0, reloj;
+function mostrar(i){
+  actual = (i + fotos.length) % fotos.length;
+  $("pista").style.transform = `translateX(-${actual*100}%)`;
+  [...$("puntos").children].forEach((p,n) => p.classList.toggle("activo", n === actual));
+  clearInterval(reloj);
+  reloj = setInterval(() => mostrar(actual+1), 5000);
+}
+$("ant").onclick = () => mostrar(actual-1);
+$("sig").onclick = () => mostrar(actual+1);
+$("puntos").onclick = e => { if(e.target.dataset.i) mostrar(+e.target.dataset.i); };
+mostrar(0);
+
+const habitaciones = [
+  {nombre:"Doble Arena", max:2, baja:75, alta:115, color:"#d9b98c", desc:"Cama de matrimonio, baño privado y vistas al jardín."},
+  {nombre:"Doble Vista Mar", max:2, baja:95, alta:145, color:"#2289a5", desc:"Balcón frente al mar para desayunar con las olas."},
+  {nombre:"Familiar Faro", max:4, baja:130, alta:190, color:"#e06a4e", desc:"Dos espacios, cama doble y literas. Ideal con niños."}
+];
+
+const cama = c => `<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="#eef4f5"/><rect x="190" y="20" width="80" height="60" fill="#9fd8ea" stroke="#fff" stroke-width="6"/><rect x="45" y="60" width="15" height="90" fill="#7a5a42"/><rect x="55" y="100" width="200" height="35" fill="${c}"/><rect x="65" y="85" width="50" height="20" rx="8" fill="#fff"/><rect x="240" y="135" width="12" height="18" fill="#7a5a42"/></svg>`;
+
+function pintar(lista, fechas){
+  $("lista").innerHTML = lista.map(h => {
+    let precio = `<div class="precio">desde ${h.baja} € <small>/ noche</small></div>`;
+    if(fechas){
+      const total = fechas.reduce((s,d) => s + ([6,7].includes(d.getUTCMonth()) ? h.alta : h.baja), 0);
+      precio = `<div class="precio">${total} € <small>/ ${fechas.length} noche${fechas.length>1?"s":""}</small></div>`;
+    }
+    return `<article class="tarjeta">${cama(h.color)}<div class="cuerpo"><h3>${h.nombre}</h3><p>${h.desc}</p><p>👤 Hasta ${h.max} personas</p>${precio}<button class="btn" data-n="${h.nombre}">Solicitar</button></div></article>`;
+  }).join("");
+}
+pintar(habitaciones);
+$("tabla").innerHTML = habitaciones.map(h => `<tr><td>${h.nombre}</td><td>${h.baja} €</td><td>${h.alta} €</td></tr>`).join("");
+
+const iso = d => d.toISOString().slice(0,10);
+const sumar = (texto,n) => { const d = new Date(texto); d.setUTCDate(d.getUTCDate()+n); return iso(d); };
+const ahora = new Date();
+const hoy = iso(new Date(ahora - ahora.getTimezoneOffset()*60000));
+$("entrada").min = hoy;
+$("salida").min = sumar(hoy,1);
+$("anio").textContent = ahora.getFullYear();
+
+let busqueda = null;
+$("entrada").onchange = () => {
+  const e = $("entrada").value;
+  if(!e) return;
+  $("salida").min = sumar(e,1);
+  if($("salida").value <= e) $("salida").value = sumar(e,1);
+};
+
+$("form").oninput = () => {
+  if(busqueda){ busqueda = null; pintar(habitaciones); $("aviso").textContent = "Pulsa «Ver precios» para actualizar."; }
+};
+
+$("form").onsubmit = ev => {
+  ev.preventDefault();
+  const e = $("entrada").value, s = $("salida").value, p = +$("personas").value;
+  if(s <= e){ $("aviso").textContent = "La salida debe ser posterior a la entrada."; return; }
+  const noches = [];
+  for(let d = e; d < s && noches.length <= 30; d = sumar(d,1)) noches.push(new Date(d));
+  if(noches.length > 30){ $("aviso").textContent = "Para estancias de más de 30 noches, llámanos."; return; }
+  const validas = habitaciones.filter(h => h.max >= p);
+  busqueda = {e,s,p};
+  pintar(validas, noches);
+  $("aviso").textContent = `${validas.length} opciones para ${p} huésped${p>1?"es":""}. Disponibilidad sujeta a confirmación.`;
+  $("habitaciones").scrollIntoView();
+};
+
+$("lista").onclick = ev => {
+  const n = ev.target.dataset.n;
+  if(!n) return;
+  if(!busqueda){ $("aviso").textContent = "Elige primero tus fechas y pulsa «Ver precios»."; $("buscar").scrollIntoView(); return; }
+  const cuerpo = `Hola, quiero reservar la habitación ${n} del ${busqueda.e} al ${busqueda.s} para ${busqueda.p} persona(s).`;
+  location.href = `mailto:hola@hotellacaracola.example?subject=${encodeURIComponent("Solicitud de reserva")}&body=${encodeURIComponent(cuerpo)}`;
+};
+</script>
+</body>
+</html>

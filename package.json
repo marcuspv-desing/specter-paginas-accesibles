@@ -1,0 +1,17 @@
+{
+  "name": "specter-paginas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Encuentra barreras de accesibilidad en páginas web y explica en español a quién afectan y cómo se arreglan. Por Specter Control.",
+  "type": "module",
+  "bin": { "specter-paginas": "bin/specter-paginas.js" },
+  "files": ["bin", "src", "skills", ".claude-plugin"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "repository": { "type": "git", "url": "git+https://github.com/marcuspv-desing/specter-paginas-accesibles.git" },
+  "license": "MIT",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1"
+  }
+}

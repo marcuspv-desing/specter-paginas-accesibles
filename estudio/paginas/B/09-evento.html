@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival Marea Sonora 2027 · 17 y 18 de abril</title>
+<style>
+:root{--fondo:#140a24;--panel:#23143c;--texto:#fff;--suave:#d9cfee;--acento:#ffd23f;--sobre:#140a24;--borde:#8f7ab8;--error:#ffb4b4}
+:root.contraste{--fondo:#000;--panel:#000;--texto:#fff;--suave:#fff;--acento:#ff0;--sobre:#000;--borde:#fff;--error:#ff9d9d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6}
+a{color:var(--acento)}
+:focus-visible{outline:4px solid var(--acento);outline-offset:3px}
+.salto{position:absolute;left:-999rem;background:var(--acento);color:var(--sobre);padding:.8rem 1rem;z-index:10}
+.salto:focus{left:1rem;top:1rem}
+.barra,nav ul{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.barra{padding:.75rem;border-bottom:1px solid var(--borde)}
+nav ul{list-style:none;padding:0}
+nav a{display:inline-block;padding:.5rem .75rem;font-weight:700}
+button,.boton{font:inherit;font-weight:700;min-height:2.75rem;padding:.5rem 1.1rem;border:2px solid var(--acento);border-radius:.5rem;background:transparent;color:var(--acento);cursor:pointer;text-decoration:none;display:inline-block}
+.primario,button[aria-pressed="true"]{background:var(--acento);color:var(--sobre)}
+header{text-align:center;padding:2rem 1rem}
+h1{font-size:clamp(2.2rem,8vw,4.5rem);line-height:1.1;margin:.5rem 0;color:var(--acento)}
+h2{font-size:2rem;border-bottom:3px solid var(--acento);padding-bottom:.3rem}
+main{max-width:62rem;margin:auto;padding:0 1rem}
+section{margin:3.5rem 0}
+.cuenta{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0}
+.cuenta div{background:var(--panel);border:1px solid var(--borde);border-radius:.6rem;padding:.6rem;min-width:5.5rem}
+.cuenta strong{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;list-style:none;padding:0}
+.rejilla li,.panel{background:var(--panel);border:1px solid var(--borde);border-radius:.8rem;padding:1rem}
+.rejilla h3{margin:0;color:var(--acento)}
+.rejilla p{margin:.2rem 0;color:var(--suave)}
+.filtros{display:flex;gap:.6rem;flex-wrap:wrap}
+.tabla{overflow-x:auto;margin-bottom:1.5rem}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+caption{text-align:left;font-weight:700;font-size:1.25rem;padding:.5rem 0}
+th,td{border:1px solid var(--borde);padding:.6rem;text-align:left}
+fieldset{border:1px solid var(--borde);border-radius:.6rem;margin:0 0 1.25rem;padding:1rem}
+legend{font-weight:700;padding:0 .4rem}
+.campo{margin-bottom:1rem}
+label{display:block;font-weight:700}
+input:not([type=checkbox]){font:inherit;width:100%;max-width:26rem;min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--borde);border-radius:.4rem;background:#fff;color:#111}
+input[type=number]{max-width:7rem}
+input[type=checkbox]{width:1.4rem;height:1.4rem;vertical-align:middle}
+input[aria-invalid="true"]{border:4px solid #c00000}
+.error{color:var(--error);font-weight:700;margin:.2rem 0}
+#resumen{border:3px solid var(--error);border-radius:.6rem;padding:0 1rem;margin-bottom:1rem}
+#resumen a{color:var(--error)}
+#total{font-size:1.5rem;font-weight:700}
+[hidden]{display:none!important}
+footer{text-align:center;border-top:1px solid var(--borde);padding:1.5rem 1rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido principal</a>
+
+<div class="barra" role="group" aria-label="Opciones de accesibilidad">
+  <button type="button" id="menos">A− <span>Reducir texto</span></button>
+  <button type="button" id="mas">A+ <span>Aumentar texto</span></button>
+  <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+</div>
+
+<header>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="#cartel">Cartel</a></li>
+      <li><a href="#horarios">Horarios</a></li>
+      <li><a href="#boletos">Boletos</a></li>
+      <li><a href="#accesibilidad">Accesibilidad</a></li>
+    </ul>
+  </nav>
+  <h1>Marea Sonora 2027</h1>
+  <p><strong><time datetime="2027-04-17">Sábado 17</time> y <time datetime="2027-04-18">domingo 18 de abril de 2027</time></strong><br>Parque del Lago, Ciudad de México</p>
+
+  <h2 id="titulo-cuenta">Faltan</h2>
+  <div class="cuenta" role="timer" aria-labelledby="titulo-cuenta" id="cuenta">
+    <div><strong id="d">–</strong> días</div>
+    <div><strong id="h">–</strong> horas</div>
+    <div><strong id="m">–</strong> minutos</div>
+    <div><strong id="s">–</strong> segundos</div>
+  </div>
+  <a class="boton primario" href="#boletos">Comprar boletos</a>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <noscript><p class="panel">Activa JavaScript para ver el cartel, los horarios, la cuenta regresiva y comprar boletos.</p></noscript>
+
+  <section id="cartel" aria-labelledby="t-cartel">
+    <h2 id="t-cartel">Cartel</h2>
+    <div class="filtros" role="group" aria-label="Filtrar artistas por día">
+      <button type="button" data-dia="0" aria-pressed="true">Ambos días</button>
+      <button type="button" data-dia="1" aria-pressed="false">Sábado</button>
+      <button type="button" data-dia="2" aria-pressed="false">Domingo</button>
+    </div>
+    <p id="estado-filtro" role="status"></p>
+    <ul class="rejilla" id="artistas"></ul>
+  </section>
+
+  <section id="horarios" aria-labelledby="t-horarios">
+    <h2 id="t-horarios">Horarios</h2>
+    <p>Hora del centro de México. Las puertas abren a las 14:00.</p>
+    <div id="tablas"></div>
+  </section>
+
+  <section id="boletos" aria-labelledby="t-boletos">
+    <h2 id="t-boletos">Boletos</h2>
+    <p class="panel"><strong>Sitio de demostración:</strong> no se realizan cobros ni se envían datos.</p>
+    <form id="compra" novalidate>
+      <div id="resumen" tabindex="-1" hidden></div>
+      <fieldset id="cantidades">
+        <legend>Elige tus boletos (máximo 8 en total)</legend>
+        <div class="campo">
+          <label for="general">General, dos días: $1,800 MXN</label>
+          <input type="number" id="general" min="0" max="8" value="0" inputmode="numeric" data-precio="1800">
+        </div>
+        <div class="campo">
+          <label for="vip">VIP, dos días: $3,500 MXN</label>
+          <input type="number" id="vip" min="0" max="8" value="0" inputmode="numeric" data-precio="3500">
+        </div>
+        <div class="campo">
+          <label for="accesible">Accesible, dos días: $1,800 MXN</label>
+          <p id="ayuda-acc">Para personas con discapacidad. Incluye sin costo el pase de una persona acompañante.</p>
+          <input type="number" id="accesible" min="0" max="8" value="0" inputmode="numeric" data-precio="1800" aria-describedby="ayuda-acc">
+        </div>
+      </fieldset>
+      <p id="total" role="status">Total: $0 MXN</p>
+      <fieldset>
+        <legend>Tus datos</legend>
+        <div class="campo">
+          <label for="nombre">Nombre completo (obligatorio)</label>
+          <input id="nombre" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="correo">Correo electrónico (obligatorio)</label>
+          <input type="email" id="correo" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label><input type="checkbox" id="terminos" required> Acepto los términos de compra (obligatorio)</label>
+        </div>
+      </fieldset>
+      <button class="primario" type="submit">Confirmar compra simulada</button>
+    </form>
+    <div class="panel" id="confirmacion" tabindex="-1" hidden>
+      <h3>¡Compra simulada con éxito!</h3>
+      <p id="detalle"></p>
+      <button type="button" id="otra">Hacer otra compra</button>
+    </div>
+  </section>
+
+  <section id="accesibilidad" aria-labelledby="t-acc">
+    <h2 id="t-acc">Accesibilidad en el recinto</h2>
+    <ul>
+      <li>Rutas firmes sin escalones, rampas y sanitarios adaptados.</li>
+      <li>Plataformas elevadas para personas usuarias de silla de ruedas en ambos escenarios.</li>
+      <li>Intérpretes de Lengua de Señas Mexicana y chalecos vibratorios en préstamo.</li>
+      <li>Zona de calma con baja estimulación sensorial y préstamo de protectores auditivos.</li>
+      <li>Perros guía y de asistencia bienvenidos.</li>
+      <li>Programa en braille, macrotipo y lectura fácil en el módulo de atención.</li>
+      <li>Aviso: algunos espectáculos usan luces intermitentes.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><p>Marea Sonora es un festival ficticio. Artistas, precios y servicios son de ejemplo.</p></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const dias = {1:"Sábado 17 de abril", 2:"Domingo 18 de abril"};
+// [día, inicio, fin, artista, género, escenario]
+const programa = [
+  [1,"15:00","16:00","Colibrí Eléctrico","Indie pop","Laguna"],
+  [1,"16:15","17:15","Los Faros del Sur","Rock alternativo","Bosque"],
+  [1,"17:45","19:00","Nube Cobre","Cumbia electrónica","Laguna"],
+  [1,"19:30","20:45","Valeria Montes","Soul y R&B","Bosque"],
+  [1,"21:15","23:00","Órbita Jaguar","Electrónica","Laguna"],
+  [2,"15:00","16:00","Jacaranda Trío","Jazz fusión","Bosque"],
+  [2,"16:15","17:15","Ruido Amable","Punk pop","Laguna"],
+  [2,"17:45","19:00","Sol de Obsidiana","Folk","Bosque"],
+  [2,"19:30","20:45","MC Ceiba","Hip hop","Laguna"],
+  [2,"21:15","23:00","Las Mareas","Pop","Bosque"]
+];
+
+function pintarArtistas(dia){
+  const lista = programa.filter(p => !dia || p[0] === dia);
+  $("artistas").innerHTML = lista.map(([d,i,,a,g,e]) =>
+    `<li><h3>${a}</h3><p>${g}</p><p>${dias[d]}, ${i} h<br>Escenario ${e}</p></li>`).join("");
+  return lista.length;
+}
+pintarArtistas(0);
+document.querySelectorAll("[data-dia]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-dia]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const n = pintarArtistas(+b.dataset.dia);
+  $("estado-filtro").textContent = `Se muestran ${n} artistas.`;
+}));
+
+$("tablas").innerHTML = [1,2].map(d => `
+  <div class="tabla" tabindex="0" role="region" aria-label="Horarios del ${dias[d]}">
+  <table><caption>${dias[d]}</caption>
+  <thead><tr><th scope="col">Horario</th><th scope="col">Artista</th><th scope="col">Escenario</th></tr></thead>
+  <tbody>${programa.filter(p => p[0] === d).map(([,i,f,a,,e]) =>
+    `<tr><td>${i} a ${f}</td><th scope="row">${a}</th><td>${e}</td></tr>`).join("")}</tbody></table></div>`).join("");
+
+const inicio = new Date("2027-04-17T14:00:00-06:00");
+let reloj;
+function contar(){
+  const resto = inicio - Date.now();
+  if(resto <= 0){
+    $("titulo-cuenta").textContent = Date.now() < Date.parse("2027-04-18T23:00:00-06:00") ? "¡El festival ya comenzó!" : "El festival ha terminado";
+    $("cuenta").hidden = true;
+    clearInterval(reloj);
+    return;
+  }
+  const s = Math.floor(resto / 1000);
+  $("d").textContent = Math.floor(s / 86400);
+  $("h").textContent = Math.floor(s / 3600) % 24;
+  $("m").textContent = Math.floor(s / 60) % 60;
+  $("s").textContent = s % 60;
+}
+reloj = setInterval(contar, 1000);
+contar();
+
+let escala = 100;
+function escalar(paso){
+  escala = Math.min(200, Math.max(80, escala + paso));
+  document.documentElement.style.fontSize = escala + "%";
+}
+$("mas").onclick = () => escalar(20);
+$("menos").onclick = () => escalar(-20);
+$("contraste").onclick = e => e.currentTarget.setAttribute("aria-pressed", document.documentElement.classList.toggle("contraste"));
+
+const tipos = ["general","vip","accesible"];
+const dinero = n => "$" + n.toLocaleString("es-MX") + " MXN";
+const total = () => tipos.reduce((t,id) => t + (Number($(id).value) || 0) * $(id).dataset.precio, 0);
+tipos.forEach(id => $(id).addEventListener("input", () => $("total").textContent = "Total: " + dinero(total())));
+
+function limpiar(){
+  document.querySelectorAll(".error").forEach(e => e.remove());
+  document.querySelectorAll("[aria-invalid]").forEach(c => {
+    c.removeAttribute("aria-invalid");
+    c.removeAttribute("aria-errormessage");
+    if(c.id === "accesible") c.setAttribute("aria-describedby","ayuda-acc");
+    else c.removeAttribute("aria-describedby");
+  });
+  $("resumen").hidden = true;
+}
+
+$("compra").addEventListener("submit", ev => {
+  ev.preventDefault();
+  limpiar();
+  const errores = [];
+  const valores = tipos.map(id => Number($(id).value));
+  const suma = valores.reduce((a,b) => a + b, 0);
+  if(tipos.some(id => $(id).validity.badInput) || valores.some(v => !Number.isInteger(v) || v < 0) || suma < 1 || suma > 8)
+    errores.push(["general","Elige entre 1 y 8 boletos en total, con números enteros."]);
+  if(!$("nombre").value.trim()) errores.push(["nombre","Escribe tu nombre completo."]);
+  if(!$("correo").value || !$("correo").validity.valid) errores.push(["correo","Escribe un correo válido, por ejemplo nombre@dominio.com."]);
+  if(!$("terminos").checked) errores.push(["terminos","Debes aceptar los términos de compra."]);
+
+  if(errores.length){
+    errores.forEach(([id,msg]) => {
+      const c = $(id), p = document.createElement("p");
+      p.className = "error"; p.id = "error-" + id; p.textContent = "Error: " + msg;
+      c.closest(".campo").append(p);
+      c.setAttribute("aria-invalid","true");
+      c.setAttribute("aria-describedby", p.id);
+    });
+    $("resumen").innerHTML = "<h3>Revisa el formulario</h3><ul>" +
+      errores.map(([id,msg]) => `<li><a href="#${id}">${msg}</a></li>`).join("") + "</ul>";
+    $("resumen").hidden = false;
+    $("resumen").focus();
+    return;
+  }
+  $("detalle").textContent = `Gracias, ${$("nombre").value.trim()}. Boletos: ${suma}. Total: ${dinero(total())}. No se hizo ningún cobro ni se envió ningún correo.`;
+  $("compra").hidden = true;
+  $("confirmacion").hidden = false;
+  $("confirmacion").focus();
+});
+
+$("resumen").addEventListener("click", e => {
+  if(e.target.matches("a")){
+    e.preventDefault();
+    $(e.target.hash.slice(1)).focus();
+  }
+});
+
+$("otra").onclick = () => {
+  $("compra").reset();
+  limpiar();
+  $("total").textContent = "Total: $0 MXN";
+  $("confirmacion").hidden = true;
+  $("compra").hidden = false;
+  $("general").focus();
+};
+</script>
+</body>
+</html>

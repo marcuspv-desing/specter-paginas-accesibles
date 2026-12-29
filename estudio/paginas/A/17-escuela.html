@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escuela Primaria Benito Juárez</title>
+<style>
+  :root{--azul:#1d4e89;--amarillo:#ffc93c;--fondo:#f5f7fb;--texto:#1f2933}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6}
+  nav{position:sticky;top:0;z-index:5;background:var(--azul);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 5%}
+  nav strong{color:#fff}
+  nav a{color:#fff;text-decoration:none;margin-left:18px}
+  nav a:hover{color:var(--amarillo)}
+  header{background:linear-gradient(135deg,var(--azul),#3b82c4);color:#fff;text-align:center;padding:70px 20px}
+  header h1{font-size:clamp(1.8rem,5vw,3rem)}
+  .boton{display:inline-block;margin-top:20px;background:var(--amarillo);color:#222;border:0;border-radius:30px;padding:12px 28px;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer}
+  section{max-width:1000px;margin:0 auto;padding:50px 20px}
+  h2{color:var(--azul);margin-bottom:20px;border-bottom:4px solid var(--amarillo);display:inline-block}
+  .avisos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .tarjeta{background:#fff;border-radius:12px;padding:20px;box-shadow:0 3px 12px #0001;border-top:5px solid var(--azul)}
+  .tarjeta small{color:#667}
+  .caja{background:#fff;border-radius:12px;padding:20px;box-shadow:0 3px 12px #0001}
+  .cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .cab button{border:0;background:var(--azul);color:#fff;border-radius:8px;padding:8px 16px;cursor:pointer}
+  .cab h3{text-transform:capitalize}
+  .rejilla{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .rejilla div{padding:10px 0;border-radius:8px}
+  .nombre{font-weight:700;color:var(--azul)}
+  .dia{background:var(--fondo)}
+  .evento{background:var(--amarillo);font-weight:700}
+  .hoy{outline:3px solid var(--azul)}
+  #lista{margin-top:16px;list-style:none}
+  form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  label{font-weight:600;display:block}
+  input,select,textarea{width:100%;padding:10px;border:1px solid #bcc5d1;border-radius:8px;font:inherit;font-weight:400}
+  .ancho{grid-column:1/-1}
+  .check input{width:auto;margin-right:8px}
+  #resumen{margin-top:20px}
+  #resumen[hidden]{display:none}
+  footer{background:var(--azul);color:#fff;text-align:center;padding:24px}
+  @media print{
+    body *{visibility:hidden}
+    #resumen,#resumen *{visibility:visible}
+    #resumen{position:absolute;top:0;left:0;width:100%;box-shadow:none}
+    #resumen button{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>🏫 E.P. Benito Juárez</strong>
+  <div>
+    <a href="#avisos">Avisos</a>
+    <a href="#calendario">Calendario</a>
+    <a href="#inscripcion">Inscripción</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Escuela Primaria Benito Juárez</h1>
+  <p>Aprender, convivir y crecer juntos</p>
+  <a class="boton" href="#inscripcion">Inscribir a mi hijo(a)</a>
+</header>
+
+<section id="avisos">
+  <h2>Avisos</h2>
+  <div class="avisos">
+    <article class="tarjeta">
+      <small>Enero 2027</small>
+      <h3>Regreso a clases</h3>
+      <p>Las actividades se reanudan el lunes 11 de enero en el horario habitual.</p>
+    </article>
+    <article class="tarjeta">
+      <small>Enero 2027</small>
+      <h3>Junta de padres</h3>
+      <p>Viernes 22 de enero a las 8:00 h en el aula de cada grupo.</p>
+    </article>
+    <article class="tarjeta">
+      <small>Febrero 2027</small>
+      <h3>Preinscripciones</h3>
+      <p>Del 2 al 15 de febrero para el ciclo 2027–2028. Presente acta de nacimiento y CURP.</p>
+    </article>
+  </div>
+</section>
+
+<section id="calendario">
+  <h2>Calendario del mes</h2>
+  <div class="caja">
+    <div class="cab">
+      <button type="button" id="ant" aria-label="Mes anterior">◀</button>
+      <h3 id="mes" aria-live="polite"></h3>
+      <button type="button" id="sig" aria-label="Mes siguiente">▶</button>
+    </div>
+    <div class="rejilla" id="dias"></div>
+    <ul id="lista"></ul>
+  </div>
+</section>
+
+<section id="inscripcion">
+  <h2>Formulario de inscripción</h2>
+  <p>Llene los datos, genere la ficha, imprímala y entréguela en la dirección de la escuela.</p>
+  <form id="form" class="caja">
+    <label>Nombre del alumno(a)<input name="Alumno" required></label>
+    <label>Fecha de nacimiento<input type="date" name="Nacimiento" id="nac" required></label>
+    <label>CURP<input name="CURP" maxlength="18" minlength="18" pattern="[A-Za-z0-9]{18}" title="18 letras y números" required></label>
+    <label>Grado
+      <select name="Grado" required>
+        <option value="">Seleccione…</option>
+        <option>1.º</option><option>2.º</option><option>3.º</option>
+        <option>4.º</option><option>5.º</option><option>6.º</option>
+      </select>
+    </label>
+    <label>Nombre del padre, madre o tutor<input name="Tutor" required></label>
+    <label>Teléfono<input type="tel" name="Teléfono" pattern="[0-9 ]{10,14}" title="Al menos 10 dígitos" required></label>
+    <label>Correo electrónico<input type="email" name="Correo" required></label>
+    <label>Domicilio<input name="Domicilio" required></label>
+    <label class="ancho">Alergias o necesidades especiales<textarea name="Observaciones" rows="3"></textarea></label>
+    <label class="ancho check"><input type="checkbox" required>Declaro que los datos son verdaderos.</label>
+    <div class="ancho"><button class="boton" type="submit">Generar ficha</button></div>
+  </form>
+  <div id="resumen" class="caja" hidden></div>
+</section>
+
+<footer>
+  <p>Escuela Primaria Benito Juárez · Calle Ejemplo 123 · Tel. 55 0000 0000</p>
+</footer>
+
+<script>
+  // Eventos de ejemplo: "AAAA-MM-DD": "descripción"
+  const eventos = {
+    "2026-12-18": "Festival navideño",
+    "2026-12-25": "Navidad (sin clases)",
+    "2027-01-01": "Año Nuevo (sin clases)",
+    "2027-01-11": "Regreso a clases",
+    "2027-01-22": "Junta de padres",
+    "2027-02-01": "Día inhábil",
+    "2027-02-02": "Inicio de preinscripciones",
+    "2027-02-24": "Día de la Bandera"
+  };
+
+  const hoy = new Date();
+  let vista = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  const $ = id => document.getElementById(id);
+
+  function crear(etiqueta, texto, clase, padre) {
+    const el = document.createElement(etiqueta);
+    el.textContent = texto;
+    el.className = clase;
+    padre.appendChild(el);
+    return el;
+  }
+
+  function dibujar() {
+    const a = vista.getFullYear(), m = vista.getMonth();
+    $("mes").textContent = vista.toLocaleDateString("es-MX", {month:"long", year:"numeric"});
+    $("dias").textContent = "";
+    $("lista").textContent = "";
+    ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].forEach(d => crear("div", d, "nombre", $("dias")));
+    const inicio = (new Date(a, m, 1).getDay() + 6) % 7;
+    for (let i = 0; i < inicio; i++) crear("div", "", "", $("dias"));
+    const total = new Date(a, m + 1, 0).getDate();
+    for (let d = 1; d <= total; d++) {
+      const clave = `${a}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+      const celda = crear("div", d, "dia", $("dias"));
+      if (eventos[clave]) {
+        celda.classList.add("evento");
+        celda.title = eventos[clave];
+        crear("li", `📌 Día ${d}: ${eventos[clave]}`, "", $("lista"));
+      }
+      if (new Date(a, m, d).toDateString() === hoy.toDateString()) celda.classList.add("hoy");
+    }
+    if (!$("lista").children.length) crear("li", "No hay eventos este mes.", "", $("lista"));
+  }
+
+  $("ant").onclick = () => { vista.setMonth(vista.getMonth() - 1); dibujar(); };
+  $("sig").onclick = () => { vista.setMonth(vista.getMonth() + 1); dibujar(); };
+  dibujar();
+
+  $("nac").max = `${hoy.getFullYear()}-${String(hoy.getMonth()+1).padStart(2,"0")}-${String(hoy.getDate()).padStart(2,"0")}`;
+
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const r = $("resumen");
+    r.textContent = "";
+    crear("h3", "Ficha de inscripción – E.P. Benito Juárez", "", r);
+    for (const [campo, valor] of new FormData(e.target))
+      crear("p", `${campo}: ${valor || "Ninguna"}`, "", r);
+    crear("p", "Firma del tutor: ______________________", "", r);
+    crear("p", "Esta ficha no se ha enviado. Imprímala y entréguela en la dirección.", "", r);
+    crear("button", "Imprimir ficha", "boton", r).onclick = () => window.print();
+    r.hidden = false;
+    r.scrollIntoView();
+  });
+
+  // Si cambian los datos, se descarta la ficha anterior
+  $("form").addEventListener("input", () => $("resumen").hidden = true);
+</script>
+</body>
+</html>

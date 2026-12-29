@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gimnasio Impulso | Clases, entrenadores y membresías</title>
+<meta name="description" content="Gimnasio accesible con clases semanales, entrenadores y membresías.">
+<style>
+:root{--bg:#ffffff;--fg:#16181d;--alt:#f0f3f7;--pri:#0b4f9c;--priTxt:#ffffff;--borde:#5b6472;--foco:#b34700}
+html.contraste{--bg:#000000;--fg:#ffffff;--alt:#000000;--pri:#ffdd00;--priTxt:#000000;--borde:#ffffff;--foco:#00e5ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;font-size:1.05rem}
+a{color:var(--pri);text-underline-offset:.2em}
+:focus-visible{outline:4px solid var(--foco);outline-offset:3px}
+.saltar{position:absolute;left:1rem;top:-10rem;background:var(--pri);color:var(--priTxt);padding:.75rem 1rem;z-index:10}
+.saltar:focus{top:1rem}
+.cont{max-width:68rem;margin:0 auto;padding:0 1rem}
+header{border-bottom:2px solid var(--borde)}
+.cab{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding-top:1rem;padding-bottom:1rem}
+.logo{font-size:1.5rem;font-weight:800;margin:0}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem;list-style:none;margin:0;padding:0}
+nav a{display:inline-block;padding:.6rem .8rem;font-weight:600}
+.herramientas{display:flex;flex-wrap:wrap;gap:.5rem}
+button,.boton{font:inherit;font-weight:600;min-height:2.75rem;min-width:2.75rem;padding:.5rem 1rem;border:2px solid var(--pri);border-radius:.4rem;background:var(--bg);color:var(--pri);cursor:pointer;text-decoration:none;display:inline-block}
+.boton,button[aria-pressed="true"],button[type="submit"]{background:var(--pri);color:var(--priTxt)}
+section{padding:3rem 0}
+section.alt{background:var(--alt)}
+h1{font-size:2.4rem;line-height:1.2;margin:0 0 1rem}
+h2{font-size:1.8rem;margin-top:0}
+.tabla{overflow-x:auto;border:2px solid var(--borde)}
+table{width:100%;min-width:44rem;border-collapse:collapse;background:var(--bg)}
+caption{text-align:left;padding:.75rem;font-weight:600}
+th,td{border:1px solid var(--borde);padding:.65rem;text-align:left;vertical-align:top}
+thead th{background:var(--pri);color:var(--priTxt)}
+.rejilla{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));list-style:none;padding:0}
+.tarjeta{border:2px solid var(--borde);border-radius:.6rem;padding:1.25rem;background:var(--bg);display:flex;flex-direction:column}
+.tarjeta h3{margin-top:0}
+.tarjeta .boton{margin-top:auto;text-align:center}
+.avatar{width:5rem;height:5rem;border-radius:50%;background:var(--pri);color:var(--priTxt);display:grid;place-items:center;font-size:1.6rem;font-weight:700}
+.precio{font-size:2rem;font-weight:800;margin:0}
+form{max-width:32rem}
+label{display:block;font-weight:600;margin-top:1rem}
+input,select,textarea{font:inherit;width:100%;padding:.6rem;border:2px solid var(--borde);border-radius:.4rem;background:var(--bg);color:var(--fg)}
+[aria-invalid="true"]{border-width:4px;border-style:dashed}
+.error{margin:.25rem 0 0;font-weight:700}
+form button{margin-top:1.25rem}
+#estado{font-weight:700}
+footer{border-top:2px solid var(--borde);padding:2rem 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido principal</a>
+
+<header>
+  <div class="cont cab">
+    <p class="logo">Gimnasio Impulso</p>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#horario">Horario</a></li>
+        <li><a href="#entrenadores">Entrenadores</a></li>
+        <li><a href="#membresias">Membresías</a></li>
+        <li><a href="#accesibilidad">Accesibilidad</a></li>
+        <li><a href="#contacto">Inscripción</a></li>
+      </ul>
+    </nav>
+    <div class="herramientas" role="group" aria-label="Opciones de lectura">
+      <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+      <button type="button" id="menos" aria-label="Reducir tamaño del texto">A−</button>
+      <button type="button" id="mas" aria-label="Aumentar tamaño del texto">A+</button>
+    </div>
+  </div>
+</header>
+
+<main id="principal" tabindex="-1">
+  <section aria-labelledby="t-inicio">
+    <div class="cont">
+      <h1 id="t-inicio">Entrena a tu ritmo, con tu cuerpo</h1>
+      <p>Clases adaptables para todas las capacidades y niveles. Cuéntanos qué necesitas y ajustamos los ejercicios.</p>
+      <a class="boton" href="#contacto">Pide tu clase de prueba</a>
+    </div>
+  </section>
+
+  <section class="alt" id="horario" aria-labelledby="t-horario">
+    <div class="cont">
+      <h2 id="t-horario">Horario semanal de clases</h2>
+      <p>En pantallas pequeñas, desplaza la tabla hacia los lados. «Adaptada» indica que la clase puede hacerse sentado o en silla de ruedas.</p>
+      <div class="tabla" role="region" aria-labelledby="leyenda" tabindex="0">
+        <table>
+          <caption id="leyenda">Clases de lunes a sábado. Duración: 50 minutos.</caption>
+          <thead>
+            <tr><th scope="col">Hora</th><th scope="col">Lunes</th><th scope="col">Martes</th><th scope="col">Miércoles</th><th scope="col">Jueves</th><th scope="col">Viernes</th><th scope="col">Sábado</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">07:00</th><td>Fuerza</td><td>Ciclo indoor</td><td>Fuerza</td><td>Ciclo indoor</td><td>Funcional</td><td>Sin clase</td></tr>
+            <tr><th scope="row">10:00</th><td>Yoga (adaptada)</td><td>Movilidad (adaptada)</td><td>Yoga (adaptada)</td><td>Movilidad (adaptada)</td><td>Yoga (adaptada)</td><td>Funcional</td></tr>
+            <tr><th scope="row">18:00</th><td>Boxeo (adaptada)</td><td>Fuerza</td><td>Boxeo (adaptada)</td><td>Fuerza</td><td>Baile</td><td>Sin clase</td></tr>
+            <tr><th scope="row">20:00</th><td>Funcional</td><td>Pilates (adaptada)</td><td>Baile</td><td>Pilates (adaptada)</td><td>Ciclo indoor</td><td>Sin clase</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="entrenadores" aria-labelledby="t-entrenadores">
+    <div class="cont">
+      <h2 id="t-entrenadores">Entrenadores</h2>
+      <ul class="rejilla">
+        <li class="tarjeta"><div class="avatar" aria-hidden="true">LM</div><h3>Laura Méndez</h3><p>Fuerza y funcional. Especialista en entrenamiento adaptado.</p></li>
+        <li class="tarjeta"><div class="avatar" aria-hidden="true">CR</div><h3>Carlos Ruiz</h3><p>Boxeo y ciclo indoor. Explica cada ejercicio con demostraciones visuales.</p></li>
+        <li class="tarjeta"><div class="avatar" aria-hidden="true">AT</div><h3>Ana Torres</h3><p>Yoga, pilates y movilidad. Guía las clases con indicaciones verbales detalladas.</p></li>
+        <li class="tarjeta"><div class="avatar" aria-hidden="true">DV</div><h3>Diego Vargas</h3><p>Baile y acondicionamiento. Grupos pequeños y ritmo progresivo.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" id="membresias" aria-labelledby="t-membresias">
+    <div class="cont">
+      <h2 id="t-membresias">Membresías</h2>
+      <ul class="rejilla">
+        <li class="tarjeta"><h3>Básica</h3><p class="precio">25 € <small>al mes</small></p><p>Sala de musculación y cardio.</p><a class="boton" href="#contacto" data-plan="Básica">Elegir plan Básica</a></li>
+        <li class="tarjeta"><h3>Completa</h3><p class="precio">40 € <small>al mes</small></p><p>Sala y todas las clases grupales.</p><a class="boton" href="#contacto" data-plan="Completa">Elegir plan Completa</a></li>
+        <li class="tarjeta"><h3>Premium</h3><p class="precio">60 € <small>al mes</small></p><p>Todo lo anterior y 2 sesiones personales al mes.</p><a class="boton" href="#contacto" data-plan="Premium">Elegir plan Premium</a></li>
+      </ul>
+      <p>La persona acompañante de apoyo entra sin coste.</p>
+    </div>
+  </section>
+
+  <section id="accesibilidad" aria-labelledby="t-acc">
+    <div class="cont">
+      <h2 id="t-acc">Accesibilidad en el centro</h2>
+      <ul>
+        <li>Entrada a nivel de calle y ascensor.</li>
+        <li>Vestuario y baño adaptados.</li>
+        <li>Máquinas con espacio para transferencia desde silla de ruedas.</li>
+        <li>Perros guía y de asistencia bienvenidos.</li>
+        <li>Atención por escrito para personas sordas o con dificultades del habla.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" id="contacto" aria-labelledby="t-contacto">
+    <div class="cont">
+      <h2 id="t-contacto">Inscripción</h2>
+      <form id="formulario" novalidate>
+        <p>Los campos marcados como obligatorios deben completarse.</p>
+        <label for="nombre">Nombre (obligatorio)</label>
+        <input id="nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre">
+        <p class="error" id="e-nombre"></p>
+        <label for="correo">Correo electrónico (obligatorio)</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required aria-describedby="e-correo">
+        <p class="error" id="e-correo"></p>
+        <label for="plan">Membresía</label>
+        <select id="plan" name="plan"><option>Básica</option><option selected>Completa</option><option>Premium</option></select>
+        <label for="necesidades">Apoyos o adaptaciones que necesitas (opcional)</label>
+        <textarea id="necesidades" name="necesidades" rows="4"></textarea>
+        <button type="submit">Enviar solicitud</button>
+        <p id="estado" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cont">
+    <p>Gimnasio Impulso · Calle Ejemplo 123 · Teléfono: 000 000 000</p>
+    <p>Lunes a viernes de 06:30 a 22:00. Sábados de 09:00 a 14:00.</p>
+  </div>
+</footer>
+
+<script>
+const raiz = document.documentElement;
+const btnContraste = document.getElementById('contraste');
+btnContraste.addEventListener('click', () => {
+  const activo = raiz.classList.toggle('contraste');
+  btnContraste.setAttribute('aria-pressed', activo);
+});
+
+let tam = 100;
+function cambiarTexto(paso) {
+  tam = Math.min(200, Math.max(80, tam + paso));
+  raiz.style.fontSize = tam + '%';
+}
+document.getElementById('mas').addEventListener('click', () => cambiarTexto(10));
+document.getElementById('menos').addEventListener('click', () => cambiarTexto(-10));
+
+document.querySelectorAll('[data-plan]').forEach(a =>
+  a.addEventListener('click', () => document.getElementById('plan').value = a.dataset.plan)
+);
+
+const form = document.getElementById('formulario');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const estado = document.getElementById('estado');
+  let primero = null;
+  for (const id of ['nombre', 'correo']) {
+    const campo = document.getElementById(id);
+    let msg = '';
+    if (!campo.value.trim()) msg = 'Error: completa este campo.';
+    else if (!campo.validity.valid) msg = 'Error: escribe un correo válido, como nombre@dominio.com.';
+    campo.setAttribute('aria-invalid', msg !== '');
+    document.getElementById('e-' + id).textContent = msg;
+    if (msg && !primero) primero = campo;
+  }
+  if (primero) {
+    estado.textContent = '';
+    primero.focus();
+    return;
+  }
+  estado.textContent = 'Demostración: los datos son válidos, pero no se ha enviado ninguna solicitud.';
+});
+</script>
+</body>
+</html>
