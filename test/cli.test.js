@@ -21,7 +21,7 @@ const datos = async (...argumentos) => {
 };
 const reglas = (p) => p.fallos.map((f) => f.regla).sort();
 
-describe('cli', { concurrency: 4 }, () => {
+describe('cli', { concurrency: 4, timeout: 180000 }, () => {
   test('página con fallos: código 1, líneas y vistas', async () => {
     const { codigo, paginas: [p] } = await datos('test/ejemplos/reservas.html');
     assert.equal(codigo, 1);

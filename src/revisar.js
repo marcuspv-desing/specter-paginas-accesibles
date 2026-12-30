@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ErrorHerramienta } from './navegador.js';
+import { ErrorHerramienta, conLimite } from './navegador.js';
 import { etiquetas, firma, lineaDe } from './fuente.js';
 import { REGLAS, PERSONAS } from './reglas.js';
 import { idioma } from './traduccion.js';
@@ -123,7 +123,7 @@ async function analizar({ etiquetas: valores }) {
 /* c8 ignore stop */
 
 async function revisarVista(navegador, pagina, vista, opciones) {
-  const contexto = await navegador.newContext({ ...VISTAS[vista], locale: 'es-ES', acceptDownloads: false });
+  const contexto = await conLimite(navegador.newContext({ ...VISTAS[vista], locale: 'es-ES', acceptDownloads: false }), opciones.limite);
   try {
     const bloqueados = new Set();
     const fallidos = new Set();
@@ -134,12 +134,12 @@ async function revisarVista(navegador, pagina, vista, opciones) {
         return ruta.abort();
       });
     }
-    const hoja = await contexto.newPage();
+    const hoja = await conLimite(contexto.newPage(), opciones.limite);
     hoja.setDefaultTimeout(opciones.limite);
     if (!opciones.sinRed) hoja.on('requestfailed', (peticion) => fallidos.add(peticion.url()));
     const respuesta = await hoja.goto(pagina.url, { waitUntil: 'load', timeout: opciones.limite });
     if (respuesta && respuesta.status() >= 400) throw new Error(`el servidor respondió ${respuesta.status()}`);
-    const tipo = await hoja.evaluate(() => document.contentType);
+    const tipo = await conLimite(hoja.evaluate(() => document.contentType), opciones.limite);
     if (!/html/.test(tipo)) throw new Error(`no es una página HTML (${tipo})`);
     await conLimite(hoja.evaluate(asentar), opciones.limite);
 
@@ -155,16 +155,9 @@ async function revisarVista(navegador, pagina, vista, opciones) {
     const resultado = await conLimite(hoja.evaluate(analizar, { etiquetas: etiquetasAxe }), opciones.limite);
     return { ...resultado, bloqueados: bloqueados.size, fallidos: fallidos.size };
   } finally {
-    await contexto.close();
+    // Si la página está bloqueada, el cierre puede no responder; el proceso se termina al final.
+    await conLimite(contexto.close(), Math.min(opciones.limite, 5000)).catch(() => {});
   }
-}
-
-function conLimite(promesa, ms) {
-  let reloj;
-  const limite = new Promise((_, falla) => {
-    reloj = setTimeout(() => falla(new Error(`tardó más de ${ms / 1000} segundos`)), ms);
-  });
-  return Promise.race([promesa, limite]).finally(() => clearTimeout(reloj));
 }
 
 const criterios = (tags) => tags.flatMap((t) => {
